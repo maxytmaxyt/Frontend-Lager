@@ -1,0 +1,35 @@
+name: Generate and Commit Gradle Wrapper
+
+on:
+  workflow_dispatch: # Ermöglicht den manuellen Start im GitHub Actions Reiter
+
+jobs:
+  init-wrapper:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Erforderlich, damit der Workflow committen darf
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }} # Nutzt den automatischen Token für Schreibzugriff
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Generate Gradle Wrapper
+        run: |
+          gradle wrapper --gradle-version 8.10
+          chmod +x gradlew
+
+      - name: Commit and Push Wrapper
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add gradle/ gradlew gradlew.bat
+          git commit -m "Auto-generated Gradle Wrapper" || echo "Keine Änderungen zum Committen"
+          git push
