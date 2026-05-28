@@ -6,6 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -16,9 +17,38 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      # Prüft ob alle nötigen Secrets gesetzt sind, bevor Zeit verschwendet wird
+      - name: Validate Secrets
+        run: |
+          if [ -z "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "::error::Secret KEYSTORE_BASE64 ist nicht gesetzt!"
+            exit 1
+          fi
+          if [ -z "${{ secrets.STORE_PASSWORD }}" ]; then
+            echo "::error::Secret STORE_PASSWORD ist nicht gesetzt!"
+            exit 1
+          fi
+          if [ -z "${{ secrets.KEY_ALIAS }}" ]; then
+            echo "::error::Secret KEY_ALIAS ist nicht gesetzt!"
+            exit 1
+          fi
+          if [ -z "${{ secrets.KEY_PASSWORD }}" ]; then
+            echo "::error::Secret KEY_PASSWORD ist nicht gesetzt!"
+            exit 1
+          fi
+
       - name: Decode Keystore
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > my-release-key.jks
+          # Sicherstellen dass die Datei tatsächlich erzeugt wurde
+          if [ ! -f my-release-key.jks ]; then
+            echo "::error::Keystore konnte nicht dekodiert werden!"
+            exit 1
+          fi
+
+      # Ausführungsrecht für gradlew sicherstellen (fehlt oft nach checkout)
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
 
       - name: Build and Sign APK
         run: |
@@ -28,9 +58,15 @@ jobs:
             -Pandroid.injected.signing.key.alias=${{ secrets.KEY_ALIAS }} \
             -Pandroid.injected.signing.key.password=${{ secrets.KEY_PASSWORD }}
 
+      # Keystore direkt nach dem Build aus dem Workspace entfernen
+      - name: Clean up Keystore
+        if: always()
+        run: rm -f my-release-key.jks
+
       - name: Upload Signed APK
         uses: actions/upload-artifact@v4
         with:
           name: persistent-signed-app
           path: app/build/outputs/apk/release/*.apk
-          retention-days: 1
+          retention-days: 7
+          if-no-files-found: error
