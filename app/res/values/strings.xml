@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Lagerverwaltung</string>
+    <string name="server_url_hint">Server URL (z.B. http://111.111.111.111:5000)</string>
+    <string name="btn_add_stock">Bestand hinzufügen</string>
+    <string name="btn_remove_stock">Bestand entnehmen</string>
+    <string name="btn_create_article">Artikel neu anlegen</string>
+    <string name="dialog_quantity_title">Menge eingeben</string>
+    <string name="dialog_name_title">Artikelname eingeben</string>
+    <string name="dialog_confirm">Senden</string>
+    <string name="dialog_cancel">Abbrechen</string>
+    <string name="toast_scan_cancelled">Scan abgebrochen</string>
+    <string name="toast_success">Erfolgreich gebucht!</string>
+    <string name="toast_error">Fehler: </string>
+    <string name="toast_empty_url">Bitte zuerst die Server-URL eingeben!</string>
+</resources>
