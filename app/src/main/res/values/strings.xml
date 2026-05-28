@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Lagerverwaltung</string>
-    <string name="server_url_hint">Server URL (z.B. http://111.111.111.111:5000)</string>
+    <string name="server_url_hint">Server-URL (z.B. http://192.168.178.20:5000)</string>
     <string name="btn_add_stock">Bestand hinzufügen</string>
     <string name="btn_remove_stock">Bestand entnehmen</string>
     <string name="btn_create_article">Artikel neu anlegen</string>
@@ -12,4 +12,6 @@
     <string name="toast_success">Erfolgreich gebucht!</string>
     <string name="toast_error">Fehler: </string>
     <string name="toast_empty_url">Bitte zuerst die Server-URL eingeben!</string>
+    <string name="toast_empty_input">Eingabe darf nicht leer sein!</string>
+    <string name="toast_invalid_url">Ungültige URL – bitte mit http:// oder https:// beginnen!</string>
 </resources>
