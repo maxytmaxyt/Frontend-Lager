@@ -1,5 +1,15 @@
-- name: Generate Keystore
+name: Generate Keystore Data
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate and Show Keystore
         run: |
+          # 1. Keystore erstellen
           keytool -genkeypair -v \
             -keystore my-release-key.jks \
             -storepass meinPasswort123 \
@@ -10,3 +20,8 @@
             -validity 36500 \
             -dname "CN=Max, OU=Meine Abteilung, O=Maxos, L=München, ST=Bayern, C=DE" \
             -noprompt
+            
+          # 2. Den Code ausgeben
+          echo "--- KOPIERE AB HIER ---"
+          base64 -w 0 my-release-key.jks
+          echo -e "\n--- BIS HIERHIN ---"
