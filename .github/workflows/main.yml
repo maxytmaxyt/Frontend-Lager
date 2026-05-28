@@ -1,35 +1,15 @@
-name: Generate and Commit Gradle Wrapper
+name: Generate Keystore Data
 
 on:
-  workflow_dispatch: # Ermöglicht den manuellen Start im GitHub Actions Reiter
+  workflow_dispatch:
 
 jobs:
-  init-wrapper:
+  generate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # Erforderlich, damit der Workflow committen darf
-    
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }} # Nutzt den automatischen Token für Schreibzugriff
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Generate Gradle Wrapper
+      - name: Generate Keystore
         run: |
-          gradle wrapper --gradle-version 8.10
-          chmod +x gradlew
-
-      - name: Commit and Push Wrapper
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add gradle/ gradlew gradlew.bat
-          git commit -m "Auto-generated Gradle Wrapper" || echo "Keine Änderungen zum Committen"
-          git push
+          keytool -genkey -v -keystore my-release-key.jks -keyalg RSA -keysize 2048 -validity 36500 -alias my-key-alias -storepass meinPasswort123 -keypass meinPasswort123
+          echo "--- HIER IST DEIN BASE64 KEISTORE ---"
+          base64 -w 0 my-release-key.jks
+          echo -e "\n--- KOPIERE DIESEN TEXT IN DAS SECRET KEYSTORE_BASE64 ---"
