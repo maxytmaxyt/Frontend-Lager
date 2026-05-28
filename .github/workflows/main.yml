@@ -1,15 +1,12 @@
-name: Generate Keystore Data
-
-on:
-  workflow_dispatch:
-
-jobs:
-  generate:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Generate Keystore
+- name: Generate Keystore
         run: |
-          keytool -genkey -v -keystore my-release-key.jks -keyalg RSA -keysize 2048 -validity 36500 -alias my-key-alias -storepass meinPasswort123 -keypass meinPasswort123
-          echo "--- HIER IST DEIN BASE64 KEISTORE ---"
-          base64 -w 0 my-release-key.jks
-          echo -e "\n--- KOPIERE DIESEN TEXT IN DAS SECRET KEYSTORE_BASE64 ---"
+          keytool -genkeypair -v \
+            -keystore my-release-key.jks \
+            -storepass meinPasswort123 \
+            -alias my-key-alias \
+            -keypass meinPasswort123 \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 36500 \
+            -dname "CN=Max, OU=Meine Abteilung, O=Maxos, L=München, ST=Bayern, C=DE" \
+            -noprompt
