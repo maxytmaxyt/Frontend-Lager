@@ -1,20 +1,21 @@
 package com.example.lagerverwaltung;
 
-import android.content.DialogInterface;
-import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
+import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.zxing.integration.android.IntentIntegrator;
-import com.google.zxing.integration.android.IntentResult;
+import com.journeyapps.barcodescanner.ScanContract;
+import com.journeyapps.barcodescanner.ScanOptions;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 
@@ -25,6 +26,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import okhttp3.ResponseBody;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -34,8 +36,23 @@ public class MainActivity extends AppCompatActivity {
 
     private EditText etServerUrl;
     private ActionMode currentMode;
+
+    // OkHttpClient als Singleton – teuer in der Erstellung, soll wiederverwendet werden
     private final OkHttpClient httpClient = new OkHttpClient();
-    private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
+    private static final MediaType JSON_MEDIA_TYPE =
+            MediaType.get("application/json; charset=utf-8");
+
+    // Ersetzt das veraltete onActivityResult-Muster
+    private final ActivityResultLauncher<ScanOptions> barcodeLauncher =
+            registerForActivityResult(new ScanContract(), result -> {
+                if (result.getContents() == null) {
+                    Toast.makeText(this,
+                            getString(R.string.toast_scan_cancelled),
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    handleScanResult(result.getContents());
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,8 +60,8 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         etServerUrl = findViewById(R.id.etServerUrl);
-        Button btnAddStock = findViewById(R.id.btnAddStock);
-        Button btnRemoveStock = findViewById(R.id.btnRemoveStock);
+        Button btnAddStock     = findViewById(R.id.btnAddStock);
+        Button btnRemoveStock  = findViewById(R.id.btnRemoveStock);
         Button btnCreateArticle = findViewById(R.id.btnCreateArticle);
 
         btnAddStock.setOnClickListener(v -> startScanFlow(ActionMode.ADD));
@@ -55,39 +72,26 @@ public class MainActivity extends AppCompatActivity {
     private void startScanFlow(ActionMode mode) {
         String url = etServerUrl.getText().toString().trim();
         if (url.isEmpty()) {
-            Toast.makeText(this, getString(R.string.toast_empty_url), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,
+                    getString(R.string.toast_empty_url),
+                    Toast.LENGTH_SHORT).show();
             return;
         }
-        
         this.currentMode = mode;
 
-        // Opens the integrated camera barcode scanner view
-        IntentIntegrator integrator = new IntentIntegrator(this);
-        integrator.setDesiredBarcodeFormats(IntentIntegrator.ALL_CODE_TYPES);
-        integrator.setPrompt("");
-        integrator.setCameraId(0);
-        integrator.setBeepEnabled(true);
-        integrator.setBarcodeImageEnabled(false);
-        integrator.initiateScan();
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
-        if (result != null) {
-            if (result.getContents() == null) {
-                Toast.makeText(this, getString(R.string.toast_scan_cancelled), Toast.LENGTH_LONG).show();
-            } else {
-                handleScanResult(result.getContents());
-            }
-        } else {
-            super.onActivityResult(requestCode, resultCode, data);
-        }
+        ScanOptions options = new ScanOptions();
+        options.setDesiredBarcodeFormats(ScanOptions.ALL_CODE_TYPES);
+        options.setPrompt("");
+        options.setCameraId(0);
+        options.setBeepEnabled(true);
+        options.setBarcodeImageEnabled(false);
+        barcodeLauncher.launch(options);
     }
 
     private void handleScanResult(String barcode) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         final EditText input = new EditText(this);
+        input.setSingleLine(true);
 
         if (currentMode == ActionMode.CREATE) {
             builder.setTitle(getString(R.string.dialog_name_title));
@@ -98,15 +102,18 @@ public class MainActivity extends AppCompatActivity {
         }
 
         builder.setView(input);
-
         builder.setPositiveButton(getString(R.string.dialog_confirm), (dialog, which) -> {
             String userInput = input.getText().toString().trim();
             if (!userInput.isEmpty()) {
                 executeBackendRequest(barcode, userInput);
+            } else {
+                Toast.makeText(this,
+                        getString(R.string.toast_empty_input),
+                        Toast.LENGTH_SHORT).show();
             }
         });
-
-        builder.setNegativeButton(getString(R.string.dialog_cancel), (dialog, which) -> dialog.cancel());
+        builder.setNegativeButton(getString(R.string.dialog_cancel),
+                (dialog, which) -> dialog.cancel());
         builder.show();
     }
 
@@ -116,20 +123,40 @@ public class MainActivity extends AppCompatActivity {
             baseUrl += "/";
         }
 
-        String targetUrl;
-        String jsonBody;
-
-        // Constructs the matching JSON structure according to the API specifications
-        if (currentMode == ActionMode.CREATE) {
-            targetUrl = baseUrl + "artikel_anlegen";
-            jsonBody = "{\"barcode\":\"" + barcode + "\",\"name\":\"" + payloadValue + "\"}";
-        } else {
-            targetUrl = currentMode == ActionMode.ADD ? baseUrl + "hinzufuegen" : baseUrl + "entnehmen";
-            int quantity = Integer.parseInt(payloadValue);
-            jsonBody = "{\"barcode\":\"" + barcode + "\",\"menge\":" + quantity + "}";
+        // Validierung der URL vor dem Request
+        if (!baseUrl.startsWith("http://") && !baseUrl.startsWith("https://")) {
+            Toast.makeText(this,
+                    getString(R.string.toast_invalid_url),
+                    Toast.LENGTH_SHORT).show();
+            return;
         }
 
-        RequestBody body = RequestBody.create(jsonBody, JSON);
+        final String targetUrl;
+        final String jsonBody;
+
+        try {
+            // JSONObject verhindert JSON-Injection durch Sonderzeichen in Eingaben
+            JSONObject json = new JSONObject();
+            json.put("barcode", barcode);
+
+            if (currentMode == ActionMode.CREATE) {
+                json.put("name", payloadValue);
+                targetUrl = baseUrl + "artikel_anlegen";
+            } else {
+                json.put("menge", Integer.parseInt(payloadValue));
+                targetUrl = currentMode == ActionMode.ADD
+                        ? baseUrl + "hinzufuegen"
+                        : baseUrl + "entnehmen";
+            }
+            jsonBody = json.toString();
+        } catch (JSONException | NumberFormatException e) {
+            Toast.makeText(this,
+                    getString(R.string.toast_error) + e.getMessage(),
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        RequestBody body = RequestBody.create(jsonBody, JSON_MEDIA_TYPE);
         Request request = new Request.Builder()
                 .url(targetUrl)
                 .post(body)
@@ -137,19 +164,29 @@ public class MainActivity extends AppCompatActivity {
 
         httpClient.newCall(request).enqueue(new Callback() {
             @Override
-            public void onFailure(@NonNull Call call, @NonNull IOException e) {
-                runOnUiThread(() -> Toast.makeText(MainActivity.this, getString(R.string.toast_error) + e.getMessage(), Toast.LENGTH_LONG).show());
+            public void onFailure(Call call, IOException e) {
+                runOnUiThread(() ->
+                        Toast.makeText(MainActivity.this,
+                                getString(R.string.toast_error) + e.getMessage(),
+                                Toast.LENGTH_LONG).show());
             }
 
             @Override
-            public void onResponse(@NonNull Call call, @NonNull Response response) {
-                runOnUiThread(() -> {
-                    if (response.isSuccessful()) {
-                        Toast.makeText(MainActivity.this, getString(R.string.toast_success), Toast.LENGTH_SHORT).show();
-                    } else {
-                        Toast.makeText(MainActivity.this, getString(R.string.toast_error) + response.code(), Toast.LENGTH_LONG).show();
-                    }
-                });
+            public void onResponse(Call call, Response response) {
+                // ResponseBody explizit schließen – verhindert Connection-Leak
+                try (ResponseBody responseBody = response.body()) {
+                    runOnUiThread(() -> {
+                        if (response.isSuccessful()) {
+                            Toast.makeText(MainActivity.this,
+                                    getString(R.string.toast_success),
+                                    Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(MainActivity.this,
+                                    getString(R.string.toast_error) + response.code(),
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }
             }
         });
     }
