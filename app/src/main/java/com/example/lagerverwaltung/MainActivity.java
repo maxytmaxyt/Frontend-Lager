@@ -7,10 +7,10 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.zxing.integration.android.IntentIntegrator;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
 
@@ -37,12 +37,12 @@ public class MainActivity extends AppCompatActivity {
     private EditText etServerUrl;
     private ActionMode currentMode;
 
-    // OkHttpClient als Singleton – teuer in der Erstellung, soll wiederverwendet werden
+
     private final OkHttpClient httpClient = new OkHttpClient();
     private static final MediaType JSON_MEDIA_TYPE =
             MediaType.get("application/json; charset=utf-8");
 
-    // Ersetzt das veraltete onActivityResult-Muster
+
     private final ActivityResultLauncher<ScanOptions> barcodeLauncher =
             registerForActivityResult(new ScanContract(), result -> {
                 if (result.getContents() == null) {
@@ -123,7 +123,7 @@ public class MainActivity extends AppCompatActivity {
             baseUrl += "/";
         }
 
-        // Validierung der URL vor dem Request
+
         if (!baseUrl.startsWith("http://") && !baseUrl.startsWith("https://")) {
             Toast.makeText(this,
                     getString(R.string.toast_invalid_url),
@@ -135,7 +135,7 @@ public class MainActivity extends AppCompatActivity {
         final String jsonBody;
 
         try {
-            // JSONObject verhindert JSON-Injection durch Sonderzeichen in Eingaben
+
             JSONObject json = new JSONObject();
             json.put("barcode", barcode);
 
@@ -164,7 +164,7 @@ public class MainActivity extends AppCompatActivity {
 
         httpClient.newCall(request).enqueue(new Callback() {
             @Override
-            public void onFailure(Call call, IOException e) {
+            public void onFailure(@NonNull Call call, @NonNull IOException e) {
                 runOnUiThread(() ->
                         Toast.makeText(MainActivity.this,
                                 getString(R.string.toast_error) + e.getMessage(),
@@ -172,9 +172,9 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onResponse(Call call, Response response) {
-                // ResponseBody explizit schließen – verhindert Connection-Leak
-                try (ResponseBody responseBody = response.body()) {
+            public void onResponse(@NonNull Call call, @NonNull Response response) {
+
+                try (ResponseBody ignored = response.body()) {
                     runOnUiThread(() -> {
                         if (response.isSuccessful()) {
                             Toast.makeText(MainActivity.this,

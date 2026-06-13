@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
 
-    <!-- Kamera ist Pflicht – App funktioniert ohne Scanner nicht -->
+
     <uses-feature
         android:name="android.hardware.camera"
         android:required="true" />
