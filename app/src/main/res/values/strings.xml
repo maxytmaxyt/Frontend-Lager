@@ -13,5 +13,7 @@
     <string name="toast_error">Fehler: </string>
     <string name="toast_empty_url">Bitte zuerst die Server-URL eingeben!</string>
     <string name="toast_empty_input">Eingabe darf nicht leer sein!</string>
-    <string name="toast_invalid_url">Ungültige URL – bitte mit http:// oder https:// beginnen!</string>
+    <string name="scan_prompt">Bitte Barcode scannen - Halten Sie das Gerät ruhig für den Fokus</string>
+    <string name="btn_view_articles">Artikel-Liste anzeigen</string>
+    <string name="api_key_hint">API Key (optional)</string>
 </resources>
