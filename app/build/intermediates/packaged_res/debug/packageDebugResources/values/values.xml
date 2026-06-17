@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <color name="accent">#FF4081</color>
+    <color name="background">#F8F9FA</color>
+    <color name="divider">#BDBDBD</color>
+    <color name="primary">#2196F3</color>
+    <color name="primary_dark">#1976D2</color>
+    <color name="status_add">#4CAF50</color>
+    <color name="status_create">#2196F3</color>
+    <color name="status_list">#9C27B0</color>
+    <color name="status_remove">#F44336</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_main">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <string name="api_key_hint">API Key (optional)</string>
+    <string name="app_name">Lagerverwaltung</string>
+    <string name="btn_add_stock">Bestand hinzufügen</string>
+    <string name="btn_create_article">Artikel neu anlegen</string>
+    <string name="btn_remove_stock">Bestand entnehmen</string>
+    <string name="btn_view_articles">Artikel-Liste anzeigen</string>
+    <string name="dialog_cancel">Abbrechen</string>
+    <string name="dialog_confirm">Senden</string>
+    <string name="dialog_name_title">Artikelname eingeben</string>
+    <string name="dialog_quantity_title">Menge eingeben</string>
+    <string name="scan_prompt">Bitte Barcode scannen - Halten Sie das Gerät ruhig für den Fokus</string>
+    <string name="server_url_hint">Server-URL (z.B. http://192.168.178.20:5000)</string>
+    <string name="toast_empty_input">Eingabe darf nicht leer sein!</string>
+    <string name="toast_empty_url">Bitte zuerst die Server-URL eingeben!</string>
+    <string name="toast_error">Fehler: </string>
+    <string name="toast_scan_cancelled">Scan abgebrochen</string>
+    <string name="toast_success">Erfolgreich gebucht!</string>
+    <style name="Theme.Lagerverwaltung" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/surface</item>
+        
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondaryVariant">@color/accent</item>
+        <item name="colorOnSecondary">@color/text_main</item>
+        
+        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
+        
+    </style>
+</resources>

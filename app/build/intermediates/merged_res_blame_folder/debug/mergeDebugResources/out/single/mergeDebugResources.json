@@ -1,0 +1,46 @@
+[
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/layout_activity_scanner.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/layout/activity_scanner.xml"
+    },
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/layout_item_article.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/layout/item_article.xml"
+    },
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/xml_device_admin_info.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/xml/device_admin_info.xml"
+    },
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/layout_activity_article_list.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/layout/activity_article_list.xml"
+    },
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/layout_activity_main.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/drawable_circle_green.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/drawable/circle_green.xml"
+    },
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/drawable_scanner_overlay.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/drawable/scanner_overlay.xml"
+    },
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.example.lagerverwaltung.app-debug-38:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.example.lagerverwaltung.app-main-40:/drawable/ic_launcher_background.xml"
+    }
+]
