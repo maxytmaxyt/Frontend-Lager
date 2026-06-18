@@ -5,16 +5,18 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.camera.core.Camera;
 import androidx.camera.core.CameraSelector;
-import androidx.camera.core.FocusMeteringAction;
 import androidx.camera.core.ImageAnalysis;
-import androidx.camera.core.MeteringPoint;
-import androidx.camera.core.MeteringPointFactory;
+import androidx.camera.core.ImageCapture;
+import androidx.camera.core.ImageCaptureException;
+import androidx.camera.core.ImageProxy;
 import androidx.camera.core.Preview;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.view.PreviewView;
@@ -27,24 +29,21 @@ import com.google.mlkit.vision.barcode.BarcodeScannerOptions;
 import com.google.mlkit.vision.barcode.BarcodeScanning;
 import com.google.mlkit.vision.barcode.common.Barcode;
 import com.google.mlkit.vision.common.InputImage;
-import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
 public class ScannerActivity extends AppCompatActivity {
 
-    private static final int PERMISSION_CAMERA_REQUEST = 1;
     private PreviewView previewView;
     private ExecutorService cameraExecutor;
+    private ImageCapture imageCapture;
     private BarcodeScanner barcodeScanner;
     private TextRecognizer textRecognizer;
-    private boolean isScanning = true;
+    private boolean isProcessing = false;
     private boolean ocrMode = false;
 
     @Override
@@ -54,143 +53,156 @@ public class ScannerActivity extends AppCompatActivity {
 
         previewView = findViewById(R.id.previewView);
         cameraExecutor = Executors.newSingleThreadExecutor();
-
         ocrMode = getIntent().getBooleanExtra("OCR_MODE", false);
 
-        BarcodeScannerOptions options = new BarcodeScannerOptions.Builder()
-                .setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS)
-                .build();
-        barcodeScanner = BarcodeScanning.getClient(options);
+        barcodeScanner = BarcodeScanning.getClient(new BarcodeScannerOptions.Builder()
+                .setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS).build());
         textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
 
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
-                == PackageManager.PERMISSION_GRANTED) {
+        TextView tvPrompt = findViewById(R.id.tvPrompt);
+        View btnCapture = findViewById(R.id.btnCapture);
+        View scannerFrame = findViewById(R.id.viewScannerFrame);
+
+        if (ocrMode) {
+            tvPrompt.setText("MHD deutlich fotografieren");
+            btnCapture.setVisibility(View.VISIBLE);
+            scannerFrame.setScaleY(0.5f); // Flacherer Rahmen für Datum
+            btnCapture.setOnClickListener(v -> {
+                v.setEnabled(false);
+                takePhotoAndProcess();
+            });
+        }
+
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
             startCamera();
         } else {
-            ActivityCompat.requestPermissions(this,
-                    new String[]{Manifest.permission.CAMERA}, PERMISSION_CAMERA_REQUEST);
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA}, 101);
         }
     }
 
     private void startCamera() {
-        ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
-                ProcessCameraProvider.getInstance(this);
-
+        ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider.getInstance(this);
         cameraProviderFuture.addListener(() -> {
             try {
                 ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
-                bindCameraUseCases(cameraProvider);
-            } catch (ExecutionException | InterruptedException e) {
-                Log.e("ScannerActivity", "Error starting camera", e);
+                
+                Preview preview = new Preview.Builder().build();
+                preview.setSurfaceProvider(previewView.getSurfaceProvider());
+
+                imageCapture = new ImageCapture.Builder().build();
+
+                ImageAnalysis analysis = new ImageAnalysis.Builder()
+                        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                        .build();
+
+                analysis.setAnalyzer(cameraExecutor, image -> {
+                    if (!ocrMode && !isProcessing) {
+                        processBarcode(image);
+                    } else {
+                        image.close();
+                    }
+                });
+
+                cameraProvider.unbindAll();
+                cameraProvider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture, analysis);
+            } catch (Exception e) {
+                Log.e("Scanner", "Camera fail", e);
             }
         }, ContextCompat.getMainExecutor(this));
     }
 
-    private void bindCameraUseCases(@NonNull ProcessCameraProvider cameraProvider) {
-        Preview preview = new Preview.Builder().build();
-        preview.setSurfaceProvider(previewView.getSurfaceProvider());
-
-        CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
-
-        ImageAnalysis imageAnalysis = new ImageAnalysis.Builder()
-                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                .build();
-
-        imageAnalysis.setAnalyzer(cameraExecutor, imageProxy -> {
-            if (!isScanning) {
-                imageProxy.close();
-                return;
-            }
-
-            @SuppressWarnings("UnsafeOptInUsageError")
-            android.media.Image mediaImage = imageProxy.getImage();
-            if (mediaImage != null) {
-                InputImage image = InputImage.fromMediaImage(mediaImage,
-                        imageProxy.getImageInfo().getRotationDegrees());
-
-                if (ocrMode) {
-                    textRecognizer.process(image)
-                            .addOnSuccessListener(text -> {
-                                String result = findDateInText(text.getText());
-                                if (result != null) {
-                                    isScanning = false;
-                                    handleResult(result);
-                                }
-                            })
-                            .addOnCompleteListener(task -> imageProxy.close());
-                } else {
-                    barcodeScanner.process(image)
-                            .addOnSuccessListener(barcodes -> {
-                                for (Barcode barcode : barcodes) {
-                                    String rawValue = barcode.getRawValue();
-                                    if (rawValue != null) {
-                                        isScanning = false;
-                                        handleResult(rawValue);
-                                        break;
-                                    }
-                                }
-                            })
-                            .addOnFailureListener(e -> Log.e("ScannerActivity", "Scan failed", e))
-                            .addOnCompleteListener(task -> imageProxy.close());
-                }
-            } else {
-                imageProxy.close();
-            }
-        });
-
-        cameraProvider.unbindAll();
-        Camera camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis);
-
-        // Kontinuierlicher Autofokus erzwingen, falls möglich
-        setupAutoFocus(camera);
+    @SuppressWarnings("UnsafeOptInUsageError")
+    private void processBarcode(ImageProxy imageProxy) {
+        if (imageProxy.getImage() == null) return;
+        InputImage image = InputImage.fromMediaImage(imageProxy.getImage(), imageProxy.getImageInfo().getRotationDegrees());
+        barcodeScanner.process(image)
+                .addOnSuccessListener(barcodes -> {
+                    for (Barcode b : barcodes) {
+                        if (b.getRawValue() != null) {
+                            isProcessing = true;
+                            handleResult(b.getRawValue());
+                            break;
+                        }
+                    }
+                })
+                .addOnCompleteListener(t -> imageProxy.close());
     }
 
-    private void setupAutoFocus(Camera camera) {
-        // Wir können versuchen, alle paar Sekunden den Fokus neu zu setzen, 
-        // falls das Gerät keinen guten Continuous-Autofokus hat.
-        MeteringPointFactory factory = previewView.getMeteringPointFactory();
-        MeteringPoint point = factory.createPoint(previewView.getWidth() / 2f, previewView.getHeight() / 2f);
-        FocusMeteringAction action = new FocusMeteringAction.Builder(point, FocusMeteringAction.FLAG_AF)
-                .setAutoCancelDuration(3, TimeUnit.SECONDS)
-                .build();
-        camera.getCameraControl().startFocusAndMetering(action);
+    private void takePhotoAndProcess() {
+        if (isProcessing) return;
+        isProcessing = true;
+        
+        imageCapture.takePicture(cameraExecutor, new ImageCapture.OnImageCapturedCallback() {
+            @Override
+            public void onCaptureSuccess(@NonNull ImageProxy imageProxy) {
+                processOcr(imageProxy);
+            }
+            @Override
+            public void onError(@NonNull ImageCaptureException exception) {
+                isProcessing = false;
+                runOnUiThread(() -> Toast.makeText(ScannerActivity.this, "Fehler beim Foto", Toast.LENGTH_SHORT).show());
+            }
+        });
+    }
+
+    @SuppressWarnings("UnsafeOptInUsageError")
+    private void processOcr(ImageProxy imageProxy) {
+        if (imageProxy.getImage() == null) return;
+        InputImage image = InputImage.fromMediaImage(imageProxy.getImage(), imageProxy.getImageInfo().getRotationDegrees());
+        textRecognizer.process(image)
+                .addOnSuccessListener(text -> {
+                    String date = findDateInText(text.getText());
+                    if (date != null) handleResult(date);
+                    else {
+                        isProcessing = false;
+                        runOnUiThread(() -> Toast.makeText(ScannerActivity.this, "Kein Datum erkannt. Bitte nochmal versuchen.", Toast.LENGTH_LONG).show());
+                    }
+                })
+                .addOnCompleteListener(t -> imageProxy.close());
     }
 
     private String findDateInText(String text) {
-        // Sucht nach DD.MM.YYYY oder YYYY-MM-DD
-        java.util.regex.Pattern p = java.util.regex.Pattern.compile("(\\d{2}\\.\\d{2}\\.\\d{4}|\\d{4}-\\d{2}-\\d{2})");
-        java.util.regex.Matcher m = p.matcher(text);
-        if (m.find()) {
-            String date = m.group(1);
-            // Formatierung normalisieren auf YYYY-MM-DD
-            if (date.contains(".")) {
-                String[] parts = date.split("\\.");
-                return parts[2] + "-" + parts[1] + "-" + parts[0];
+        // Bereinige Text von offensichtlichen Lesefehlern
+        String cleanText = text.replace(",", ".").replace(" ", ".");
+        
+        // Verschiedene Datumsformate
+        String[] patterns = {
+            "(\\d{2})\\.(\\d{2})\\.(\\d{4})", // DD.MM.YYYY
+            "(\\d{2})\\.(\\d{2})\\.(\\d{2})",   // DD.MM.YY
+            "(\\d{4})-(\\d{2})-(\\d{2})"      // YYYY-MM-DD
+        };
+
+        for (String pattern : patterns) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile(pattern).matcher(cleanText);
+            if (m.find()) {
+                if (pattern.contains("-")) return m.group(0); // Schon ISO
+                
+                String day = m.group(1);
+                String month = m.group(2);
+                String year = m.group(3);
+                
+                if (year != null && year.length() == 2) {
+                    year = "20" + year; // Annahme 21. Jahrhundert
+                }
+                
+                return year + "-" + month + "-" + day;
             }
-            return date;
         }
+        
+        // Sonderfall: Nur MM.YYYY oder MM/YYYY (oft bei MHD)
+        java.util.regex.Matcher m2 = java.util.regex.Pattern.compile("(\\d{2})[./](\\d{4})").matcher(cleanText);
+        if (m2.find()) {
+            return m2.group(2) + "-" + m2.group(1) + "-01"; // Erster des Monats
+        }
+
         return null;
     }
 
     private void handleResult(String result) {
-        Intent resultIntent = new Intent();
-        resultIntent.putExtra("SCAN_RESULT", result);
-        resultIntent.putExtra("WAS_OCR", ocrMode);
-        setResult(RESULT_OK, resultIntent);
+        Intent i = new Intent();
+        i.putExtra("SCAN_RESULT", result);
+        setResult(RESULT_OK, i);
         finish();
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == PERMISSION_CAMERA_REQUEST) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                startCamera();
-            } else {
-                Toast.makeText(this, "Kamera-Berechtigung wird benötigt", Toast.LENGTH_LONG).show();
-                finish();
-            }
-        }
     }
 
     @Override

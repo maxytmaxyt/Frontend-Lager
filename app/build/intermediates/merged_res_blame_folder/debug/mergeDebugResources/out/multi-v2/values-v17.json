@@ -4,7 +4,7 @@
             "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-36:/values-v17/values-v17.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.5.0\\transforms\\7b08f22221d40c8c19525a3f6514bf95\\transformed\\appcompat-1.7.1\\res\\values-v17\\values-v17.xml",
+                    "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.5.1\\transforms\\a7307d992c3d156434689321bab50a6a\\transformed\\appcompat-1.7.1\\res\\values-v17\\values-v17.xml",
                     "from": {
                         "startLines": "2,5,9,12,15,18,22,25,29,33,37,40,43,46,50,53,57",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",

@@ -7,14 +7,18 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -49,7 +53,9 @@ public class ArticleListActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
         etSearch = findViewById(R.id.etSearch);
 
-        findViewById(R.id.toolbar).setOnClickListener(v -> finish());
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        toolbar.setNavigationOnClickListener(v -> finish());
 
         rvArticles.setLayoutManager(new LinearLayoutManager(this));
         adapter = new ArticleAdapter();
@@ -96,7 +102,7 @@ public class ArticleListActivity extends AppCompatActivity {
             public void onFailure(@NonNull Call call, @NonNull IOException e) {
                 runOnUiThread(() -> {
                     progressBar.setVisibility(View.GONE);
-                    Toast.makeText(ArticleListActivity.this, "Netzwerkfehler: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    Snackbar.make(rvArticles, "Netzwerkfehler: " + e.getMessage(), Snackbar.LENGTH_LONG).show();
                 });
             }
 
@@ -112,19 +118,41 @@ public class ArticleListActivity extends AppCompatActivity {
                             allArticles.clear();
                             for (int i = 0; i < arr.length(); i++) {
                                 JSONObject obj = arr.getJSONObject(i);
+                                String name = obj.getString("name");
+                                int totalMenge = obj.getInt("menge");
                                 
                                 List<MhdEntry> mhdList = new ArrayList<>();
-                                if (obj.has("bestand")) {
-                                    JSONArray bestandArr = obj.getJSONArray("bestand");
-                                    for (int j = 0; j < bestandArr.length(); j++) {
-                                        JSONObject bEntry = bestandArr.getJSONObject(j);
-                                        String mhd = bEntry.optString("mhd", "Kein MHD");
-                                        if (mhd.equals("null")) mhd = "Kein MHD";
-                                        mhdList.add(new MhdEntry(mhd, bEntry.getInt("menge")));
+                                if (obj.has("varianten")) {
+                                    JSONArray varArr = obj.getJSONArray("varianten");
+                                    for (int v = 0; v < varArr.length(); v++) {
+                                        JSONObject varObj = varArr.getJSONObject(v);
+                                        String varBez = varObj.getString("bezeichnung");
+                                        if (varObj.has("bestand")) {
+                                            JSONArray bestandArr = varObj.getJSONArray("bestand");
+                                            for (int j = 0; j < bestandArr.length(); j++) {
+                                                JSONObject bEntry = bestandArr.getJSONObject(j);
+                                                String mhd = bEntry.optString("mhd", null);
+                                                String formattedMhd = "Kein MHD";
+                                                
+                                                if (mhd != null && !mhd.isEmpty() && !mhd.equals("null")) {
+                                                    try {
+                                                        // Convert YYYY-MM-DD to DD.MM.YYYY
+                                                        String[] parts = mhd.split("-");
+                                                        if (parts.length == 3) {
+                                                            formattedMhd = parts[2] + "." + parts[1] + "." + parts[0];
+                                                        } else {
+                                                            formattedMhd = mhd;
+                                                        }
+                                                    } catch (Exception e) {
+                                                        formattedMhd = mhd;
+                                                    }
+                                                }
+                                                mhdList.add(new MhdEntry(varBez, formattedMhd, bEntry.getInt("menge")));
+                                            }
+                                        }
                                     }
                                 }
-                                
-                                allArticles.add(new Article(obj.getString("name"), obj.getInt("menge"), mhdList));
+                                allArticles.add(new Article(name, totalMenge, mhdList));
                             }
                             adapter.updateData(allArticles);
                         } catch (JSONException e) {
@@ -139,15 +167,21 @@ public class ArticleListActivity extends AppCompatActivity {
     }
 
     private static class MhdEntry {
+        String variant;
         String mhd;
         int menge;
-        MhdEntry(String mhd, int menge) { this.mhd = mhd; this.menge = menge; }
+        MhdEntry(String variant, String mhd, int menge) { 
+            this.variant = variant;
+            this.mhd = mhd; 
+            this.menge = menge; 
+        }
     }
 
     private static class Article {
         String name;
         int menge;
         List<MhdEntry> mhdEntries;
+        boolean expanded = false;
         Article(String name, int menge, List<MhdEntry> mhdEntries) { 
             this.name = name; 
             this.menge = menge; 
@@ -178,26 +212,43 @@ public class ArticleListActivity extends AppCompatActivity {
             holder.tvQuantity.setText(String.valueOf(a.menge));
             
             if (a.mhdEntries != null && !a.mhdEntries.isEmpty()) {
-                StringBuilder sb = new StringBuilder("MHDs: ");
+                StringBuilder sbShort = new StringBuilder();
+                StringBuilder sbFull = new StringBuilder();
+                
                 for (MhdEntry me : a.mhdEntries) {
-                    sb.append(me.mhd).append(" (").append(me.menge).append("), ");
+                    String line = "• " + me.variant + ": " + me.menge + "x (MHD: " + me.mhd + ")\n";
+                    sbFull.append(line);
+                    sbShort.append(me.mhd).append(", ");
                 }
-                String s = sb.toString();
-                holder.tvStatus.setText(s.substring(0, s.length() - 2));
+                
+                String shortText = sbShort.toString();
+                holder.tvStatus.setText("MHDs: " + shortText.substring(0, shortText.length() - 2));
+                holder.tvMhdDetails.setText(sbFull.toString().trim());
             } else {
                 holder.tvStatus.setText("Kein MHD hinterlegt");
+                holder.tvMhdDetails.setText("Keine Bestandsdetails verfügbar.");
             }
+
+            holder.llMhdContainer.setVisibility(a.expanded ? View.VISIBLE : View.GONE);
+            
+            holder.itemView.setOnClickListener(v -> {
+                a.expanded = !a.expanded;
+                notifyItemChanged(position);
+            });
         }
 
         @Override public int getItemCount() { return articles.size(); }
 
         static class ViewHolder extends RecyclerView.ViewHolder {
-            TextView tvName, tvQuantity, tvStatus;
+            TextView tvName, tvQuantity, tvStatus, tvMhdDetails;
+            LinearLayout llMhdContainer;
             ViewHolder(View v) {
                 super(v);
                 tvName = v.findViewById(R.id.tvArticleName);
                 tvQuantity = v.findViewById(R.id.tvArticleQuantity);
                 tvStatus = v.findViewById(R.id.tvLastAdded);
+                tvMhdDetails = v.findViewById(R.id.tvMhdDetails);
+                llMhdContainer = v.findViewById(R.id.llMhdContainer);
             }
         }
     }

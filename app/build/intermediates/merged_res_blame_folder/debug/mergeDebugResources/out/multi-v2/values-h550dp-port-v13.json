@@ -4,7 +4,7 @@
             "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-36:/values-h550dp-port-v13/values-h550dp-port-v13.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.5.0\\transforms\\88753d9d5bf1dd37a8016b30074985b6\\transformed\\material-1.11.0\\res\\values-h550dp-port-v13\\values-h550dp-port-v13.xml",
+                    "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.5.1\\transforms\\79ce1edad6b86e5abcceabfb22645abd\\transformed\\material-1.11.0\\res\\values-h550dp-port-v13\\values-h550dp-port-v13.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

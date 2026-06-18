@@ -1,17 +1,11 @@
 package com.example.lagerverwaltung;
 
-import android.app.DatePickerDialog;
-import android.app.admin.DevicePolicyManager;
-import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.text.InputType;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -20,65 +14,53 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
+
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.util.Calendar;
-import java.util.Locale;
+import java.util.ArrayList;
+import java.util.List;
 
 import okhttp3.Call;
 import okhttp3.Callback;
-import okhttp3.MediaType;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 public class MainActivity extends AppCompatActivity {
 
-    // --- BACKEND KONFIGURATION ---
-    private static final String BASE_URL = "http://127.0.0.1:5000/";
-    private static final String API_KEY = "";
-    private static final String MASTER_PIN = "1234"; 
-    
-    // --- WLAN KONFIGURATION ---
-    private static final String TARGET_SSID = "SecureWLAN";
-    // ------------------------------
-
-    private enum ActionMode {
-        ADD, REMOVE, CREATE
-    }
-
+    public enum ActionMode { ADD, REMOVE, CREATE, MASS_CREATE }
     private ActionMode currentMode;
-    private final OkHttpClient httpClient = new OkHttpClient();
-    private static final MediaType JSON_MEDIA_TYPE =
-            MediaType.get("application/json; charset=utf-8");
 
-    // Puffer für Bluetooth-Scanner (HID)
     private final StringBuilder btScannerBuffer = new StringBuilder();
+    
+    // Scan session state
+    private String activeBarcode = null;
+    private int activeQuantity = 0;
+    private String activeProductName = "Unbekannt";
+    private String activeVariantName = "";
+    private boolean activeIsInternal = false;
+    private AlertDialog batchDialog = null;
+    private EditText etScanBuffer = null;
+    private TextView tvScanStatus = null;
+    private TextView tvScanCount = null;
 
-    private String pendingBarcode;
-    private String pendingQuantity;
+    private final java.util.Map<String, Integer> massScanMap = new java.util.LinkedHashMap<>();
 
     private final ActivityResultLauncher<Intent> scannerLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    String scanResult = result.getData().getStringExtra("SCAN_RESULT");
-                    if (scanResult != null) {
-                        handleScanResult(scanResult);
-                    }
+                    handleScanResult(result.getData().getStringExtra("SCAN_RESULT"));
                 }
             });
 
     private final ActivityResultLauncher<Intent> ocrLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    String mhd = result.getData().getStringExtra("SCAN_RESULT");
-                    if (mhd != null) {
-                        executeBackendRequest(pendingBarcode, pendingQuantity, mhd);
-                    }
+                    executeBackendRequest(activeBarcode, activeQuantity, result.getData().getStringExtra("SCAN_RESULT"));
                 }
             });
 
@@ -86,329 +68,433 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        
-        checkPermissions();
-        setupKioskMode();
-        checkAndConnectWifi();
-
+        KioskManager.checkPermissions(this);
+        KioskManager.setupKioskMode(this);
+        KioskManager.checkAndConnectWifi(this);
         setContentView(R.layout.activity_main);
 
-        // UI Komponenten initialisieren (MaterialCardViews)
         setupCardButton(R.id.btnAddStock, ActionMode.ADD);
         setupCardButton(R.id.btnRemoveStock, ActionMode.REMOVE);
         setupCardButton(R.id.btnCreateArticle, ActionMode.CREATE);
+        setupCardButton(R.id.btnMassCreate, ActionMode.MASS_CREATE);
         
         findViewById(R.id.btnViewArticles).setOnClickListener(v -> {
-            v.animate().scaleX(0.95f).scaleY(0.95f).setDuration(100).withEndAction(() -> {
-                v.animate().scaleX(1f).scaleY(1f).setDuration(100).start();
-                Intent intent = new Intent(this, ArticleListActivity.class);
-                intent.putExtra("BASE_URL", BASE_URL);
-                intent.putExtra("API_KEY", API_KEY);
-                startActivity(intent);
-            }).start();
+            Intent intent = new Intent(this, ArticleListActivity.class);
+            intent.putExtra("BASE_URL", LagerConfig.BASE_URL);
+            intent.putExtra("API_KEY", LagerConfig.API_KEY);
+            startActivity(intent);
         });
 
-        // Versteckte Beenden-Funktion: Langer Klick auf die Status-Karte
         findViewById(R.id.cardStatus).setOnLongClickListener(v -> {
             showAdminExitDialog();
             return true;
         });
     }
 
-    private void showAdminExitDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Administrator-Menü");
-        builder.setMessage("Master-PIN eingeben zum Beenden des Kiosk-Modus:");
-
-        final EditText input = new EditText(this);
-        input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
-        input.setPadding(50, 40, 50, 40);
-        
-        builder.setView(input);
-        builder.setPositiveButton("Beenden", (dialog, which) -> {
-            if (input.getText().toString().equals(MASTER_PIN)) {
-                try {
-                    stopLockTask();
-                    Toast.makeText(this, "Kiosk-Modus beendet", Toast.LENGTH_SHORT).show();
-                    finish(); // Schließt die App
-                } catch (Exception e) {
-                    Toast.makeText(this, "Fehler: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                Toast.makeText(this, "Falscher PIN!", Toast.LENGTH_SHORT).show();
-            }
-        });
-        builder.setNegativeButton("Abbrechen", null);
-        builder.show();
-    }
-
     private void setupCardButton(int id, ActionMode mode) {
-        View card = findViewById(id);
-        card.setOnClickListener(v -> {
-            v.animate().scaleX(0.95f).scaleY(0.95f).setDuration(100).withEndAction(() -> {
-                v.animate().scaleX(1f).scaleY(1f).setDuration(100).start();
-                startScanFlow(mode);
-            }).start();
+        findViewById(id).setOnClickListener(v -> {
+            this.currentMode = mode;
+            showScanPrompt(mode == ActionMode.ADD ? "Zulagerung" : 
+                           (mode == ActionMode.REMOVE ? "Entnahme" : "Neu anlegen"));
         });
     }
 
-    private void checkPermissions() {
-        if (!Settings.canDrawOverlays(this)) {
-            Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    Uri.parse("package:" + getPackageName()));
-            startActivity(intent);
+    private void showScanPrompt(String title) {
+        activeBarcode = null;
+        activeQuantity = 0;
+        activeProductName = "Warte auf Scan...";
+        activeVariantName = "";
+        massScanMap.clear();
+
+        View view = getLayoutInflater().inflate(R.layout.dialog_scan, null);
+        tvScanStatus = view.findViewById(R.id.tvScanStatus);
+        etScanBuffer = view.findViewById(R.id.etScanBuffer);
+        tvScanCount = view.findViewById(R.id.tvScanCount);
+
+        // Hide keyboard when field is focused (to keep scanner focus without blocking screen)
+        etScanBuffer.setShowSoftInputOnFocus(false);
+
+        if (currentMode == ActionMode.MASS_CREATE) {
+            tvScanCount.setVisibility(View.VISIBLE);
         }
-    }
 
-    private void setupKioskMode() {
-        DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
-        ComponentName adminName = new ComponentName(this, MyDeviceAdminReceiver.class);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this)
+                .setTitle(title)
+                .setView(view)
+                .setCancelable(false)
+                .setNegativeButton("Abbrechen", (d, w) -> {
+                    activeBarcode = null;
+                    batchDialog = null;
+                })
+                .setNeutralButton("Kamera nutzen", (d, w) -> {
+                    scannerLauncher.launch(new Intent(this, ScannerActivity.class));
+                })
+                .setPositiveButton(currentMode == ActionMode.MASS_CREATE ? "VERARBEITEN (0)" : "Bestätigen", (d, w) -> {});
 
-        if (dpm.isDeviceOwnerApp(getPackageName())) {
-            try {
-                dpm.setLockTaskPackages(adminName, new String[]{getPackageName(), "com.termux"});
-                
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    dpm.setLockTaskFeatures(adminName, DevicePolicyManager.LOCK_TASK_FEATURE_NONE);
-                }
+        batchDialog = builder.create();
 
-                dpm.setKeyguardDisabled(adminName, true);
-                startLockTask();
-                Toast.makeText(this, "SYSTEM GESPERRT (Lager + Termux)", Toast.LENGTH_LONG).show();
-            } catch (Exception e) {
-                Toast.makeText(this, "Fehler beim Sperren: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        // Handle the scanner input directly on the EditText
+        etScanBuffer.setOnEditorActionListener((v, actionId, event) -> {
+            String barcode = etScanBuffer.getText().toString().trim();
+            if (!barcode.isEmpty()) {
+                etScanBuffer.setText("");
+                handleScanResult(barcode);
             }
-        } else {
-            // --- NUR NORMALER ADMIN (EINGESCHRÄNKT) ---
-            Toast.makeText(this, "HINWEIS: Nur Admin-Rechte. Nutze ADB für Voll-Sperre!", Toast.LENGTH_LONG).show();
-            if (!dpm.isAdminActive(adminName)) {
-                Intent intent = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
-                intent.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, adminName);
-                intent.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Bitte Admin aktivieren");
-                startActivity(intent);
-            }
-        }
+            return true;
+        });
+
+        batchDialog.show();
+        etScanBuffer.requestFocus();
     }
 
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) {
-            checkAndConnectWifi();
-            DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
-            if (dpm.isDeviceOwnerApp(getPackageName())) {
-                try { startLockTask(); } catch (Exception ignored) {}
-            }
-        }
-    }
-
-    // --- WLAN LOGIK ---
-    private void checkAndConnectWifi() {
-        android.net.wifi.WifiManager wifiManager = (android.net.wifi.WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-        if (!wifiManager.isWifiEnabled()) {
-            wifiManager.setWifiEnabled(true);
-        }
-
-        android.net.wifi.WifiInfo info = wifiManager.getConnectionInfo();
-        String currentSsid = info.getSSID().replace("\"", "");
-
-        if (!currentSsid.equals(TARGET_SSID) && !currentSsid.equals("<unknown ssid>")) {
-            // Wir versuchen nicht mehr das Passwort zu setzen, sondern triggern nur die Suche 
-            // nach bekannten Netzwerken, da SecureWLAN bereits am Gerät gespeichert ist.
-            Toast.makeText(this, "Bitte mit " + TARGET_SSID + " verbinden", Toast.LENGTH_SHORT).show();
-            
-            // Da wir Device Owner sind, könnten wir theoretisch Netzwerke erzwingen, 
-            // aber wenn es schon gespeichert ist, reicht meist das Aktivieren von WLAN.
-            wifiManager.startScan(); 
-        }
-    }
-
-    // --- BLUETOOTH SCANNER (HID) LOGIK ---
     @Override
     public boolean dispatchKeyEvent(android.view.KeyEvent event) {
-        if (event.getAction() == android.view.KeyEvent.ACTION_DOWN) {
-            char pressedKey = (char) event.getUnicodeChar();
-            
-            if (event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER) {
+        // If a scan dialog is showing, let its EditText handle the input
+        if (batchDialog != null && batchDialog.isShowing()) {
+            return super.dispatchKeyEvent(event);
+        }
+
+        if (event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER) {
+            if (event.getAction() == android.view.KeyEvent.ACTION_DOWN) {
                 String barcode = btScannerBuffer.toString().trim();
-                if (!barcode.isEmpty()) {
-                    btScannerBuffer.setLength(0); // Puffer leeren
-                    showModeSelectionForBTScan(barcode);
-                }
-                return true;
-            } else if (pressedKey >= 32 && pressedKey <= 126) {
-                btScannerBuffer.append(pressedKey);
+                btScannerBuffer.setLength(0);
+                if (!barcode.isEmpty()) handleScanResult(barcode);
+            }
+            return true;
+        }
+
+        if (event.getAction() == android.view.KeyEvent.ACTION_DOWN) {
+            char c = (char) event.getUnicodeChar();
+            if (c >= 32 && c <= 126) {
+                btScannerBuffer.append(c);
+                if (batchDialog != null && batchDialog.isShowing()) return true;
             }
         }
         return super.dispatchKeyEvent(event);
     }
 
-    private void showModeSelectionForBTScan(String barcode) {
-        String[] options = {"Bestand hinzufügen", "Bestand entnehmen", "Neu anlegen / Verknüpfen"};
-        new AlertDialog.Builder(this)
-                .setTitle("Scanner-Eingabe: " + barcode)
-                .setItems(options, (dialog, which) -> {
-                    switch (which) {
-                        case 0: currentMode = ActionMode.ADD; handleScanResult(barcode); break;
-                        case 1: currentMode = ActionMode.REMOVE; handleScanResult(barcode); break;
-                        case 2: currentMode = ActionMode.CREATE; handleScanResult(barcode); break;
+    private void handleScanResult(String barcode) {
+        findViewById(android.R.id.content).performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+
+        if (currentMode == ActionMode.MASS_CREATE) {
+            int count = massScanMap.getOrDefault(barcode, 0);
+            massScanMap.put(barcode, count + 1);
+            updateMassModeUI();
+            return;
+        }
+
+        if (activeBarcode == null) {
+            activeBarcode = barcode;
+            activeQuantity = 1;
+            lookupBarcodeAndRefreshUI(barcode);
+        } else if (activeBarcode.equals(barcode)) {
+            activeQuantity++;
+            updateBatchDialogUI();
+        } else {
+            activeBarcode = barcode;
+            activeQuantity = 1;
+            activeVariantName = "";
+            lookupBarcodeAndRefreshUI(barcode);
+        }
+    }
+
+    private void lookupBarcodeAndRefreshUI(String barcode) {
+        ProductLookup.lookup(barcode, new ProductLookup.LookupCallback() {
+            @Override
+            public void onSuccess(String productName, String variantName, boolean isInternal) {
+                activeProductName = productName;
+                activeVariantName = variantName;
+                activeIsInternal = isInternal;
+                runOnUiThread(() -> updateBatchDialogUI());
+            }
+
+            @Override
+            public void onNotFound() {
+                runOnUiThread(() -> {
+                    if (currentMode != ActionMode.CREATE) {
+                        Toast.makeText(MainActivity.this, "Artikel unbekannt! Bitte zuerst anlegen.", Toast.LENGTH_LONG).show();
+                        activeBarcode = null;
+                        if (batchDialog != null) batchDialog.dismiss();
+                    } else {
+                        updateBatchDialogUI();
                     }
+                });
+            }
+
+            @Override
+            public void onError(String message) {
+                activeProductName = message;
+                runOnUiThread(() -> updateBatchDialogUI());
+            }
+        });
+    }
+
+    private void updateBatchDialogUI() {
+        if (batchDialog == null || !batchDialog.isShowing()) return;
+
+        String title = (currentMode == ActionMode.ADD ? "Zulagerung" : 
+                       (currentMode == ActionMode.REMOVE ? "Entnahme" : "Neu anlegen"));
+        
+        String msg = "Aktion: " + title + "\n\n" +
+                     "Artikel: " + activeProductName + "\n" +
+                     (activeVariantName.isEmpty() ? "" : "Variante: " + activeVariantName + "\n") +
+                     "Barcode: " + activeBarcode + "\n\n" +
+                     "GEZÄHLTE MENGE: " + activeQuantity + "\n\n" +
+                     "-> Bitte weiter scannen zum Erhöhen\n" +
+                     "-> Bestätigen zum Fortfahren";
+        
+        runOnUiThread(() -> {
+            if (tvScanStatus != null) tvScanStatus.setText(msg);
+            if (etScanBuffer != null) etScanBuffer.requestFocus();
+            
+            batchDialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("BESTÄTIGEN (" + activeQuantity + ")");
+            batchDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+                if (activeBarcode != null) {
+                    batchDialog.dismiss();
+                    if (currentMode == ActionMode.CREATE) {
+                        if (activeIsInternal) {
+                            // Already in DB, just add stock (skipping creation dialog)
+                            startMhdOcr();
+                        } else {
+                            showCreateFlow(activeBarcode, activeProductName, activeVariantName, activeQuantity);
+                        }
+                    } else if (currentMode == ActionMode.ADD) {
+                        startMhdOcr();
+                    } else {
+                        executeBackendRequest(activeBarcode, activeQuantity, null);
+                    }
+                } else {
+                    Toast.makeText(MainActivity.this, "Bitte zuerst einen Artikel scannen", Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
+    }
+
+    private void updateMassModeUI() {
+        if (batchDialog == null || !batchDialog.isShowing()) return;
+
+        StringBuilder sb = new StringBuilder();
+        int totalItems = 0;
+        for (java.util.Map.Entry<String, Integer> entry : massScanMap.entrySet()) {
+            sb.append("• ").append(entry.getKey()).append(" (").append(entry.getValue()).append("x)\n");
+            totalItems += entry.getValue();
+        }
+        
+        String msg = "Bitte weiter scannen...\n\nAktuelle Liste:\n" + sb.toString();
+        final int finalTotal = totalItems;
+        
+        runOnUiThread(() -> {
+            if (tvScanStatus != null) tvScanStatus.setText(msg);
+            if (tvScanCount != null) tvScanCount.setText("Menge Typen: " + massScanMap.size() + " | Gesamt: " + finalTotal);
+            if (etScanBuffer != null) etScanBuffer.requestFocus();
+
+            batchDialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("VERARBEITEN (" + finalTotal + ")");
+            batchDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+                batchDialog.dismiss();
+                processMassCreate();
+            });
+        });
+    }
+
+    private void processMassCreate() {
+        List<String> barcodes = new ArrayList<>(massScanMap.keySet());
+        MassCreator.processNext(barcodes, 0, massScanMap, new MassCreator.MassCallback() {
+            @Override
+            public void onProgress(String barcode, String prefilledName, String prefilledVariant, int qty, List<String> list, int idx) {
+                runOnUiThread(() -> showManualCreateForMass(barcode, prefilledName, prefilledVariant, qty, list, idx));
+            }
+
+            @Override
+            public void onExecuteRequest(String barcode, int qty) {
+                executeBackendRequest(barcode, qty, null);
+            }
+
+            @Override
+            public void onFinished() {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Alle Artikel verarbeitet!", Toast.LENGTH_LONG).show());
+            }
+        });
+    }
+
+    private void showManualCreateForMass(String barcode, String prefill, String prefillVariant, int qty, List<String> list, int idx) {
+        View view = getLayoutInflater().inflate(R.layout.dialog_create_mass, null);
+        EditText etName = view.findViewById(R.id.etProdName);
+        EditText etVar = view.findViewById(R.id.etVarName);
+        EditText etQty = view.findViewById(R.id.etQty);
+        etName.setText(prefill);
+        etVar.setText(prefillVariant);
+        etQty.setText(String.valueOf(qty));
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Neuer Artikel: " + barcode)
+                .setView(view)
+                .setCancelable(false)
+                .setPositiveButton("Speichern & Weiter", (d, w) -> {
+                    String pName = etName.getText().toString().trim();
+                    String vName = etVar.getText().toString().trim();
+                    int finalQty;
+                    try {
+                        finalQty = Integer.parseInt(etQty.getText().toString().trim());
+                    } catch (Exception e) {
+                        finalQty = qty;
+                    }
+
+                    MassCreator.createArticleVariantAndStock(barcode, pName, vName, finalQty, list, idx, massScanMap, new MassCreator.MassCallback() {
+                        @Override public void onProgress(String b, String pn, String pv, int q, List<String> l, int i) {
+                            runOnUiThread(() -> showManualCreateForMass(b, pn, pv, q, l, i));
+                        }
+                        @Override public void onExecuteRequest(String b, int q) { executeBackendRequest(b, q, null); }
+                        @Override public void onFinished() {
+                            runOnUiThread(() -> Toast.makeText(MainActivity.this, "Alle Artikel verarbeitet!", Toast.LENGTH_LONG).show());
+                        }
+                    });
+                })
+                .setNegativeButton("Überspringen", (d, w) -> {
+                    List<String> barcodes = new ArrayList<>(massScanMap.keySet());
+                    MassCreator.processNext(barcodes, idx + 1, massScanMap, new MassCreator.MassCallback() {
+                        @Override public void onProgress(String b, String pn, String pv, int q, List<String> l, int i) {
+                            runOnUiThread(() -> showManualCreateForMass(b, pn, pv, q, l, i));
+                        }
+                        @Override public void onExecuteRequest(String b, int q) { executeBackendRequest(b, q, null); }
+                        @Override public void onFinished() {
+                            runOnUiThread(() -> Toast.makeText(MainActivity.this, "Alle Artikel verarbeitet!", Toast.LENGTH_LONG).show());
+                        }
+                    });
+                })
+                .show();
+    }
+
+    private void startMhdOcr() {
+        Intent i = new Intent(this, ScannerActivity.class);
+        i.putExtra("OCR_MODE", true);
+        ocrLauncher.launch(i);
+    }
+
+    private void showCreateFlow(String barcode, String prefilledName, String prefilledVar, int prefilledQty) {
+        View view = getLayoutInflater().inflate(R.layout.dialog_create_mass, null);
+        EditText etName = view.findViewById(R.id.etProdName);
+        EditText etVar = view.findViewById(R.id.etVarName);
+        EditText etQty = view.findViewById(R.id.etQty);
+        etName.setText(prefilledName);
+        etVar.setText(prefilledVar);
+        etQty.setText(String.valueOf(prefilledQty));
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Artikel neu anlegen")
+                .setMessage("Barcode: " + barcode)
+                .setView(view)
+                .setPositiveButton("Speichern & Weiter", (d, w) -> {
+                    String pName = etName.getText().toString().trim();
+                    String vName = etVar.getText().toString().trim();
+                    try {
+                        activeQuantity = Integer.parseInt(etQty.getText().toString().trim());
+                    } catch (Exception e) {
+                        activeQuantity = prefilledQty;
+                    }
+                    activeBarcode = barcode;
+                    activeProductName = pName;
+                    activeVariantName = vName;
+
+                    ArticleManager.createComplete(barcode, pName, vName, new ArticleManager.ArticleCallback() {
+                        @Override
+                        public void onSuccess(String message) {
+                            runOnUiThread(() -> {
+                                Toast.makeText(MainActivity.this, "Artikel angelegt, jetzt MHD scannen", Toast.LENGTH_SHORT).show();
+                                startMhdOcr();
+                            });
+                        }
+
+                        @Override
+                        public void onError(String message) {
+                            runOnUiThread(() -> Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show());
+                        }
+                    });
                 })
                 .setNegativeButton("Abbrechen", null)
                 .show();
     }
 
-    private void startScanFlow(ActionMode mode) {
-        this.currentMode = mode;
-        Intent intent = new Intent(this, ScannerActivity.class);
-        scannerLauncher.launch(intent);
-    }
-
-    private void handleScanResult(String barcode) {
-        String cleanBarcode = barcode.trim();
-        if (currentMode == ActionMode.CREATE) {
-            fetchProductNameFromOFF(cleanBarcode);
-        } else {
-            showQuantityDialog(cleanBarcode);
-        }
-    }
-
-    private void fetchProductNameFromOFF(String barcode) {
-        String url = "https://world.openfoodfacts.org/api/v0/product/" + barcode + ".json";
-        httpClient.newCall(new Request.Builder().url(url).build()).enqueue(new Callback() {
-            @Override
-            public void onFailure(@NonNull Call call, @NonNull IOException e) {
-                runOnUiThread(() -> showNameDialog(barcode, ""));
-            }
-            @Override
-            public void onResponse(@NonNull Call call, @NonNull Response response) {
-                String name = "";
-                try (ResponseBody body = response.body()) {
-                    if (response.isSuccessful() && body != null) {
-                        JSONObject json = new JSONObject(body.string());
-                        if (json.getInt("status") == 1) {
-                            name = json.getJSONObject("product").optString("product_name", "");
-                        }
-                    }
-                } catch (Exception ignored) {}
-                final String finalName = name;
-                runOnUiThread(() -> showNameDialog(barcode, finalName));
-            }
-        });
-    }
-
-    private void showNameDialog(String barcode, String prefilledName) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Neuer Artikel");
-        builder.setMessage("Name für Barcode: " + barcode);
-        
-        final EditText input = new EditText(this);
-        input.setPadding(50, 40, 50, 40);
-        input.setText(prefilledName);
-        input.setHint("z.B. Coca Cola 0.5L");
-        
-        builder.setView(input);
-        builder.setPositiveButton("Speichern", (dialog, which) -> {
-            String name = input.getText().toString().trim();
-            if (!name.isEmpty()) executeBackendRequest(barcode, name, null);
-        });
-        builder.setNegativeButton("Abbrechen", null);
-        builder.show();
-    }
-
-    private void showQuantityDialog(String barcode) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Menge erfassen");
-        builder.setMessage("Wie viele Einheiten?");
-        
-        final EditText input = new EditText(this);
-        input.setInputType(InputType.TYPE_CLASS_NUMBER);
-        input.setPadding(50, 40, 50, 40);
-        input.setHint("Anzahl");
-        
-        builder.setView(input);
-        builder.setPositiveButton("OK", (dialog, which) -> {
-            String qty = input.getText().toString().trim();
-            if (qty.isEmpty()) return;
-            if (currentMode == ActionMode.ADD) showDatePicker(barcode, qty);
-            else executeBackendRequest(barcode, qty, null);
-        });
-        builder.setNegativeButton("Abbrechen", null);
-        builder.show();
-    }
-
-    private void showDatePicker(String barcode, String quantity) {
-        this.pendingBarcode = barcode;
-        this.pendingQuantity = quantity;
-        
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Haltbarkeit");
-        builder.setMessage("Wähle eine Methode für das MHD:");
-        
-        builder.setPositiveButton("Kalender", (d, w) -> {
-            Calendar c = Calendar.getInstance();
-            new DatePickerDialog(this, (view, y, m, day) -> {
-                executeBackendRequest(barcode, quantity, String.format(Locale.US, "%04d-%02d-%02d", y, m + 1, day));
-            }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
-        });
-        
-        builder.setNeutralButton("MHD Scannen", (d, w) -> {
-            Intent i = new Intent(this, ScannerActivity.class);
-            i.putExtra("OCR_MODE", true);
-            ocrLauncher.launch(i);
-        });
-        
-        builder.setNegativeButton("Überspringen", (d, w) -> {
-            executeBackendRequest(barcode, quantity, null);
-        });
-        
-        builder.show();
-    }
-
-    private void executeBackendRequest(String barcode, String value, String mhd) {
+    private void executeBackendRequest(String barcode, int qty, String mhd) {
         try {
             JSONObject json = new JSONObject();
-            json.put("barcode", barcode.trim());
-            if (currentMode == ActionMode.CREATE) {
-                json.put("name", value);
-            } else {
-                json.put("menge", Integer.parseInt(value));
-                if (mhd != null) json.put("mhd", mhd);
-            }
-            
-            String endpoint = (currentMode == ActionMode.CREATE ? "artikel_anlegen" : 
-                              (currentMode == ActionMode.ADD ? "hinzufuegen" : "entnehmen"));
-            String url = BASE_URL + endpoint;
+            json.put("barcode", barcode);
+            json.put("menge", qty);
+            if (mhd != null) json.put("mhd", mhd);
 
-            Request.Builder rb = new Request.Builder()
-                    .url(url)
-                    .post(RequestBody.create(json.toString(), JSON_MEDIA_TYPE));
-            
-            if (!API_KEY.isEmpty()) rb.addHeader("X-API-Key", API_KEY);
-            
-            httpClient.newCall(rb.build()).enqueue(new Callback() {
-                @Override public void onFailure(@NonNull Call call, @NonNull IOException e) {
-                    runOnUiThread(() -> Toast.makeText(MainActivity.this, "Netzwerkfehler: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            String endpoint = (currentMode == ActionMode.REMOVE ? "entnehmen" : "hinzufuegen");
+            NetworkClient.getInstance().post(endpoint, json, new Callback() {
+                @Override public void onFailure(@NonNull Call c, @NonNull IOException e) {
+                    runOnUiThread(() -> Snackbar.make(findViewById(android.R.id.content), "Netzwerkfehler", Snackbar.LENGTH_SHORT).show());
                 }
-                @Override public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
-                    final String resBody = response.body() != null ? response.body().string() : "";
+                @Override public void onResponse(@NonNull Call c, @NonNull Response r) throws IOException {
+                    final String res = r.body() != null ? r.body().string() : "";
                     runOnUiThread(() -> {
-                        try {
-                            JSONObject resJson = new JSONObject(resBody);
-                            String message = resJson.optString("message", response.isSuccessful() ? "Erfolg!" : "Fehler");
-                            if (response.isSuccessful()) {
-                                Toast.makeText(MainActivity.this, "Buchung erfolgreich!", Toast.LENGTH_SHORT).show();
+                        if (r.isSuccessful()) {
+                            if (currentMode == ActionMode.REMOVE) {
+                                try {
+                                    JSONObject jo = new JSONObject(res);
+                                    JSONArray fifo = jo.getJSONObject("data").getJSONArray("fifo");
+                                    StringBuilder sb = new StringBuilder("Haltbarkeiten entnommen:\n\n");
+                                    for (int i = 0; i < fifo.length(); i++) {
+                                        JSONObject item = fifo.getJSONObject(i);
+                                        sb.append("• ").append(item.getInt("entnommen"))
+                                          .append("x MHD: ").append(item.optString("mhd", "Kein"))
+                                          .append("\n");
+                                    }
+                                    new MaterialAlertDialogBuilder(MainActivity.this)
+                                            .setTitle("Entnahme erfolgreich")
+                                            .setMessage(sb.toString())
+                                            .setPositiveButton("OK", null)
+                                            .show();
+                                } catch (Exception e) {
+                                    Toast.makeText(MainActivity.this, "Bestand aktualisiert", Toast.LENGTH_SHORT).show();
+                                }
                             } else {
-                                Toast.makeText(MainActivity.this, "Fehler: " + message, Toast.LENGTH_LONG).show();
+                                Toast.makeText(MainActivity.this, "Erfolgreich hinzugefügt", Toast.LENGTH_SHORT).show();
                             }
-                        } catch (Exception e) {
-                            Toast.makeText(MainActivity.this, response.isSuccessful() ? "Erfolg!" : "Server-Fehler: " + response.code(), Toast.LENGTH_SHORT).show();
+                        } else {
+                            try {
+                                JSONObject jo = new JSONObject(res);
+                                Snackbar.make(findViewById(android.R.id.content), "Fehler: " + jo.optString("message", "Unbekannt"), Snackbar.LENGTH_LONG).show();
+                            } catch (Exception e) {
+                                Snackbar.make(findViewById(android.R.id.content), "Fehler: " + r.code(), Snackbar.LENGTH_SHORT).show();
+                            }
                         }
                     });
                 }
             });
         } catch (Exception e) {
-            Toast.makeText(this, "Systemfehler: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Systemfehler", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void showAdminExitDialog() {
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+        input.setHint("Master-PIN");
+        int padding = (int) (16 * getResources().getDisplayMetrics().density);
+        
+        android.widget.FrameLayout container = new android.widget.FrameLayout(this);
+        android.widget.FrameLayout.LayoutParams params = new android.widget.FrameLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, 
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.leftMargin = padding;
+        params.rightMargin = padding;
+        input.setLayoutParams(params);
+        container.addView(input);
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Administrator")
+                .setView(container)
+                .setPositiveButton("Beenden", (d, w) -> {
+                    if (input.getText().toString().equals(LagerConfig.MASTER_PIN)) {
+                        stopLockTask();
+                        finish();
+                    } else {
+                        Toast.makeText(this, "Falsche PIN", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Abbrechen", null)
+                .show();
     }
 }
