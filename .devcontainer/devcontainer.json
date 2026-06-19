@@ -1,0 +1,23 @@
+{
+  "name": "Android Build Environment",
+  "image": "mcr.microsoft.com/devcontainers/java:8-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "8",
+      "jdkDistro": "temurin"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-1.8",
+            "path": "/usr/lib/jvm/temurin-8-jdk-amd64",
+            "default": true
+          }
+        ]
+      }
+    }
+  }
+}
