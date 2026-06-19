@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-36:/values-ldrtl-v17/values-ldrtl-v17.xml",
+            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-37:/values-ldrtl-v17/values-ldrtl-v17.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.5.1\\transforms\\79ce1edad6b86e5abcceabfb22645abd\\transformed\\material-1.11.0\\res\\values-ldrtl-v17\\values-ldrtl-v17.xml",

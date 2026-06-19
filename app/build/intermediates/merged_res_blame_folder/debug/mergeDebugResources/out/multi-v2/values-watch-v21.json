@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-36:/values-watch-v21/values-watch-v21.xml",
+            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-37:/values-watch-v21/values-watch-v21.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.5.1\\transforms\\a7307d992c3d156434689321bab50a6a\\transformed\\appcompat-1.7.1\\res\\values-watch-v21\\values-watch-v21.xml",

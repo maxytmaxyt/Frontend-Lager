@@ -27,7 +27,7 @@
         tools:targetApi="31">
 
         <receiver
-            android:name=".MyDeviceAdminReceiver"
+            android:name=".receiver.MyDeviceAdminReceiver"
             android:label="Lagerverwaltung Admin"
             android:permission="android.permission.BIND_DEVICE_ADMIN"
             android:exported="true">
@@ -40,7 +40,7 @@
         </receiver>
 
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -49,12 +49,16 @@
         </activity>
 
         <activity
-            android:name=".ScannerActivity"
+            android:name=".ui.ScannerActivity"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".ArticleListActivity"
+            android:name=".ui.ArticleListActivity"
             android:label="Artikelliste" />
+
+        <activity
+            android:name=".ui.AdminActivity"
+            android:label="Admin-Bereich" />
 
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"

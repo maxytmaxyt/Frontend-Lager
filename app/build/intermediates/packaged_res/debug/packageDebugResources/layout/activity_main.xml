@@ -33,30 +33,32 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Connection Status -->
+            <!-- Status Header -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="1dp"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
                 app:strokeWidth="1dp"
-                app:strokeColor="@color/divider">
+                app:strokeColor="@color/divider"
+                app:cardBackgroundColor="@color/surface">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="12dp"
+                    android:padding="16dp"
                     android:gravity="center_vertical">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
                         android:src="@android:drawable/stat_sys_data_bluetooth"
                         app:tint="@color/success"
-                        android:layout_marginEnd="12dp" />
+                        android:layout_marginEnd="16dp"
+                        android:importantForAccessibility="no" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -67,9 +69,9 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Scanner-Status"
+                            android:text="System-Status"
                             android:textStyle="bold"
-                            android:textSize="14sp"
+                            android:textSize="15sp"
                             android:textColor="@color/text_main" />
 
                         <TextView
@@ -89,105 +91,67 @@
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_main"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="12dp"
                 android:layout_marginStart="4dp"/>
 
-            <GridLayout
+            <!-- Main Button: Wareneingang -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnAddStock"
+                style="@style/DashboardCard"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginBottom="8dp">
+                <LinearLayout style="@style/DashboardCardContent" android:orientation="horizontal" android:padding="16dp">
+                    <ImageView style="@style/DashboardIcon"
+                        android:layout_width="32dp" android:layout_height="32dp"
+                        android:src="@android:drawable/ic_input_add"
+                        app:tint="@color/status_add"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginBottom="0dp" />
+                    <TextView style="@style/DashboardText"
+                        android:textSize="17sp"
+                        android:text="Wareneingang / Aufnahme" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Bottom Row: Entnahme & Liste -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:columnCount="2"
-                android:alignmentMode="alignMargins">
+                android:orientation="horizontal"
+                android:baselineAligned="false">
 
-                <!-- Add Stock -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnAddStock"
-                    style="@style/DashboardCard"
-                    app:cardBackgroundColor="@color/status_add">
-                    <LinearLayout style="@style/DashboardCardContent">
-                        <ImageView style="@style/DashboardIcon" android:src="@android:drawable/ic_input_add" />
-                        <TextView style="@style/DashboardText" android:text="Zulagerung" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Remove Stock -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnRemoveStock"
                     style="@style/DashboardCard"
-                    app:cardBackgroundColor="@color/status_remove">
+                    android:layout_width="0dp"
+                    android:layout_height="120dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp">
                     <LinearLayout style="@style/DashboardCardContent">
-                        <ImageView style="@style/DashboardIcon" android:src="@android:drawable/ic_delete" />
+                        <ImageView style="@style/DashboardIcon"
+                            android:src="@android:drawable/ic_delete"
+                            app:tint="@color/status_remove" />
                         <TextView style="@style/DashboardText" android:text="Entnahme" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Create Article -->
                 <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnCreateArticle"
+                    android:id="@+id/btnViewArticles"
                     style="@style/DashboardCard"
-                    app:cardBackgroundColor="@color/status_create">
+                    android:layout_width="0dp"
+                    android:layout_height="120dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp">
                     <LinearLayout style="@style/DashboardCardContent">
-                        <ImageView style="@style/DashboardIcon" android:src="@android:drawable/ic_menu_edit" />
-                        <TextView style="@style/DashboardText" android:text="Neu / Link" />
+                        <ImageView style="@style/DashboardIcon"
+                            android:src="@android:drawable/ic_menu_sort_by_size"
+                            app:tint="@color/status_list" />
+                        <TextView style="@style/DashboardText" android:text="Bestandsliste" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Mass Create -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnMassCreate"
-                    style="@style/DashboardCard"
-                    app:cardBackgroundColor="@color/status_mass">
-                    <LinearLayout style="@style/DashboardCardContent">
-                        <ImageView style="@style/DashboardIcon" android:src="@android:drawable/ic_menu_agenda" />
-                        <TextView style="@style/DashboardText" android:text="Massen-Mode" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-            </GridLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="System"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="@color/text_main"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="16dp"
-                android:layout_marginStart="4dp"/>
-
-            <!-- Inventory List -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnViewArticles"
-                android:layout_width="match_parent"
-                android:layout_height="80dp"
-                android:layout_margin="8dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/status_list">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@android:drawable/ic_menu_sort_by_size"
-                        app:tint="#FFFFFF"
-                        android:layout_marginEnd="16dp"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Inventar Übersicht öffnen"
-                        android:textColor="#FFFFFF"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

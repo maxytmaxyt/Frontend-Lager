@@ -16,4 +16,28 @@
     <string name="scan_prompt">Bitte Barcode scannen - Halten Sie das Gerät ruhig für den Fokus</string>
     <string name="btn_view_articles">Artikel-Liste anzeigen</string>
     <string name="api_key_hint">API Key (optional)</string>
+
+    <string name="mode_add">Aufnahme</string>
+    <string name="mode_remove">Entnahme</string>
+    <string name="mode_create">Neu anlegen</string>
+    <string name="btn_confirm">Bestätigen</string>
+    <string name="btn_process">Verarbeiten</string>
+    <string name="btn_camera">Kamera nutzen</string>
+    <string name="btn_save_next">Speichern &amp; Weiter</string>
+    <string name="btn_skip">Überspringen</string>
+    <string name="error_unknown_article">Artikel unbekannt! Bitte zuerst anlegen.</string>
+    <string name="error_scan_first">Bitte zuerst einen Artikel scannen</string>
+    <string name="success_added">Erfolgreich hinzugefügt</string>
+    <string name="success_all_processed">Alle Artikel verarbeitet!</string>
+    <string name="admin_title">Administrator-Bereich</string>
+    <string name="admin_subtitle">Bestandsverwaltung &amp; Systemeinstellungen</string>
+    <string name="admin_quick_actions">Schnellzugriff</string>
+    <string name="admin_edit_stock">Bestand bearbeiten</string>
+    <string name="admin_mass_scan">Massen-Scan</string>
+    <string name="admin_refresh">Aktualisieren</string>
+    <string name="admin_exit_kiosk">App Beenden / Kiosk verlassen</string>
+    <string name="admin_pin_hint">Master-PIN</string>
+    <string name="admin_wrong_pin">Falsche PIN</string>
+    <string name="admin_exit">Beenden</string>
+    <string name="admin_stats_format">%d Artikel insgesamt im System</string>
 </resources>

@@ -42,7 +42,7 @@
         android:theme="@style/Theme.Lagerverwaltung"
         android:usesCleartextTraffic="true" >
         <receiver
-            android:name="com.example.lagerverwaltung.MyDeviceAdminReceiver"
+            android:name="com.example.lagerverwaltung.receiver.MyDeviceAdminReceiver"
             android:exported="true"
             android:label="Lagerverwaltung Admin"
             android:permission="android.permission.BIND_DEVICE_ADMIN" >
@@ -56,7 +56,7 @@
         </receiver>
 
         <activity
-            android:name="com.example.lagerverwaltung.MainActivity"
+            android:name="com.example.lagerverwaltung.ui.MainActivity"
             android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -65,11 +65,14 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.example.lagerverwaltung.ScannerActivity"
+            android:name="com.example.lagerverwaltung.ui.ScannerActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.example.lagerverwaltung.ArticleListActivity"
+            android:name="com.example.lagerverwaltung.ui.ArticleListActivity"
             android:label="Artikelliste" />
+        <activity
+            android:name="com.example.lagerverwaltung.ui.AdminActivity"
+            android:label="Admin-Bereich" />
 
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"

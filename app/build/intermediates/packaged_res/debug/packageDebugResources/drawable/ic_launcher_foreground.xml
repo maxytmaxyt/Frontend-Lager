@@ -4,13 +4,15 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Outer Box -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M31,63.928c0,0 6.4,-11 12.1,-13.1c7.2,-2.6 26,-1.4 26,-1.4l2,-2.9l2.3,3.1c0,0 18.8,-1.2 26,1.4c5.7,2.1 12.1,13.1 12.1,13.1h-80.5z" />
+        android:pathData="M30,35c0,-2.76 2.24,-5 5,-5h38c2.76,0 5,2.24 5,5v38c0,2.76 -2.24,5 -5,5h-38c-2.76,0 -5,-2.24 -5,-5z" />
+
+    <!-- Barcode Pattern -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M66.9,41.2c0.5,0.1 1,0.1 1.4,0.1c1.9,0 3.7,-1.1 4.5,-2.9c1,-2.4 -0.1,-5.1 -2.5,-6.1c-2.4,-1 -5.1,0.1 -6.1,2.5C63.2,37.2 64.4,40.2 66.9,41.2z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M37.7,41.2c0.5,0.1 1,0.1 1.4,0.1c1.9,0 3.7,-1.1 4.5,-2.9c1,-2.4 -0.1,-5.1 -2.5,-6.1c-2.4,-1 -5.1,0.1 -6.1,2.5C34,37.2 35.2,40.2 37.7,41.2z" />
+        android:fillColor="#1A73E8"
+        android:pathData="M38,42h4v24h-4z M46,42h2v24h-2z M52,42h6v24h-6z M62,42h2v24h-2z M68,42h4v24h-4z" />
+
 </vector>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#4285F4</color>
+    <color name="background">#F8F9FA</color>
+    <color name="divider">#DADCE0</color>
+    <color name="error">#D93025</color>
+    <color name="primary">#1A73E8</color>
+    <color name="primary_dark">#1557B0</color>
+    <color name="primary_variant">#1557B0</color>
+    <color name="secondary">#4285F4</color>
+    <color name="status_add">#1E8E3E</color>
+    <color name="status_create">#1A73E8</color>
+    <color name="status_list">#F9AB00</color>
+    <color name="status_mass">#5F6368</color>
+    <color name="status_remove">#D93025</color>
+    <color name="success">#34A853</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_main">#202124</color>
+    <color name="text_secondary">#5F6368</color>
+    <color name="text_white">#FFFFFF</color>
+    <string name="admin_edit_stock">Bestand bearbeiten</string>
+    <string name="admin_exit">Beenden</string>
+    <string name="admin_exit_kiosk">App Beenden / Kiosk verlassen</string>
+    <string name="admin_mass_scan">Massen-Scan</string>
+    <string name="admin_pin_hint">Master-PIN</string>
+    <string name="admin_quick_actions">Schnellzugriff</string>
+    <string name="admin_refresh">Aktualisieren</string>
+    <string name="admin_stats_format">%d Artikel insgesamt im System</string>
+    <string name="admin_subtitle">Bestandsverwaltung &amp; Systemeinstellungen</string>
+    <string name="admin_title">Administrator-Bereich</string>
+    <string name="admin_wrong_pin">Falsche PIN</string>
+    <string name="api_key_hint">API Key (optional)</string>
+    <string name="app_name">Lagerverwaltung</string>
+    <string name="btn_add_stock">Bestand hinzufügen</string>
+    <string name="btn_camera">Kamera nutzen</string>
+    <string name="btn_confirm">Bestätigen</string>
+    <string name="btn_create_article">Artikel neu anlegen</string>
+    <string name="btn_process">Verarbeiten</string>
+    <string name="btn_remove_stock">Bestand entnehmen</string>
+    <string name="btn_save_next">Speichern &amp; Weiter</string>
+    <string name="btn_skip">Überspringen</string>
+    <string name="btn_view_articles">Artikel-Liste anzeigen</string>
+    <string name="dialog_cancel">Abbrechen</string>
+    <string name="dialog_confirm">Senden</string>
+    <string name="dialog_name_title">Artikelname eingeben</string>
+    <string name="dialog_quantity_title">Menge eingeben</string>
+    <string name="error_scan_first">Bitte zuerst einen Artikel scannen</string>
+    <string name="error_unknown_article">Artikel unbekannt! Bitte zuerst anlegen.</string>
+    <string name="mode_add">Aufnahme</string>
+    <string name="mode_create">Neu anlegen</string>
+    <string name="mode_remove">Entnahme</string>
+    <string name="scan_prompt">Bitte Barcode scannen - Halten Sie das Gerät ruhig für den Fokus</string>
+    <string name="server_url_hint">Server-URL (z.B. http://192.168.178.20:5000)</string>
+    <string name="success_added">Erfolgreich hinzugefügt</string>
+    <string name="success_all_processed">Alle Artikel verarbeitet!</string>
+    <string name="toast_empty_input">Eingabe darf nicht leer sein!</string>
+    <string name="toast_empty_url">Bitte zuerst die Server-URL eingeben!</string>
+    <string name="toast_error">Fehler: </string>
+    <string name="toast_scan_cancelled">Scan abgebrochen</string>
+    <string name="toast_success">Erfolgreich gebucht!</string>
+    <style name="DashboardCard">
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/divider</item>
+        <item name="cardBackgroundColor">@color/surface</item>
+    </style>
+    <style name="DashboardCardContent">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">16dp</item>
+    </style>
+    <style name="DashboardIcon">
+        <item name="android:layout_width">32dp</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+    <style name="DashboardText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_main</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="Theme.Lagerverwaltung" parent="Theme.MaterialComponents.Light.NoActionBar">
+        
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_variant</item>
+        <item name="colorOnPrimary">@color/surface</item>
+        
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorSecondaryVariant">@color/secondary</item>
+        <item name="colorOnSecondary">@color/text_main</item>
+
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

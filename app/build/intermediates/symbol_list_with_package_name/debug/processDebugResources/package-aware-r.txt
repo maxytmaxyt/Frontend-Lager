@@ -3238,8 +3238,9 @@ id bounceEnd
 id bounceStart
 id btnAddStock
 id btnCapture
-id btnCreateArticle
-id btnMassCreate
+id btnExitKiosk
+id btnMassAdmin
+id btnRefreshAdmin
 id btnRemoveStock
 id btnViewArticles
 id buttonPanel
@@ -3356,6 +3357,7 @@ id frost
 id fullscreen_header
 id ghost_view
 id ghost_view_holder
+id glide_custom_view_target_tag
 id gone
 id graph
 id graph_wrap
@@ -3384,6 +3386,8 @@ id invisible
 id inward
 id italic
 id item_touch_helper_previous_elevation
+id ivArticleImage
+id ivCategoryChevron
 id jumpToEnd
 id jumpToStart
 id labeled
@@ -3397,6 +3401,7 @@ id line3
 id linear
 id listMode
 id list_item
+id llAdminDetails
 id llMhdContainer
 id m3_side_sheet
 id marquee
@@ -3527,6 +3532,7 @@ id right_icon
 id right_side
 id rounded
 id row_index_key
+id rvAdminArticles
 id rvArticles
 id save_non_transition_alpha
 id save_overlay_view
@@ -3625,6 +3631,7 @@ id titleDividerNoCustom
 id title_template
 id toggle
 id toolbar
+id toolbarAdmin
 id top
 id topPanel
 id touch_outside
@@ -3636,8 +3643,12 @@ id transition_position
 id transition_scene_layoutid_cache
 id transition_transform
 id triangle
+id tvAdminArtName
+id tvAdminStats
+id tvAdminTotalMenge
 id tvArticleName
 id tvArticleQuantity
+id tvCategoryName
 id tvLastAdded
 id tvMhdDetails
 id tvPrompt
@@ -3783,6 +3794,7 @@ layout abc_search_dropdown_item_icons_2line
 layout abc_search_view
 layout abc_select_dialog_material
 layout abc_tooltip
+layout activity_admin
 layout activity_article_list
 layout activity_main
 layout activity_scanner
@@ -3806,7 +3818,9 @@ layout dialog_create_mass
 layout dialog_scan
 layout ime_base_split_test_activity
 layout ime_secondary_split_test_activity
+layout item_admin_article
 layout item_article
+layout item_category_header
 layout m3_alert_dialog
 layout m3_alert_dialog_actions
 layout m3_alert_dialog_title
@@ -3898,6 +3912,17 @@ string abc_searchview_description_voice
 string abc_shareactionprovider_share_with
 string abc_shareactionprovider_share_with_application
 string abc_toolbar_collapse_description
+string admin_edit_stock
+string admin_exit
+string admin_exit_kiosk
+string admin_mass_scan
+string admin_pin_hint
+string admin_quick_actions
+string admin_refresh
+string admin_stats_format
+string admin_subtitle
+string admin_title
+string admin_wrong_pin
 string androidx_startup
 string api_key_hint
 string app_name
@@ -3909,8 +3934,13 @@ string bottomsheet_action_expand_halfway
 string bottomsheet_drag_handle_clicked
 string bottomsheet_drag_handle_content_description
 string btn_add_stock
+string btn_camera
+string btn_confirm
 string btn_create_article
+string btn_process
 string btn_remove_stock
+string btn_save_next
+string btn_skip
 string btn_view_articles
 string call_notification_answer_action
 string call_notification_answer_video_action
@@ -3947,6 +3977,8 @@ string dialog_name_title
 string dialog_quantity_title
 string error_a11y_label
 string error_icon_content_description
+string error_scan_first
+string error_unknown_article
 string exposed_dropdown_menu_content_description
 string fab_transformation_scrim_behavior
 string fab_transformation_sheet_behavior
@@ -3991,6 +4023,9 @@ string material_timepicker_minute
 string material_timepicker_pm
 string material_timepicker_select_time
 string material_timepicker_text_input_mode_description
+string mode_add
+string mode_create
+string mode_remove
 string mtrl_badge_numberless_content_description
 string mtrl_checkbox_button_icon_path_checked
 string mtrl_checkbox_button_icon_path_group_name
@@ -4067,6 +4102,8 @@ string server_url_hint
 string side_sheet_accessibility_pane_title
 string side_sheet_behavior
 string status_bar_notification_info_overflow
+string success_added
+string success_all_processed
 string toast_empty_input
 string toast_empty_url
 string toast_error

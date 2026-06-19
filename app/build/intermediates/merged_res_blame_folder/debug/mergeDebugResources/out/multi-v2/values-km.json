@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-36:/values-km/values-km.xml",
+            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-37:/values-km/values-km.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.5.1\\transforms\\7c5d6def31349915d502fb12c53cddb9\\transformed\\jetified-play-services-basement-18.4.0\\res\\values-km\\values.xml",

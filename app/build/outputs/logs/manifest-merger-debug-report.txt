@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:2:1-65:12
-INJECTED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:2:1-65:12
-INJECTED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:2:1-65:12
-INJECTED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:2:1-65:12
+ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:2:1-69:12
+INJECTED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:2:1-69:12
+INJECTED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:2:1-69:12
+INJECTED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:2:1-69:12
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\79ce1edad6b86e5abcceabfb22645abd\transformed\material-1.11.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\9cc589bd26b4e67a336adbf6b111bc3e\transformed\constraintlayout-2.1.4\AndroidManifest.xml:2:1-11:12
 MERGED from [androidx.camera:camera-video:1.3.4] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\9826424de56ec841583991d42bace392\transformed\jetified-camera-video-1.3.4\AndroidManifest.xml:2:1-7:12
@@ -22,6 +22,7 @@ MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:
 MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\b8f430dc44a81529412b3791cf3f60cd\transformed\jetified-vision-common-17.3.0\AndroidManifest.xml:2:1-18:12
 MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\8482e142acd78046cd7a46b8660998b5\transformed\jetified-common-18.11.0\AndroidManifest.xml:2:1-26:12
 MERGED from [androidx.appcompat:appcompat:1.7.1] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\a7307d992c3d156434689321bab50a6a\transformed\appcompat-1.7.1\AndroidManifest.xml:2:1-7:12
+MERGED from [com.github.bumptech.glide:glide:4.16.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\175ef5fc4bcd244201cc044381c7725f\transformed\jetified-glide-4.16.0\AndroidManifest.xml:2:1-9:12
 MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\0926c3a3548e6ec1bed0c99625a5954a\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:17:1-24:12
 MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\b1204d089bf5ca5686ea2838d42e7a0a\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.mlkit:vision-interfaces:16.3.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\6180e1994f0cda512220f7c8354c846d\transformed\jetified-vision-interfaces-16.3.0\AndroidManifest.xml:2:1-7:12
@@ -56,6 +57,8 @@ MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Administ
 MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\ee2bc5183d4eca1b66c43de64eb6c741\transformed\cardview-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\bdab252583da0b8f3aff981f8febb789\transformed\jetified-startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
 MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\99bd5fe2e5908d6b3107b30b60a69127\transformed\jetified-tracing-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [com.github.bumptech.glide:gifdecoder:4.16.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\54467f5ddfe4df8bf8cf27eb7e019783\transformed\jetified-gifdecoder-4.16.0\AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.exifinterface:exifinterface:1.3.6] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\71475d1af22161bd913814e6f4719b5e\transformed\exifinterface-1.3.6\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\9b453b8c0a3ad2cc2447d1bb15337a8e\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\8a4a41b4cb01d0d442f686b5584d82f0\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
 MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\dcd107c616a8ca5f078b7eae90ac150f\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:15:1-38:12
@@ -63,7 +66,6 @@ MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\
 MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\f7e1b0e0c5db4519009a4148480d1f61\transformed\jetified-transport-api-2.2.1\AndroidManifest.xml:15:1-22:12
 MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\657c67241da025e5e37a59d857a53471\transformed\jetified-firebase-components-16.1.0\AndroidManifest.xml:15:1-23:12
 MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\be66043d91f5a7992af2d0b83e91bdb5\transformed\jetified-firebase-encoders-json-17.1.0\AndroidManifest.xml:15:1-23:12
-MERGED from [androidx.exifinterface:exifinterface:1.3.2] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\035432b03bbb7332bb7017754ae7b559\transformed\exifinterface-1.3.2\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\825227467dc67c469422106307085614\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\2c3381a56401ebb2d895a5910c93b8a6\transformed\documentfile-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\cff3df153f93ac1a925e56dc45a0f8a0\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:17:1-22:12
@@ -121,8 +123,8 @@ ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\And
 	android:name
 		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:15:9-47
 application
-ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:18:5-63:19
-INJECTED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:18:5-63:19
+ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:18:5-67:19
+INJECTED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:18:5-67:19
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\79ce1edad6b86e5abcceabfb22645abd\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\79ce1edad6b86e5abcceabfb22645abd\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\9cc589bd26b4e67a336adbf6b111bc3e\transformed\constraintlayout-2.1.4\AndroidManifest.xml:9:5-20
@@ -185,7 +187,7 @@ MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Administrator\.
 		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:24:9-53
 	android:usesCleartextTraffic
 		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:25:9-44
-receiver#com.example.lagerverwaltung.MyDeviceAdminReceiver
+receiver#com.example.lagerverwaltung.receiver.MyDeviceAdminReceiver
 ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:29:9-40:20
 	android:label
 		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:31:13-50
@@ -194,7 +196,7 @@ ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\And
 	android:permission
 		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:32:13-70
 	android:name
-		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:30:13-50
+		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:30:13-59
 meta-data#android.app.device_admin
 ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:34:13-36:61
 	android:resource
@@ -207,12 +209,12 @@ action#android.app.action.DEVICE_ADMIN_ENABLED
 ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:38:17-82
 	android:name
 		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:38:25-79
-activity#com.example.lagerverwaltung.MainActivity
+activity#com.example.lagerverwaltung.ui.MainActivity
 ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:42:9-49:20
 	android:exported
 		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:44:13-36
 	android:name
-		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:43:13-41
+		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:43:13-44
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
 ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:45:13-48:29
 action#android.intent.action.MAIN
@@ -223,24 +225,30 @@ category#android.intent.category.LAUNCHER
 ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:47:17-77
 	android:name
 		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:47:27-74
-activity#com.example.lagerverwaltung.ScannerActivity
+activity#com.example.lagerverwaltung.ui.ScannerActivity
 ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:51:9-53:52
 	android:screenOrientation
 		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:53:13-49
 	android:name
-		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:52:13-44
-activity#com.example.lagerverwaltung.ArticleListActivity
+		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:52:13-47
+activity#com.example.lagerverwaltung.ui.ArticleListActivity
 ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:55:9-57:44
 	android:label
 		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:57:13-41
 	android:name
-		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:56:13-48
-meta-data#com.google.mlkit.vision.DEPENDENCIES
-ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:59:9-61:39
-	android:value
-		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:61:13-36
+		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:56:13-51
+activity#com.example.lagerverwaltung.ui.AdminActivity
+ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:59:9-61:45
+	android:label
+		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:61:13-42
 	android:name
-		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:60:13-64
+		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:60:13-45
+meta-data#com.google.mlkit.vision.DEPENDENCIES
+ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:63:9-65:39
+	android:value
+		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:65:13-36
+	android:name
+		ADDED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:64:13-64
 uses-sdk
 INJECTED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\Administrator\StudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml
@@ -281,6 +289,8 @@ MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Administrator\.gradle\cac
 MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\8482e142acd78046cd7a46b8660998b5\transformed\jetified-common-18.11.0\AndroidManifest.xml:6:5-44
 MERGED from [androidx.appcompat:appcompat:1.7.1] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\a7307d992c3d156434689321bab50a6a\transformed\appcompat-1.7.1\AndroidManifest.xml:5:5-44
 MERGED from [androidx.appcompat:appcompat:1.7.1] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\a7307d992c3d156434689321bab50a6a\transformed\appcompat-1.7.1\AndroidManifest.xml:5:5-44
+MERGED from [com.github.bumptech.glide:glide:4.16.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\175ef5fc4bcd244201cc044381c7725f\transformed\jetified-glide-4.16.0\AndroidManifest.xml:5:5-7:41
+MERGED from [com.github.bumptech.glide:glide:4.16.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\175ef5fc4bcd244201cc044381c7725f\transformed\jetified-glide-4.16.0\AndroidManifest.xml:5:5-7:41
 MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\0926c3a3548e6ec1bed0c99625a5954a\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.viewpager2:viewpager2:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\0926c3a3548e6ec1bed0c99625a5954a\transformed\jetified-viewpager2-1.0.0\AndroidManifest.xml:20:5-22:41
 MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\b1204d089bf5ca5686ea2838d42e7a0a\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:3:5-44
@@ -349,6 +359,10 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Administrator\.gra
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\bdab252583da0b8f3aff981f8febb789\transformed\jetified-startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
 MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\99bd5fe2e5908d6b3107b30b60a69127\transformed\jetified-tracing-1.0.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\99bd5fe2e5908d6b3107b30b60a69127\transformed\jetified-tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [com.github.bumptech.glide:gifdecoder:4.16.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\54467f5ddfe4df8bf8cf27eb7e019783\transformed\jetified-gifdecoder-4.16.0\AndroidManifest.xml:5:5-7:41
+MERGED from [com.github.bumptech.glide:gifdecoder:4.16.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\54467f5ddfe4df8bf8cf27eb7e019783\transformed\jetified-gifdecoder-4.16.0\AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.6] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\71475d1af22161bd913814e6f4719b5e\transformed\exifinterface-1.3.6\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.6] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\71475d1af22161bd913814e6f4719b5e\transformed\exifinterface-1.3.6\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\9b453b8c0a3ad2cc2447d1bb15337a8e\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\9b453b8c0a3ad2cc2447d1bb15337a8e\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\8a4a41b4cb01d0d442f686b5584d82f0\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
@@ -363,8 +377,6 @@ MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\Administra
 MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\657c67241da025e5e37a59d857a53471\transformed\jetified-firebase-components-16.1.0\AndroidManifest.xml:19:5-21:41
 MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\be66043d91f5a7992af2d0b83e91bdb5\transformed\jetified-firebase-encoders-json-17.1.0\AndroidManifest.xml:19:5-21:41
 MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\be66043d91f5a7992af2d0b83e91bdb5\transformed\jetified-firebase-encoders-json-17.1.0\AndroidManifest.xml:19:5-21:41
-MERGED from [androidx.exifinterface:exifinterface:1.3.2] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\035432b03bbb7332bb7017754ae7b559\transformed\exifinterface-1.3.2\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.exifinterface:exifinterface:1.3.2] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\035432b03bbb7332bb7017754ae7b559\transformed\exifinterface-1.3.2\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\825227467dc67c469422106307085614\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\825227467dc67c469422106307085614\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Administrator\.gradle\caches\9.5.1\transforms\2c3381a56401ebb2d895a5910c93b8a6\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44

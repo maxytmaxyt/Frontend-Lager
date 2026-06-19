@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvScanStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Bitte Barcode scannen..."
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp"
+        android:textColor="@color/text_main" />
+
+    <!-- The "Field" the user asked for -->
+    <EditText
+        android:id="@+id/etScanBuffer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Barcode erscheint hier..."
+        android:inputType="text"
+        android:imeOptions="actionDone"
+        android:background="@android:drawable/editbox_background"
+        android:padding="12dp" />
+
+    <TextView
+        android:id="@+id/tvScanCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gezählte Menge: 0"
+        android:layout_marginTop="16dp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+</LinearLayout>

@@ -1,0 +1,130 @@
+package com.example.lagerverwaltung.ui;
+
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.camera.core.CameraSelector;
+import androidx.camera.core.ImageAnalysis;
+import androidx.camera.core.ImageCapture;
+import androidx.camera.core.ImageCaptureException;
+import androidx.camera.core.ImageProxy;
+import androidx.camera.core.Preview;
+import androidx.camera.lifecycle.ProcessCameraProvider;
+import androidx.camera.view.PreviewView;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import com.example.lagerverwaltung.R;
+import com.example.lagerverwaltung.utils.OcrUtils;
+import com.google.common.util.concurrent.ListenableFuture;
+import com.google.mlkit.vision.barcode.BarcodeScanner;
+import com.google.mlkit.vision.barcode.BarcodeScannerOptions;
+import com.google.mlkit.vision.barcode.BarcodeScanning;
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.TextRecognition;
+import com.google.mlkit.vision.text.TextRecognizer;
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class ScannerActivity extends AppCompatActivity {
+    private PreviewView previewView;
+    private ExecutorService cameraExecutor;
+    private ImageCapture imageCapture;
+    private BarcodeScanner barcodeScanner;
+    private TextRecognizer textRecognizer;
+    private boolean isProcessing = false, ocrMode = false;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_scanner);
+        previewView = findViewById(R.id.previewView);
+        cameraExecutor = Executors.newSingleThreadExecutor();
+        ocrMode = getIntent().getBooleanExtra("OCR_MODE", false);
+        barcodeScanner = BarcodeScanning.getClient(new BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS).build());
+        textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+        setupUI();
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) startCamera();
+        else ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA}, 101);
+    }
+
+    private void setupUI() {
+        TextView tvPrompt = findViewById(R.id.tvPrompt);
+        View btnCapture = findViewById(R.id.btnCapture);
+        View scannerFrame = findViewById(R.id.viewScannerFrame);
+        if (ocrMode) {
+            tvPrompt.setText("MHD deutlich fotografieren");
+            btnCapture.setVisibility(View.VISIBLE);
+            scannerFrame.setScaleY(0.5f);
+            btnCapture.setOnClickListener(v -> { v.setEnabled(false); takePhotoAndProcess(); });
+        }
+    }
+
+    private void startCamera() {
+        ListenableFuture<ProcessCameraProvider> future = ProcessCameraProvider.getInstance(this);
+        future.addListener(() -> {
+            try {
+                ProcessCameraProvider provider = future.get();
+                Preview preview = new Preview.Builder().build();
+                preview.setSurfaceProvider(previewView.getSurfaceProvider());
+                imageCapture = new ImageCapture.Builder().build();
+                ImageAnalysis analysis = new ImageAnalysis.Builder().setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build();
+                analysis.setAnalyzer(cameraExecutor, image -> {
+                    if (!ocrMode && !isProcessing) processBarcode(image); else image.close();
+                });
+                provider.unbindAll();
+                provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture, analysis);
+            } catch (Exception e) { Log.e("Scanner", "Camera fail", e); }
+        }, ContextCompat.getMainExecutor(this));
+    }
+
+    @SuppressWarnings("UnsafeOptInUsageError")
+    private void processBarcode(ImageProxy imageProxy) {
+        if (imageProxy.getImage() == null) return;
+        InputImage image = InputImage.fromMediaImage(imageProxy.getImage(), imageProxy.getImageInfo().getRotationDegrees());
+        barcodeScanner.process(image).addOnSuccessListener(barcodes -> {
+            for (Barcode b : barcodes) {
+                if (b.getRawValue() != null) { isProcessing = true; handleResult(b.getRawValue()); break; }
+            }
+        }).addOnCompleteListener(t -> imageProxy.close());
+    }
+
+    private void takePhotoAndProcess() {
+        if (isProcessing) return;
+        isProcessing = true;
+        imageCapture.takePicture(cameraExecutor, new ImageCapture.OnImageCapturedCallback() {
+            @Override public void onCaptureSuccess(@NonNull ImageProxy proxy) { processOcr(proxy); }
+            @Override public void onError(@NonNull ImageCaptureException e) {
+                isProcessing = false; runOnUiThread(() -> Toast.makeText(ScannerActivity.this, "Fehler", Toast.LENGTH_SHORT).show());
+            }
+        });
+    }
+
+    @SuppressWarnings("UnsafeOptInUsageError")
+    private void processOcr(ImageProxy proxy) {
+        if (proxy.getImage() == null) return;
+        InputImage image = InputImage.fromMediaImage(proxy.getImage(), proxy.getImageInfo().getRotationDegrees());
+        textRecognizer.process(image).addOnSuccessListener(text -> {
+            String date = OcrUtils.findDateInText(text.getText());
+            if (date != null) handleResult(date);
+            else runOnUiThread(() -> OcrUtils.showManualDateDialog(this, d -> handleResult(d), () -> { isProcessing = false; finish(); }));
+        }).addOnCompleteListener(t -> proxy.close());
+    }
+
+    private void handleResult(String result) {
+        Intent i = new Intent(); i.putExtra("SCAN_RESULT", result);
+        setResult(RESULT_OK, i); finish();
+    }
+
+    @Override protected void onDestroy() {
+        super.onDestroy(); cameraExecutor.shutdown(); barcodeScanner.close(); textRecognizer.close();
+    }
+}

@@ -1,0 +1,192 @@
+package com.example.lagerverwaltung.ui.dialogs;
+
+import android.content.Intent;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import com.example.lagerverwaltung.R;
+import com.example.lagerverwaltung.api.ProductLookup;
+import com.example.lagerverwaltung.core.ActionMode;
+import com.example.lagerverwaltung.network.BackendApi;
+import com.example.lagerverwaltung.ui.ScannerActivity;
+import com.example.lagerverwaltung.utils.ArticleManager;
+import com.example.lagerverwaltung.utils.MassCreator;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ScanDialogManager {
+    private final AppCompatActivity activity;
+    private final ActivityResultLauncher<Intent> scannerLauncher, ocrLauncher;
+    private final StringBuilder keyBuffer = new StringBuilder();
+    private final Map<String, Integer> massScanMap = new LinkedHashMap<>();
+    
+    private ActionMode mode;
+    private AlertDialog dialog;
+    private EditText etBuffer;
+    private TextView tvStatus, tvCount;
+    private String activeBarcode, activeName, activeVar, activeCat, activeImg;
+    private int activeQty;
+    private boolean activeInternal;
+
+    public ScanDialogManager(AppCompatActivity activity, ActivityResultLauncher<Intent> sL, ActivityResultLauncher<Intent> oL) {
+        this.activity = activity; this.scannerLauncher = sL; this.ocrLauncher = oL;
+    }
+
+    public void startMode(ActionMode mode) {
+        this.mode = mode; activeBarcode = null; activeQty = 0; massScanMap.clear();
+        View v = activity.getLayoutInflater().inflate(R.layout.dialog_scan, null);
+        tvStatus = v.findViewById(R.id.tvScanStatus);
+        etBuffer = v.findViewById(R.id.etScanBuffer);
+        tvCount = v.findViewById(R.id.tvScanCount);
+        etBuffer.setShowSoftInputOnFocus(false);
+        if (mode == ActionMode.MASS_CREATE) tvCount.setVisibility(View.VISIBLE);
+
+        dialog = new MaterialAlertDialogBuilder(activity).setTitle(getModeTitle())
+                .setView(v).setCancelable(false)
+                .setNegativeButton(R.string.dialog_cancel, (d, w) -> dialog = null)
+                .setNeutralButton(R.string.btn_camera, (d, w) -> scannerLauncher.launch(new Intent(activity, ScannerActivity.class)))
+                .setPositiveButton(R.string.btn_confirm, (d, w) -> {}).create();
+
+        etBuffer.setOnEditorActionListener((view, id, ev) -> {
+            String b = etBuffer.getText().toString().trim();
+            if (!b.isEmpty()) { etBuffer.setText(""); handleScanResult(b); }
+            return true;
+        });
+        dialog.show();
+        etBuffer.requestFocus();
+    }
+
+    private String getModeTitle() {
+        if (mode == ActionMode.ADD) return activity.getString(R.string.mode_add);
+        if (mode == ActionMode.REMOVE) return activity.getString(R.string.mode_remove);
+        return activity.getString(R.string.mode_create);
+    }
+
+    public void handleScanResult(String barcode) {
+        activity.findViewById(android.R.id.content).performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+        if (mode == ActionMode.MASS_CREATE) {
+            massScanMap.put(barcode, massScanMap.getOrDefault(barcode, 0) + 1);
+            updateMassUI(); return;
+        }
+        if (activeBarcode == null || !activeBarcode.equals(barcode)) {
+            activeBarcode = barcode; activeQty = 1; lookupAndRefresh(barcode);
+        } else {
+            activeQty++; updateBatchUI();
+        }
+    }
+
+    private void lookupAndRefresh(String barcode) {
+        ProductLookup.lookup(activity, barcode, new ProductLookup.LookupCallback() {
+            @Override public void onSuccess(String n, String v, String c, String i, boolean in) {
+                activeName = n; activeVar = v; activeCat = c; activeImg = i; activeInternal = in;
+                activity.runOnUiThread(() -> updateBatchUI());
+            }
+            @Override public void onNotFound() {
+                activity.runOnUiThread(() -> {
+                    activeName = "Unbekannter Artikel"; 
+                    activeVar = "Standard";
+                    activeCat = "Unsortiert";
+                    activeImg = "";
+                    activeInternal = false;
+                    updateBatchUI();
+                });
+            }
+            @Override public void onError(String m) { activeName = m; activity.runOnUiThread(() -> updateBatchUI()); }
+        });
+    }
+
+    private void updateBatchUI() {
+        if (dialog == null) return;
+        String statusText = "Artikel: " + activeName + "\nBarcode: " + activeBarcode;
+        if (!activeInternal) statusText += "\n(Wird neu angelegt)";
+        else statusText += "\nMenge: " + activeQty;
+        
+        tvStatus.setText(statusText);
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText(activity.getString(R.string.btn_confirm) + " (" + activeQty + ")");
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            dialog.dismiss();
+            if (mode == ActionMode.REMOVE) {
+                executeFinalRequest(null);
+            } else if (!activeInternal) {
+                showCreateFlow();
+            } else {
+                startOcr();
+            }
+        });
+    }
+
+    private void updateMassUI() {
+        int total = massScanMap.values().stream().mapToInt(i -> i).sum();
+        tvStatus.setText("Gescannt: " + massScanMap.size() + " Typen");
+        tvCount.setText("Gesamtmenge: " + total);
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("Verarbeiten (" + total + ")");
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> { dialog.dismiss(); startMassProcess(); });
+    }
+
+    private void startMassProcess() {
+        List<String> list = new ArrayList<>(massScanMap.keySet());
+        MassCreator.processNext(activity, list, 0, massScanMap, new MassCreator.MassCallback() {
+            @Override public void onProgress(String b, String n, String v, String c, String i, int q, List<String> l, int idx) {
+                activity.runOnUiThread(() -> showManualCreateForMass(b, n, v, c, i, q, l, idx));
+            }
+            @Override public void onExecuteRequest(String b, int q) { executeFinalRequestForMass(b, q); }
+            @Override public void onFinished() { activity.runOnUiThread(() -> Toast.makeText(activity, R.string.success_all_processed, Toast.LENGTH_LONG).show()); }
+        });
+    }
+
+    private void showManualCreateForMass(String b, String n, String v, String c, String i, int q, List<String> l, int idx) {
+        MassCreator.createArticleVariantAndStock(activity, b, n, v, c, i, q, l, idx, massScanMap, new MassCreator.MassCallback() {
+             @Override public void onProgress(String b, String n, String v, String c, String i, int q, List<String> l, int idx) { activity.runOnUiThread(() -> showManualCreateForMass(b, n, v, c, i, q, l, idx)); }
+             @Override public void onExecuteRequest(String b, int q) { executeFinalRequestForMass(b, q); }
+             @Override public void onFinished() { activity.runOnUiThread(() -> Toast.makeText(activity, R.string.success_all_processed, Toast.LENGTH_LONG).show()); }
+        });
+    }
+
+    private void startOcr() {
+        Intent i = new Intent(activity, ScannerActivity.class); i.putExtra("OCR_MODE", true); ocrLauncher.launch(i);
+    }
+
+    public void executeFinalRequest(String mhd) {
+        BackendApi.executeMovement(mode == ActionMode.REMOVE ? ActionMode.REMOVE : ActionMode.ADD, activeBarcode, activeQty, mhd, new BackendApi.ApiCallback() {
+            @Override public void onSuccess(String r) { activity.runOnUiThread(() -> Toast.makeText(activity, "Erfolg!", Toast.LENGTH_SHORT).show()); }
+            @Override public void onError(String m) { activity.runOnUiThread(() -> Toast.makeText(activity, "Buchungsfehler: " + m, Toast.LENGTH_LONG).show()); }
+        });
+    }
+
+    private void executeFinalRequestForMass(String b, int q) {
+        BackendApi.executeMovement(ActionMode.ADD, b, q, null, new BackendApi.ApiCallback() {
+            @Override public void onSuccess(String r) {} @Override public void onError(String m) {}
+        });
+    }
+
+    private void showCreateFlow() {
+        ArticleManager.createComplete(activeBarcode, activeName, activeVar, activeCat, activeImg, new ArticleManager.ArticleCallback() {
+            @Override public void onSuccess(String m) { activity.runOnUiThread(() -> startOcr()); }
+            @Override public void onError(String m) { activity.runOnUiThread(() -> Toast.makeText(activity, "Erstellung fehlgeschlagen: " + m, Toast.LENGTH_SHORT).show()); }
+        });
+    }
+
+    public boolean onKeyEvent(KeyEvent event) {
+        if (dialog != null && dialog.isShowing()) return false;
+        if (event.getKeyCode() == KeyEvent.KEYCODE_ENTER) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                String b = keyBuffer.toString().trim(); keyBuffer.setLength(0);
+                if (!b.isEmpty()) handleScanResult(b);
+            }
+            return true;
+        }
+        if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            char c = (char) event.getUnicodeChar();
+            if (c >= 32 && c <= 126) keyBuffer.append(c);
+        }
+        return false;
+    }
+}
