@@ -40,6 +40,7 @@ public class ScannerActivity extends AppCompatActivity {
     private ImageCapture imageCapture;
     private BarcodeScanner barcodeScanner;
     private TextRecognizer textRecognizer;
+    private androidx.appcompat.app.AlertDialog mhdDialog;
     private boolean isProcessing = false, ocrMode = false;
 
     @Override
@@ -76,7 +77,11 @@ public class ScannerActivity extends AppCompatActivity {
                 Preview preview = new Preview.Builder().build();
                 preview.setSurfaceProvider(previewView.getSurfaceProvider());
                 imageCapture = new ImageCapture.Builder().build();
-                ImageAnalysis analysis = new ImageAnalysis.Builder().setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build();
+                ImageAnalysis analysis = new ImageAnalysis.Builder()
+                        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                        .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888)
+                        .setTargetResolution(new android.util.Size(1280, 720))
+                        .build();
                 analysis.setAnalyzer(cameraExecutor, image -> {
                     if (!ocrMode && !isProcessing) processBarcode(image); else image.close();
                 });
@@ -115,7 +120,7 @@ public class ScannerActivity extends AppCompatActivity {
         textRecognizer.process(image).addOnSuccessListener(text -> {
             String date = OcrUtils.findDateInText(text.getText());
             if (date != null) handleResult(date);
-            else runOnUiThread(() -> OcrUtils.showManualDateDialog(this, d -> handleResult(d), () -> { isProcessing = false; finish(); }));
+            else runOnUiThread(() -> mhdDialog = OcrUtils.showManualDateDialog(this, this::handleResult, () -> { isProcessing = false; finish(); }));
         }).addOnCompleteListener(t -> proxy.close());
     }
 
@@ -125,6 +130,9 @@ public class ScannerActivity extends AppCompatActivity {
     }
 
     @Override protected void onDestroy() {
+        if (mhdDialog != null && mhdDialog.isShowing()) {
+            mhdDialog.dismiss();
+        }
         super.onDestroy(); cameraExecutor.shutdown(); barcodeScanner.close(); textRecognizer.close();
     }
 }

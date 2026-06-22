@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <color name="accent">#4285F4</color>
     <color name="background">#F8F9FA</color>
     <color name="divider">#DADCE0</color>
@@ -18,6 +18,14 @@
     <color name="text_main">#202124</color>
     <color name="text_secondary">#5F6368</color>
     <color name="text_white">#FFFFFF</color>
+    <dimen name="article_image_size">48dp</dimen>
+    <dimen name="article_item_padding">16dp</dimen>
+    <dimen name="article_name_size">16sp</dimen>
+    <dimen name="article_quantity_size">18sp</dimen>
+    <dimen name="category_padding">12dp</dimen>
+    <dimen name="category_text_size">16sp</dimen>
+    <dimen name="search_bar_height">44dp</dimen>
+    <dimen name="search_text_size">14sp</dimen>
     <string name="admin_edit_stock">Bestand bearbeiten</string>
     <string name="admin_exit">Beenden</string>
     <string name="admin_exit_kiosk">App Beenden / Kiosk verlassen</string>
@@ -40,15 +48,23 @@
     <string name="btn_save_next">Speichern &amp; Weiter</string>
     <string name="btn_skip">Überspringen</string>
     <string name="btn_view_articles">Artikel-Liste anzeigen</string>
+    <string name="com.google.firebase.crashlytics.mapping_file_id" tools:ignore="UnusedResources,TypographyDashes" translatable="false">00000000000000000000000000000000</string>
+    <string name="com.google.firebase.crashlytics.version_control_info">""</string>
     <string name="dialog_cancel">Abbrechen</string>
     <string name="dialog_confirm">Senden</string>
     <string name="dialog_name_title">Artikelname eingeben</string>
     <string name="dialog_quantity_title">Menge eingeben</string>
     <string name="error_scan_first">Bitte zuerst einen Artikel scannen</string>
     <string name="error_unknown_article">Artikel unbekannt! Bitte zuerst anlegen.</string>
+    <string name="gcm_defaultSenderId" translatable="false">873643392492</string>
+    <string name="google_api_key" translatable="false">AIzaSyAxboge8xdLkKv5uPBKcIWtQgLyclKoTWQ</string>
+    <string name="google_app_id" translatable="false">1:873643392492:android:9a29e3d08433ba1f5ad4c9</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyAxboge8xdLkKv5uPBKcIWtQgLyclKoTWQ</string>
+    <string name="google_storage_bucket" translatable="false">lagerverwaltung-6ba8e9d4.firebasestorage.app</string>
     <string name="mode_add">Aufnahme</string>
     <string name="mode_create">Neu anlegen</string>
     <string name="mode_remove">Entnahme</string>
+    <string name="project_id" translatable="false">lagerverwaltung-6ba8e9d4</string>
     <string name="scan_prompt">Bitte Barcode scannen - Halten Sie das Gerät ruhig für den Fokus</string>
     <string name="server_url_hint">Server-URL (z.B. http://192.168.178.20:5000)</string>
     <string name="success_added">Erfolgreich hinzugefügt</string>
@@ -59,6 +75,9 @@
     <string name="toast_scan_cancelled">Scan abgebrochen</string>
     <string name="toast_success">Erfolgreich gebucht!</string>
     <style name="DashboardCard">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
         <item name="android:layout_margin">6dp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>

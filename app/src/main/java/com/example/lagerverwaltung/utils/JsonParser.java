@@ -35,8 +35,7 @@ public class JsonParser {
                     JSONArray bArr = vObj.getJSONArray("bestand");
                     for (int j = 0; j < bArr.length(); j++) {
                         JSONObject b = bArr.getJSONObject(j);
-                        MhdEntry me = new MhdEntry(name, b.optString("mhd", "Kein MHD"), b.getInt("menge"));
-                        me.id = b.getInt("id");
+                        MhdEntry me = new MhdEntry(b.getInt("id"), name, b.optString("mhd", "Kein MHD"), b.getInt("menge"));
                         list.add(me);
                     }
                 }

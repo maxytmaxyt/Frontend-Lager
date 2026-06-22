@@ -31,14 +31,14 @@ public class OcrUtils {
         return null;
     }
 
-    public static void showManualDateDialog(Activity activity, DateCallback callback, CancelCallback cancel) {
+    public static androidx.appcompat.app.AlertDialog showManualDateDialog(Activity activity, DateCallback callback, CancelCallback cancel) {
         EditText input = new EditText(activity);
         input.setHint("YYYY-MM-DD");
         input.setInputType(InputType.TYPE_CLASS_DATETIME);
         input.setText(Calendar.getInstance().get(Calendar.YEAR) + "-");
         input.setSelection(input.getText().length());
 
-        new MaterialAlertDialogBuilder(activity).setTitle("MHD nicht erkannt").setMessage("JJJJ-MM-TT eingeben")
+        return new MaterialAlertDialogBuilder(activity).setTitle("MHD nicht erkannt").setMessage("JJJJ-MM-TT eingeben")
                 .setView(input).setCancelable(false)
                 .setPositiveButton("Übernehmen", (d, w) -> {
                     String val = input.getText().toString().trim();

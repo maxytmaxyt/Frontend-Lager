@@ -1,14 +1,19 @@
 package com.example.lagerverwaltung.network;
 
-import androidx.annotation.NonNull;
-import com.example.lagerverwaltung.config.LagerConfig;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 import com.example.lagerverwaltung.core.ActionMode;
+import com.example.lagerverwaltung.data.AppDatabase;
+import com.example.lagerverwaltung.data.dao.LagerDao;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.Response;
-import okhttp3.ResponseBody;
+import org.json.JSONException;
 import org.json.JSONObject;
 import java.io.IOException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class BackendApi {
 
@@ -17,50 +22,135 @@ public class BackendApi {
         void onError(String message);
     }
 
-    public static void executeMovement(ActionMode mode, String barcode, int qty, String mhd, ApiCallback callback) {
+    private static final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private static final Handler mainHandler = new Handler(Looper.getMainLooper());
+
+    public static void executeMovement(final Context context, final ActionMode mode, final String barcode, final int qty, final String mhd, final String lagerort, final ApiCallback callback) {
+        executor.execute(() -> {
+            try {
+                final LagerDao dao = AppDatabase.getDatabase(context).lagerDao();
+                if (mode == ActionMode.REMOVE) {
+                    dao.removeStock(barcode, qty);
+                } else {
+                    dao.addStock(barcode, qty, mhd, lagerort);
+                }
+                
+                mainHandler.post(() -> callback.onSuccess("Erfolg"));
+            } catch (Exception e) {
+                mainHandler.post(() -> callback.onError("Fehler: " + e.getMessage()));
+            }
+        });
+    }
+
+    public static void updateArticle(final Context context, long id, String name, String category, String imageUrl, final ApiCallback callback) {
+        updateArticleFull(context, id, name, category, imageUrl, -1, callback);
+    }
+
+    public static void updateArticleFull(final Context context, long id, String name, String category, String imageUrl, int menge, final ApiCallback callback) {
+        // Erst lokal updaten
+        executor.execute(() -> {
+            try {
+                if (menge >= 0) {
+                    AppDatabase.getDatabase(context).lagerDao().updateArticleFull(id, name, category, imageUrl, menge);
+                } else {
+                    AppDatabase.getDatabase(context).lagerDao().updateArticle(id, name, category, imageUrl);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+
         try {
             JSONObject json = new JSONObject();
-            json.put("barcode", barcode);
-            json.put("menge", qty);
+            if (name != null) json.put("name", name);
+            if (category != null) json.put("kategorie", category);
+            if (imageUrl != null) json.put("image_url", imageUrl);
+            if (menge >= 0) json.put("menge", menge);
+
+            NetworkClient.getInstance().patch("artikel/" + id, json, new Callback() {
+                @Override
+                public void onFailure(Call call, IOException e) {
+                    callback.onError(e.getMessage() != null ? e.getMessage() : "Network error");
+                }
+
+                @Override
+                public void onResponse(Call call, Response response) throws IOException {
+                    String body = response.body() != null ? response.body().string() : "";
+                    if (response.isSuccessful()) {
+                        callback.onSuccess(body);
+                    } else {
+                        callback.onError("Fehler " + id + ": " + response.code());
+                    }
+                }
+            });
+        } catch (JSONException e) {
+            callback.onError("JSON Fehler: " + e.getMessage());
+        }
+    }
+
+    public static void updateStock(final Context context, int id, int menge, String mhd, String lagerort, final ApiCallback callback) {
+        // Erst lokal updaten
+        executor.execute(() -> {
+            try {
+                AppDatabase.getDatabase(context).lagerDao().updateStock(id, menge, mhd);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+
+        try {
+            JSONObject json = new JSONObject();
+            json.put("menge", menge);
             if (mhd != null) json.put("mhd", mhd);
+            if (lagerort != null) json.put("lagerort", lagerort);
+            
+            NetworkClient.getInstance().patch("bestand/" + id, json, new Callback() {
+                @Override
+                public void onFailure(Call call, IOException e) {
+                    callback.onError(e.getMessage() != null ? e.getMessage() : "Network error");
+                }
 
-            String endpoint = (mode == ActionMode.REMOVE ? LagerConfig.ENDPOINT_REMOVE : LagerConfig.ENDPOINT_ADD);
-            NetworkClient.getInstance().post(endpoint, json, createCallback(callback));
-        } catch (Exception e) { callback.onError("Systemfehler"); }
+                @Override
+                public void onResponse(Call call, Response response) throws IOException {
+                    String body = response.body() != null ? response.body().string() : "";
+                    if (response.isSuccessful()) {
+                        callback.onSuccess(body);
+                    } else {
+                        callback.onError("Fehler " + id + ": " + response.code());
+                    }
+                }
+            });
+        } catch (JSONException e) {
+            callback.onError("JSON Fehler: " + e.getMessage());
+        }
     }
 
-    public static void updateArticle(int id, String name, ApiCallback callback) {
-        try {
-            JSONObject json = new JSONObject();
-            json.put("name", name);
-            NetworkClient.getInstance().patch("artikel/" + id, json, createCallback(callback));
-        } catch (Exception e) { callback.onError("Systemfehler"); }
-    }
+    public static void deleteArticle(final Context context, long id, boolean force, final ApiCallback callback) {
+        // Erst lokal löschen
+        executor.execute(() -> {
+            try {
+                AppDatabase.getDatabase(context).lagerDao().deleteArticle(id);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
 
-    public static void deleteArticle(int id, boolean force, ApiCallback callback) {
-        NetworkClient.getInstance().delete("artikel/" + id + (force ? "?force=true" : ""), createCallback(callback));
-    }
+        // Dann API (optional/hintergrund)
+        String rel = "artikel/" + id + (force ? "?force=true" : "");
+        NetworkClient.getInstance().delete(rel, new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                callback.onError(e.getMessage() != null ? e.getMessage() : "Network error");
+            }
 
-    public static void updateStock(int id, Integer qty, String mhd, String loc, ApiCallback callback) {
-        try {
-            JSONObject json = new JSONObject();
-            if (qty != null) json.put("menge", qty);
-            json.put("mhd", mhd);
-            json.put("lagerort", loc);
-            NetworkClient.getInstance().patch("bestand/" + id, json, createCallback(callback));
-        } catch (Exception e) { callback.onError("Systemfehler"); }
-    }
-
-    private static Callback createCallback(ApiCallback callback) {
-        return new Callback() {
-            @Override public void onFailure(@NonNull Call c, @NonNull IOException e) { callback.onError("Netzwerkfehler"); }
-            @Override public void onResponse(@NonNull Call c, @NonNull Response r) throws IOException {
-                try (ResponseBody b = r.body()) {
-                    String s = b != null ? b.string() : "";
-                    if (r.isSuccessful()) callback.onSuccess(s);
-                    else callback.onError("Fehler " + r.code());
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                if (response.isSuccessful()) {
+                    callback.onSuccess("Gelöscht");
+                } else {
+                    callback.onError("API Fehler: " + response.code());
                 }
             }
-        };
+        });
     }
 }

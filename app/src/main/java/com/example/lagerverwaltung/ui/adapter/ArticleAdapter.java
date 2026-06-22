@@ -57,8 +57,19 @@ public class ArticleAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         Article a = item.article;
         h.tvName.setText(a.name);
         h.tvQuantity.setText(String.valueOf(a.menge));
-        if (a.imageUrl != null && !a.imageUrl.isEmpty()) Glide.with(h.itemView).load(a.imageUrl).placeholder(android.R.drawable.ic_menu_gallery).into(h.ivImage);
-        else h.ivImage.setImageResource(android.R.drawable.ic_menu_gallery);
+        
+        h.ivImage.setColorFilter(null); // Reset tint if it was set by placeholder
+        if (a.imageUrl != null && !a.imageUrl.isEmpty()) {
+            Object model = a.imageUrl.startsWith("/") ? new java.io.File(a.imageUrl) : a.imageUrl;
+            Glide.with(h.itemView)
+                .load(model)
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_report_image)
+                .centerCrop()
+                .into(h.ivImage);
+        } else {
+            h.ivImage.setImageResource(android.R.drawable.ic_menu_gallery);
+        }
 
         if (a.mhdEntries != null && !a.mhdEntries.isEmpty()) {
             StringBuilder sb = new StringBuilder();

@@ -14,7 +14,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class AdminDialogManager {
 
-    public static void showExitDialog(Activity activity) {
+    public static androidx.appcompat.app.AlertDialog showExitDialog(Activity activity) {
         final EditText input = new EditText(activity);
         input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
         input.setHint(R.string.admin_pin_hint);
@@ -29,7 +29,7 @@ public class AdminDialogManager {
         input.setLayoutParams(params);
         container.addView(input);
 
-        new MaterialAlertDialogBuilder(activity)
+        return new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.admin_title)
                 .setView(container)
                 .setPositiveButton(R.string.btn_confirm, (d, w) -> {

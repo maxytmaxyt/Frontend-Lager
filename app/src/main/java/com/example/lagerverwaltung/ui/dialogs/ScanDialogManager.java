@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
@@ -12,6 +13,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.lagerverwaltung.R;
 import com.example.lagerverwaltung.api.ProductLookup;
 import com.example.lagerverwaltung.core.ActionMode;
+import com.example.lagerverwaltung.data.AppDatabase;
+import com.example.lagerverwaltung.data.entity.Lagerort;
 import com.example.lagerverwaltung.network.BackendApi;
 import com.example.lagerverwaltung.ui.ScannerActivity;
 import com.example.lagerverwaltung.utils.ArticleManager;
@@ -21,6 +24,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executors;
 
 public class ScanDialogManager {
     private final AppCompatActivity activity;
@@ -32,8 +36,8 @@ public class ScanDialogManager {
     private AlertDialog dialog;
     private EditText etBuffer;
     private TextView tvStatus, tvCount;
-    private String activeBarcode, activeName, activeVar, activeCat, activeImg;
-    private int activeQty;
+    private String activeBarcode, activeName, activeVar, activeCat, activeImg, activeLagerort;
+    private int activeQty, activeCurrentStock;
     private boolean activeInternal;
 
     public ScanDialogManager(AppCompatActivity activity, ActivityResultLauncher<Intent> sL, ActivityResultLauncher<Intent> oL) {
@@ -41,7 +45,7 @@ public class ScanDialogManager {
     }
 
     public void startMode(ActionMode mode) {
-        this.mode = mode; activeBarcode = null; activeQty = 0; massScanMap.clear();
+        this.mode = mode; activeBarcode = null; activeQty = 0; activeCurrentStock = 0; massScanMap.clear();
         View v = activity.getLayoutInflater().inflate(R.layout.dialog_scan, null);
         tvStatus = v.findViewById(R.id.tvScanStatus);
         etBuffer = v.findViewById(R.id.etScanBuffer);
@@ -72,21 +76,34 @@ public class ScanDialogManager {
 
     public void handleScanResult(String barcode) {
         activity.findViewById(android.R.id.content).performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
-        if (mode == ActionMode.MASS_CREATE) {
-            massScanMap.put(barcode, massScanMap.getOrDefault(barcode, 0) + 1);
-            updateMassUI(); return;
-        }
-        if (activeBarcode == null || !activeBarcode.equals(barcode)) {
-            activeBarcode = barcode; activeQty = 1; lookupAndRefresh(barcode);
-        } else {
-            activeQty++; updateBatchUI();
-        }
+        
+        Executors.newSingleThreadExecutor().execute(() -> {
+            final Lagerort lo = AppDatabase.getDatabase(activity).lagerDao().getLagerortByBarcode(barcode);
+            activity.runOnUiThread(() -> {
+                if (lo != null) {
+                    activeLagerort = lo.name;
+                    Toast.makeText(activity, "Lagerort gesetzt: " + activeLagerort, Toast.LENGTH_SHORT).show();
+                    updateBatchUI();
+                    return;
+                }
+
+                if (mode == ActionMode.MASS_CREATE) {
+                    massScanMap.put(barcode, massScanMap.getOrDefault(barcode, 0) + 1);
+                    updateMassUI(); return;
+                }
+                if (activeBarcode == null || !activeBarcode.equals(barcode)) {
+                    activeBarcode = barcode; activeQty = 1; lookupAndRefresh(barcode);
+                } else {
+                    activeQty++; updateBatchUI();
+                }
+            });
+        });
     }
 
     private void lookupAndRefresh(String barcode) {
         ProductLookup.lookup(activity, barcode, new ProductLookup.LookupCallback() {
-            @Override public void onSuccess(String n, String v, String c, String i, boolean in) {
-                activeName = n; activeVar = v; activeCat = c; activeImg = i; activeInternal = in;
+            @Override public void onSuccess(String n, String v, String c, String i, int s, boolean in) {
+                activeName = n; activeVar = v; activeCat = c; activeImg = i; activeCurrentStock = s; activeInternal = in;
                 activity.runOnUiThread(() -> updateBatchUI());
             }
             @Override public void onNotFound() {
@@ -95,6 +112,7 @@ public class ScanDialogManager {
                     activeVar = "Standard";
                     activeCat = "Unsortiert";
                     activeImg = "";
+                    activeCurrentStock = 0;
                     activeInternal = false;
                     updateBatchUI();
                 });
@@ -105,22 +123,65 @@ public class ScanDialogManager {
 
     private void updateBatchUI() {
         if (dialog == null) return;
-        String statusText = "Artikel: " + activeName + "\nBarcode: " + activeBarcode;
-        if (!activeInternal) statusText += "\n(Wird neu angelegt)";
-        else statusText += "\nMenge: " + activeQty;
+        StringBuilder sb = new StringBuilder();
+        if (activeLagerort != null) sb.append("Lagerort: ").append(activeLagerort).append("\n");
+        sb.append("Artikel: ").append(activeName).append("\nBarcode: ").append(activeBarcode);
         
-        tvStatus.setText(statusText);
+        if (activeBarcode != null) {
+            if (!activeInternal) {
+                sb.append("\n(Wird neu angelegt)");
+            } else {
+                sb.append("\nAktueller Bestand: ").append(activeCurrentStock);
+                sb.append("\nNeue Buchung: ").append(activeQty);
+            }
+        }
+        
+        tvStatus.setText(sb.toString());
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText(activity.getString(R.string.btn_confirm) + " (" + activeQty + ")");
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            dialog.dismiss();
             if (mode == ActionMode.REMOVE) {
                 executeFinalRequest(null);
+                dialog.dismiss();
             } else if (!activeInternal) {
-                showCreateFlow();
+                // Bei neuen Artikeln immer Name prüfen/fragen wenn unbekannt
+                if (activeName == null || activeName.equals("Unbekannter Artikel") || activeName.isEmpty()) {
+                    showNameInputDialog();
+                } else {
+                    showCreateFlow();
+                    dialog.dismiss();
+                }
             } else {
                 startOcr();
+                dialog.dismiss();
             }
         });
+    }
+
+    private void showNameInputDialog() {
+        LinearLayout layout = new LinearLayout(activity);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(60, 20, 60, 0);
+        
+        final EditText et = new EditText(activity);
+        et.setHint("Name des Artikels");
+        if (activeName != null && !activeName.equals("Unbekannter Artikel")) et.setText(activeName);
+        layout.addView(et);
+
+        new MaterialAlertDialogBuilder(activity)
+                .setTitle("Name festlegen")
+                .setView(layout)
+                .setPositiveButton("Speichern & Weiter", (d, w) -> {
+                    String name = et.getText().toString().trim();
+                    if (!name.isEmpty()) {
+                        activeName = name;
+                        showCreateFlow();
+                        if (dialog != null) dialog.dismiss();
+                    } else {
+                        Toast.makeText(activity, "Name erforderlich!", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Abbrechen", null)
+                .show();
     }
 
     private void updateMassUI() {
@@ -143,11 +204,36 @@ public class ScanDialogManager {
     }
 
     private void showManualCreateForMass(String b, String n, String v, String c, String i, int q, List<String> l, int idx) {
-        MassCreator.createArticleVariantAndStock(activity, b, n, v, c, i, q, l, idx, massScanMap, new MassCreator.MassCallback() {
-             @Override public void onProgress(String b, String n, String v, String c, String i, int q, List<String> l, int idx) { activity.runOnUiThread(() -> showManualCreateForMass(b, n, v, c, i, q, l, idx)); }
-             @Override public void onExecuteRequest(String b, int q) { executeFinalRequestForMass(b, q); }
-             @Override public void onFinished() { activity.runOnUiThread(() -> Toast.makeText(activity, R.string.success_all_processed, Toast.LENGTH_LONG).show()); }
-        });
+        // Falls bei Massenerstellung der Name unbekannt ist, auch hier fragen
+        if (n == null || n.equals("Unbekannter Artikel") || n.isEmpty()) {
+            LinearLayout layout = new LinearLayout(activity);
+            layout.setOrientation(LinearLayout.VERTICAL);
+            layout.setPadding(60, 20, 60, 0);
+            final EditText et = new EditText(activity);
+            et.setHint("Name für Barcode " + b);
+            layout.addView(et);
+
+            new MaterialAlertDialogBuilder(activity)
+                .setTitle("Unbekannter Artikel")
+                .setView(layout)
+                .setCancelable(false)
+                .setPositiveButton("OK", (d, w) -> {
+                    String name = et.getText().toString().trim();
+                    if (name.isEmpty()) name = "Unbekannt_" + b;
+                    final String finalName = name;
+                    MassCreator.createArticleVariantAndStock(activity, b, finalName, v, c, i, q, l, idx, massScanMap, new MassCreator.MassCallback() {
+                        @Override public void onProgress(String b, String n, String v, String c, String i, int q, List<String> l, int idx) { activity.runOnUiThread(() -> showManualCreateForMass(b, n, v, c, i, q, l, idx)); }
+                        @Override public void onExecuteRequest(String b, int q) { executeFinalRequestForMass(b, q); }
+                        @Override public void onFinished() { activity.runOnUiThread(() -> Toast.makeText(activity, R.string.success_all_processed, Toast.LENGTH_LONG).show()); }
+                    });
+                }).show();
+        } else {
+            MassCreator.createArticleVariantAndStock(activity, b, n, v, c, i, q, l, idx, massScanMap, new MassCreator.MassCallback() {
+                 @Override public void onProgress(String b, String n, String v, String c, String i, int q, List<String> l, int idx) { activity.runOnUiThread(() -> showManualCreateForMass(b, n, v, c, i, q, l, idx)); }
+                 @Override public void onExecuteRequest(String b, int q) { executeFinalRequestForMass(b, q); }
+                 @Override public void onFinished() { activity.runOnUiThread(() -> Toast.makeText(activity, R.string.success_all_processed, Toast.LENGTH_LONG).show()); }
+            });
+        }
     }
 
     private void startOcr() {
@@ -155,23 +241,30 @@ public class ScanDialogManager {
     }
 
     public void executeFinalRequest(String mhd) {
-        BackendApi.executeMovement(mode == ActionMode.REMOVE ? ActionMode.REMOVE : ActionMode.ADD, activeBarcode, activeQty, mhd, new BackendApi.ApiCallback() {
+        BackendApi.executeMovement(activity, mode == ActionMode.REMOVE ? ActionMode.REMOVE : ActionMode.ADD, activeBarcode, activeQty, mhd, activeLagerort, new BackendApi.ApiCallback() {
             @Override public void onSuccess(String r) { activity.runOnUiThread(() -> Toast.makeText(activity, "Erfolg!", Toast.LENGTH_SHORT).show()); }
             @Override public void onError(String m) { activity.runOnUiThread(() -> Toast.makeText(activity, "Buchungsfehler: " + m, Toast.LENGTH_LONG).show()); }
         });
     }
 
     private void executeFinalRequestForMass(String b, int q) {
-        BackendApi.executeMovement(ActionMode.ADD, b, q, null, new BackendApi.ApiCallback() {
+        BackendApi.executeMovement(activity, ActionMode.ADD, b, q, null, activeLagerort, new BackendApi.ApiCallback() {
             @Override public void onSuccess(String r) {} @Override public void onError(String m) {}
         });
     }
 
     private void showCreateFlow() {
-        ArticleManager.createComplete(activeBarcode, activeName, activeVar, activeCat, activeImg, new ArticleManager.ArticleCallback() {
+        ArticleManager.createComplete(activity, activeBarcode, activeName, activeVar, activeCat, activeImg, new ArticleManager.ArticleCallback() {
             @Override public void onSuccess(String m) { activity.runOnUiThread(() -> startOcr()); }
             @Override public void onError(String m) { activity.runOnUiThread(() -> Toast.makeText(activity, "Erstellung fehlgeschlagen: " + m, Toast.LENGTH_SHORT).show()); }
         });
+    }
+
+    public void dismiss() {
+        if (dialog != null && dialog.isShowing()) {
+            dialog.dismiss();
+        }
+        dialog = null;
     }
 
     public boolean onKeyEvent(KeyEvent event) {

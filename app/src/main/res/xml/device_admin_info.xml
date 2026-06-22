@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <device-admin xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-policies>
+        <!-- Standard security policies -->
         <limit-password />
         <watch-login />
         <reset-password />
@@ -10,5 +11,13 @@
         <encrypted-storage />
         <disable-camera />
         <disable-keyguard-features />
+
+        <!-- Expanded policies (some require profile/device owner) -->
+        <set-global-proxy />
+        <install-ca-cert />
+        <manage-ca-certs />
+        <capture-screen />
+        <disable-statusbar />
+        <lock-task-mode />
     </uses-policies>
 </device-admin>

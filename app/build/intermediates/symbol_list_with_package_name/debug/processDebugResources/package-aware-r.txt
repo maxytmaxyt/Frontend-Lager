@@ -2210,9 +2210,15 @@ dimen abc_text_size_subtitle_material_toolbar
 dimen abc_text_size_title_material
 dimen abc_text_size_title_material_toolbar
 dimen appcompat_dialog_background_inset
+dimen article_image_size
+dimen article_item_padding
+dimen article_name_size
+dimen article_quantity_size
 dimen cardview_compat_inset_shadow
 dimen cardview_default_elevation
 dimen cardview_default_radius
+dimen category_padding
+dimen category_text_size
 dimen clock_face_margin_start
 dimen compat_button_inset_horizontal_material
 dimen compat_button_inset_vertical_material
@@ -2916,6 +2922,8 @@ dimen notification_small_icon_size_as_large
 dimen notification_subtext_size
 dimen notification_top_pad
 dimen notification_top_pad_large_text
+dimen search_bar_height
+dimen search_text_size
 dimen tooltip_corner_radius
 dimen tooltip_horizontal_padding
 dimen tooltip_margin
@@ -3237,8 +3245,11 @@ id bounceBoth
 id bounceEnd
 id bounceStart
 id btnAddStock
+id btnAdminDeleteArticle
+id btnBackupAdmin
 id btnCapture
 id btnExitKiosk
+id btnLagerorteAdmin
 id btnMassAdmin
 id btnRefreshAdmin
 id btnRemoveStock
@@ -3386,6 +3397,7 @@ id invisible
 id inward
 id italic
 id item_touch_helper_previous_elevation
+id ivAdminArtImage
 id ivArticleImage
 id ivCategoryChevron
 id jumpToEnd
@@ -3403,6 +3415,7 @@ id listMode
 id list_item
 id llAdminDetails
 id llMhdContainer
+id loadingProgress
 id m3_side_sheet
 id marquee
 id masked
@@ -3650,6 +3663,7 @@ id tvArticleName
 id tvArticleQuantity
 id tvCategoryName
 id tvLastAdded
+id tvLoadingStatus
 id tvMhdDetails
 id tvPrompt
 id tvScanCount
@@ -3796,6 +3810,7 @@ layout abc_select_dialog_material
 layout abc_tooltip
 layout activity_admin
 layout activity_article_list
+layout activity_loading
 layout activity_main
 layout activity_scanner
 layout custom_dialog
@@ -3885,6 +3900,8 @@ layout support_simple_spinner_dropdown_item
 mipmap ic_launcher
 mipmap ic_launcher_round
 plurals mtrl_badge_content_description
+raw firebase_common_keep
+raw firebase_crashlytics_keep
 string abc_action_bar_home_description
 string abc_action_bar_up_description
 string abc_action_menu_overflow_description
@@ -3953,6 +3970,8 @@ string character_counter_content_description
 string character_counter_overflowed_content_description
 string character_counter_pattern
 string clear_text_end_icon_content_description
+string com_google_firebase_crashlytics_mapping_file_id
+string com_google_firebase_crashlytics_version_control_info
 string common_google_play_services_enable_button
 string common_google_play_services_enable_text
 string common_google_play_services_enable_title
@@ -3982,6 +4001,11 @@ string error_unknown_article
 string exposed_dropdown_menu_content_description
 string fab_transformation_scrim_behavior
 string fab_transformation_sheet_behavior
+string gcm_defaultSenderId
+string google_api_key
+string google_app_id
+string google_crash_reporting_api_key
+string google_storage_bucket
 string hide_bottom_view_on_scroll_behavior
 string icon_content_description
 string item_view_role_description
@@ -4093,6 +4117,7 @@ string path_password_eye
 string path_password_eye_mask_strike_through
 string path_password_eye_mask_visible
 string path_password_strike_through
+string project_id
 string scan_prompt
 string search_menu_title
 string searchbar_scrolling_view_behavior

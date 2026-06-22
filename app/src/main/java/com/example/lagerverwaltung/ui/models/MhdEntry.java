@@ -2,10 +2,11 @@ package com.example.lagerverwaltung.ui.models;
 
 public class MhdEntry {
     public int id;
-    public String variant, mhd;
+    public String variant, mhd, lagerort;
     public int menge;
 
-    public MhdEntry(String v, String m, int q) {
+    public MhdEntry(int id, String v, String m, int q) {
+        this.id = id;
         variant = v;
         if (m != null && m.contains("-")) {
             String[] p = m.split("-");
@@ -13,5 +14,10 @@ public class MhdEntry {
         }
         mhd = m;
         menge = q;
+    }
+
+    public MhdEntry(int id, String v, String m, int q, String o) {
+        this(id, v, m, q);
+        this.lagerort = o;
     }
 }

@@ -6,25 +6,19 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ProgressBar;
-import androidx.annotation.NonNull;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.lagerverwaltung.R;
-import com.example.lagerverwaltung.network.NetworkClient;
 import com.example.lagerverwaltung.ui.adapter.ArticleAdapter;
 import com.example.lagerverwaltung.ui.adapter.ListItem;
 import com.example.lagerverwaltung.ui.models.Article;
-import com.example.lagerverwaltung.utils.JsonParser;
-import com.google.android.material.snackbar.Snackbar;
-import java.io.IOException;
+
 import java.util.*;
 import java.util.stream.Collectors;
-import okhttp3.Call;
-import okhttp3.Callback;
-import okhttp3.Response;
-import okhttp3.ResponseBody;
 
 public class ArticleListActivity extends AppCompatActivity {
     private RecyclerView rvArticles;
@@ -42,7 +36,17 @@ public class ArticleListActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
         etSearch = findViewById(R.id.etSearch);
         setupToolbar();
-        rvArticles.setLayoutManager(new LinearLayoutManager(this));
+
+        int spanCount = getResources().getConfiguration().screenWidthDp >= 600 ? 2 : 1;
+        GridLayoutManager glm = new GridLayoutManager(this, spanCount);
+        glm.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                return adapter.getItemViewType(position) == ListItem.TYPE_CATEGORY ? spanCount : 1;
+            }
+        });
+        rvArticles.setLayoutManager(glm);
+
         adapter = new ArticleAdapter(collapsedCategories, this::updateList);
         rvArticles.setAdapter(adapter);
         etSearch.addTextChangedListener(new TextWatcher() {
@@ -71,7 +75,7 @@ public class ArticleListActivity extends AppCompatActivity {
             items.add(new ListItem(cat, isCollapsed));
             if (!isCollapsed) {
                 List<Article> sorted = entry.getValue();
-                Collections.sort(sorted, (a1, a2) -> a1.name.compareToIgnoreCase(a2.name));
+                sorted.sort((a1, a2) -> a1.name.compareToIgnoreCase(a2.name));
                 for (Article a : sorted) items.add(new ListItem(a));
             }
         }
@@ -80,23 +84,32 @@ public class ArticleListActivity extends AppCompatActivity {
 
     private void fetchArticles() {
         progressBar.setVisibility(View.VISIBLE);
-        NetworkClient.getInstance().get("artikel", new Callback() {
-            @Override public void onFailure(@NonNull Call c, @NonNull IOException e) {
-                runOnUiThread(() -> { progressBar.setVisibility(View.GONE); Snackbar.make(rvArticles, "Fehler: " + e.getMessage(), Snackbar.LENGTH_LONG).show(); });
-            }
-            @Override public void onResponse(@NonNull Call c, @NonNull Response r) throws IOException {
-                try (ResponseBody b = r.body()) {
-                    final String body = b != null ? b.string() : "{\"data\":[]}";
-                    runOnUiThread(() -> {
-                        progressBar.setVisibility(View.GONE);
-                        if (r.isSuccessful()) {
-                            allArticles.clear();
-                            allArticles.addAll(JsonParser.parseArticles(body));
-                            updateList();
+
+        new Thread(() -> {
+            try {
+                com.example.lagerverwaltung.data.AppDatabase db = com.example.lagerverwaltung.data.AppDatabase.getDatabase(this);
+                java.util.List<com.example.lagerverwaltung.data.dao.ArticleWithMhd> dbArticles = db.lagerDao().getFullArticlesWithMhd();
+
+                runOnUiThread(() -> {
+                    progressBar.setVisibility(View.GONE);
+                    allArticles.clear();
+                    for (com.example.lagerverwaltung.data.dao.ArticleWithMhd am : dbArticles) {
+                        java.util.List<com.example.lagerverwaltung.ui.models.MhdEntry> mhdEntries = new java.util.ArrayList<>();
+                        for (com.example.lagerverwaltung.data.dao.VarianteWithBestand vb : am.variantenWithBestand) {
+                            for (com.example.lagerverwaltung.data.entity.Bestand b : vb.bestand) {
+                                mhdEntries.add(new com.example.lagerverwaltung.ui.models.MhdEntry((int) b.id, vb.variante.bezeichnung, b.mhd, b.menge));
+                            }
                         }
-                    });
-                }
+                        allArticles.add(new Article(am.artikel.name, am.artikel.kategorie != null ? am.artikel.kategorie : "Unsortiert", am.artikel.imageUrl, am.artikel.menge, mhdEntries));
+                    }
+                    updateList();
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    progressBar.setVisibility(View.GONE);
+                    com.google.android.material.snackbar.Snackbar.make(rvArticles, "Fehler: " + e.getMessage(), com.google.android.material.snackbar.Snackbar.LENGTH_LONG).show();
+                });
             }
-        });
+        }).start();
     }
 }

@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-37:/values-small-v4/values-small-v4.xml",
+            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-50:/values-small-v4/values-small-v4.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.5.1\\transforms\\79ce1edad6b86e5abcceabfb22645abd\\transformed\\material-1.11.0\\res\\values-small-v4\\values-small-v4.xml",
+                    "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.6.0\\transforms\\88cebd65f4e7eaeddb938277ae168864\\transformed\\material-1.11.0\\res\\values-small-v4\\values-small-v4.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",

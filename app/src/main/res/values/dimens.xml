@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="article_item_padding">16dp</dimen>
+    <dimen name="article_image_size">48dp</dimen>
+    <dimen name="article_name_size">16sp</dimen>
+    <dimen name="article_quantity_size">18sp</dimen>
+    <dimen name="search_bar_height">44dp</dimen>
+    <dimen name="search_text_size">14sp</dimen>
+    <dimen name="category_padding">12dp</dimen>
+    <dimen name="category_text_size">16sp</dimen>
+</resources>

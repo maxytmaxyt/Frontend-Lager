@@ -109,6 +109,36 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnBackupAdmin"
+                    style="@style/DashboardCard"
+                    android:layout_margin="4dp">
+                    <LinearLayout style="@style/DashboardCardContent" android:padding="12dp">
+                        <ImageView style="@style/DashboardIcon"
+                            android:layout_width="24dp" android:layout_height="24dp"
+                            android:src="@android:drawable/ic_menu_save"
+                            app:tint="@color/secondary" />
+                        <TextView style="@style/DashboardText"
+                            android:textSize="12sp"
+                            android:text="Backup" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnLagerorteAdmin"
+                    style="@style/DashboardCard"
+                    android:layout_margin="4dp">
+                    <LinearLayout style="@style/DashboardCardContent" android:padding="12dp">
+                        <ImageView style="@style/DashboardIcon"
+                            android:layout_width="24dp" android:layout_height="24dp"
+                            android:src="@android:drawable/ic_dialog_map"
+                            app:tint="@color/accent" />
+                        <TextView style="@style/DashboardText"
+                            android:textSize="12sp"
+                            android:text="Lagerorte" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
             </LinearLayout>
 
             <TextView

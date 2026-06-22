@@ -47,8 +47,16 @@ public class OpenFoodFactsApi {
         
         final String variant = p.optString("quantity", "");
         String catTemp = "Unsortiert";
-        String cats = p.optString("categories", "");
-        if (!cats.isEmpty()) catTemp = cats.split(",")[0].trim();
+        
+        // Try to get German categories first
+        String cats = p.optString("categories_de", p.optString("categories", ""));
+        if (!cats.isEmpty()) {
+            catTemp = cats.split(",")[0].trim();
+            // Remove language prefix if present (e.g., "de:Milch")
+            if (catTemp.contains(":")) {
+                catTemp = catTemp.substring(catTemp.indexOf(":") + 1).trim();
+            }
+        }
         final String category = catTemp;
 
         final String remoteImg = p.optString("image_front_url", p.optString("image_small_url", ""));

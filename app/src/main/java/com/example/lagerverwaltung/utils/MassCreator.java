@@ -24,7 +24,7 @@ public class MassCreator {
 
         ProductLookup.lookup(context, barcode, new ProductLookup.LookupCallback() {
             @Override
-            public void onSuccess(String name, String variant, String category, String img, boolean isInternal) {
+            public void onSuccess(String name, String variant, String category, String img, int stock, boolean isInternal) {
                 if (isInternal) {
                     callback.onExecuteRequest(barcode, qty);
                     processNext(context, list, idx + 1, scanMap, callback);
@@ -46,7 +46,7 @@ public class MassCreator {
     }
 
     public static void createArticleVariantAndStock(Context context, String barcode, String name, String variant, String category, String imageUrl, int qty, List<String> list, int idx, Map<String, Integer> scanMap, MassCallback callback) {
-        ArticleManager.createComplete(barcode, name, variant, category, imageUrl, new ArticleManager.ArticleCallback() {
+        ArticleManager.createComplete(context, barcode, name, variant, category, imageUrl, new ArticleManager.ArticleCallback() {
             @Override
             public void onSuccess(String message) {
                 callback.onExecuteRequest(barcode, qty);
