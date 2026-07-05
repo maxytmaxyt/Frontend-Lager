@@ -35,17 +35,14 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         
+        // Initialize PostgreSQL
+        com.example.lagerverwaltung.data.PostgresManager.getInstance().initDatabase();
+        
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setContentView(R.layout.activity_main);
 
         // Move slow initialization to background thread
         new Thread(() -> {
-            // Initialize Firebase Crashlytics lazily in background
-            com.google.firebase.crashlytics.FirebaseCrashlytics crashlytics = 
-                com.google.firebase.crashlytics.FirebaseCrashlytics.getInstance();
-            crashlytics.setCrashlyticsCollectionEnabled(true);
-            crashlytics.log("MainActivity onCreate");
-
             KioskManager.setupKioskMode(MainActivity.this);
 
             // Start Native Background Service (API Server)

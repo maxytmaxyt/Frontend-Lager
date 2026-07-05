@@ -9,21 +9,20 @@
         android:id="@+id/tvScanStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Bitte Barcode scannen..."
-        android:textSize="16sp"
-        android:layout_marginBottom="16dp"
-        android:textColor="@color/text_main" />
+        android:text="Scannen Sie jetzt den Artikel..."
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
 
-    <!-- The "Field" the user asked for -->
+    <!-- Unsichtbares Feld für den Scanner-Fokus -->
     <EditText
         android:id="@+id/etScanBuffer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Barcode erscheint hier..."
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:alpha="0"
         android:inputType="text"
-        android:imeOptions="actionDone"
-        android:background="@android:drawable/editbox_background"
-        android:padding="12dp" />
+        android:imeOptions="actionDone" />
 
     <TextView
         android:id="@+id/tvScanCount"

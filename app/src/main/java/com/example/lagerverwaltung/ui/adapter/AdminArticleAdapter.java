@@ -35,10 +35,23 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
         h.tvTotalMenge.setText(String.valueOf(a.menge));
 
         if (a.imageUrl != null && !a.imageUrl.isEmpty()) {
-            Object model = a.imageUrl.startsWith("/") ? new java.io.File(a.imageUrl) : a.imageUrl;
+            Object model;
+            if (a.imageUrl.startsWith("/")) {
+                java.io.File f = new java.io.File(a.imageUrl);
+                if (f.exists()) {
+                    model = f;
+                } else {
+                    // Try as relative URL if it doesn't exist as local file
+                    model = com.example.lagerverwaltung.config.LagerConfig.BASE_URL.replaceAll("/$", "") + a.imageUrl;
+                }
+            } else {
+                model = a.imageUrl;
+            }
+
             com.bumptech.glide.Glide.with(h.itemView)
                 .load(model)
                 .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_report_image)
                 .centerCrop()
                 .into(h.ivImage);
         } else {
@@ -71,8 +84,8 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
         etName.setText(a.name);
         layout.addView(etName);
 
-        EditText etCategory = new EditText(activity);
-        etCategory.setHint("Kategorie");
+        com.google.android.material.textfield.MaterialAutoCompleteTextView etCategory = new com.google.android.material.textfield.MaterialAutoCompleteTextView(activity);
+        etCategory.setHint("Warengruppe");
         etCategory.setText(a.category);
         layout.addView(etCategory);
 
@@ -81,30 +94,34 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
         etImageUrl.setText(a.imageUrl);
         layout.addView(etImageUrl);
 
-        EditText etMenge = new EditText(activity);
-        etMenge.setHint("Gesamtmenge (Wird autom. berechnet)");
-        etMenge.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        etMenge.setText(String.valueOf(a.menge));
-        layout.addView(etMenge);
+        // Load categories for autocomplete
+        new Thread(() -> {
+            List<String> cats = com.example.lagerverwaltung.data.AppDatabase.getDatabase(activity).lagerDao().getAllArtikel().stream()
+                    .map(art -> art.kategorie).filter(java.util.Objects::nonNull).distinct().sorted().collect(java.util.stream.Collectors.toList());
+            activity.runOnUiThread(() -> etCategory.setAdapter(new android.widget.ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, cats)));
+        }).start();
 
         new MaterialAlertDialogBuilder(activity).setTitle("Artikel bearbeiten")
                 .setView(layout)
                 .setPositiveButton("Speichern", (d, w) -> {
-                    try {
-                        int menge = Integer.parseInt(etMenge.getText().toString());
-                        BackendApi.updateArticleFull(activity, a.id,
-                                etName.getText().toString(),
-                                etCategory.getText().toString(),
-                                etImageUrl.getText().toString(),
-                                menge,
-                                apiCb());
-                    } catch (NumberFormatException e) {
-                        BackendApi.updateArticle(activity, a.id,
-                                etName.getText().toString(),
-                                etCategory.getText().toString(),
-                                etImageUrl.getText().toString(),
-                                apiCb());
-                    }
+                    String newName = etName.getText().toString().trim();
+                    String newCat = etCategory.getText().toString().trim();
+                    String newImg = etImageUrl.getText().toString().trim();
+                    
+                    BackendApi.updateArticle(activity, a.id, newName, newCat, newImg, new BackendApi.ApiCallback() {
+                        @Override public void onSuccess(String r) {
+                            activity.runOnUiThread(() -> {
+                                a.name = newName;
+                                a.category = newCat;
+                                a.imageUrl = newImg;
+                                notifyItemChanged(articles.indexOf(a));
+                                Toast.makeText(activity, "Aktualisiert", Toast.LENGTH_SHORT).show();
+                            });
+                        }
+                        @Override public void onError(String m) {
+                            activity.runOnUiThread(() -> Toast.makeText(activity, "Fehler: " + m, Toast.LENGTH_LONG).show());
+                        }
+                    });
                 })
                 .setNeutralButton("Bild löschen", (d, w) -> deleteLocalImage(a))
                 .setNegativeButton("Abbrechen", null).show();
@@ -113,7 +130,20 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
     private void deleteLocalImage(Article a) {
         if (a.imageUrl != null && a.imageUrl.startsWith("/")) {
             File f = new File(a.imageUrl);
-            if (f.exists() && f.delete()) Toast.makeText(activity, "Bild gelöscht", Toast.LENGTH_SHORT).show();
+            if (f.exists()) f.delete();
+            
+            // Clear in model and update backend/DB
+            String oldUrl = a.imageUrl;
+            a.imageUrl = "";
+            notifyItemChanged(articles.indexOf(a));
+            
+            BackendApi.updateArticle(activity, a.id, a.name, a.category, "", new BackendApi.ApiCallback() {
+                @Override public void onSuccess(String r) { activity.runOnUiThread(() -> Toast.makeText(activity, "Bild gelöscht", Toast.LENGTH_SHORT).show()); }
+                @Override public void onError(String m) { 
+                    a.imageUrl = oldUrl; // Rollback if failed? Maybe just log
+                    activity.runOnUiThread(() -> Toast.makeText(activity, "Fehler beim DB-Update: " + m, Toast.LENGTH_SHORT).show()); 
+                }
+            });
         } else { Toast.makeText(activity, "Kein lokales Bild", Toast.LENGTH_SHORT).show(); }
     }
 
@@ -134,20 +164,40 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
         etMhd.setText(m.mhd);
         layout.addView(etMhd);
 
-        EditText etLagerort = new EditText(activity);
+        com.google.android.material.textfield.MaterialAutoCompleteTextView etLagerort = new com.google.android.material.textfield.MaterialAutoCompleteTextView(activity);
         etLagerort.setHint("Lagerort");
         if (m.lagerort != null) etLagerort.setText(m.lagerort);
         layout.addView(etLagerort);
+
+        // Load locations for autocomplete
+        new Thread(() -> {
+            List<String> locations = com.example.lagerverwaltung.data.AppDatabase.getDatabase(activity).lagerDao().getAllLagerorte().stream()
+                    .map(l -> l.name).sorted().collect(java.util.stream.Collectors.toList());
+            activity.runOnUiThread(() -> etLagerort.setAdapter(new android.widget.ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, locations)));
+        }).start();
 
         new MaterialAlertDialogBuilder(activity).setTitle("Bestand bearbeiten (" + m.variant + ")")
                 .setView(layout)
                 .setPositiveButton("Speichern", (d, w) -> {
                     try {
                         int menge = Integer.parseInt(etMenge.getText().toString());
-                        String mhd = etMhd.getText().toString();
-                        if (mhd.isEmpty()) mhd = null;
-                        String ort = etLagerort.getText().toString();
-                        BackendApi.updateStock(activity, m.id, menge, mhd, ort, apiCb());
+                        String mhdInput = etMhd.getText().toString().trim();
+                        String mhd = mhdInput.isEmpty() ? null : mhdInput;
+                        String ort = etLagerort.getText().toString().trim();
+                        BackendApi.updateStock(activity, m.id, menge, mhd, ort, new BackendApi.ApiCallback() {
+                            @Override public void onSuccess(String r) {
+                                activity.runOnUiThread(() -> {
+                                    m.menge = menge;
+                                    m.mhd = mhd;
+                                    m.lagerort = ort;
+                                    notifyDataSetChanged();
+                                    Toast.makeText(activity, "Bestand aktualisiert", Toast.LENGTH_SHORT).show();
+                                });
+                            }
+                            @Override public void onError(String message) {
+                                activity.runOnUiThread(() -> Toast.makeText(activity, "Fehler: " + message, Toast.LENGTH_LONG).show());
+                            }
+                        });
                     } catch (NumberFormatException e) {
                         Toast.makeText(activity, "Ungültige Menge", Toast.LENGTH_SHORT).show();
                     }

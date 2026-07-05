@@ -36,3 +36,17 @@ replay_pid*
 /build/
 /logs/
 bot.properties
+# dotenv environment variable files
+.env
+.env.*
+!.env.example
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# gradle files
+/.gradle/
+/.idea/
+/build/
+/logs/
+bot.properties

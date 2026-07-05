@@ -1,89 +1,49 @@
 package com.example.lagerverwaltung.ui;
 
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.view.View;
-import android.widget.EditText;
-import android.widget.ProgressBar;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import com.example.lagerverwaltung.R;
-import com.example.lagerverwaltung.ui.adapter.ArticleAdapter;
-import com.example.lagerverwaltung.ui.adapter.ListItem;
+import androidx.activity.ComponentActivity;
+import androidx.compose.runtime.mutableStateListOf;
+import androidx.compose.runtime.mutableStateOf;
+import androidx.compose.runtime.snapshots.SnapshotStateList;
+import com.example.lagerverwaltung.ui.compose.ArticleListScreen;
+import com.example.lagerverwaltung.ui.compose.LagerverwaltungTheme;
 import com.example.lagerverwaltung.ui.models.Article;
+import androidx.activity.compose.ComponentActivityKt;
 
-import java.util.*;
-import java.util.stream.Collectors;
-
-public class ArticleListActivity extends AppCompatActivity {
-    private RecyclerView rvArticles;
-    private ProgressBar progressBar;
-    private EditText etSearch;
-    private ArticleAdapter adapter;
-    private final List<Article> allArticles = new ArrayList<>();
-    private final Set<String> collapsedCategories = new HashSet<>();
+public class ArticleListActivity extends ComponentActivity {
+    private final SnapshotStateList<Article> allArticles = mutableStateListOf();
+    private final androidx.compose.runtime.MutableState<Boolean> isLoading = mutableStateOf(false);
+    private final androidx.compose.runtime.MutableState<String> searchQuery = mutableStateOf("");
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_article_list);
-        rvArticles = findViewById(R.id.rvArticles);
-        progressBar = findViewById(R.id.progressBar);
-        etSearch = findViewById(R.id.etSearch);
-        setupToolbar();
-
-        int spanCount = getResources().getConfiguration().screenWidthDp >= 600 ? 2 : 1;
-        GridLayoutManager glm = new GridLayoutManager(this, spanCount);
-        glm.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
-            @Override
-            public int getSpanSize(int position) {
-                return adapter.getItemViewType(position) == ListItem.TYPE_CATEGORY ? spanCount : 1;
-            }
+        
+        ComponentActivityKt.setContent(this, null, (composer, i) -> {
+            LagerverwaltungTheme(() -> {
+                ArticleListScreen(
+                    allArticles,
+                    isLoading.getValue(),
+                    searchQuery.getValue(),
+                    query -> {
+                        searchQuery.setValue(query);
+                        return null;
+                    },
+                    composer, 0
+                );
+                return null;
+            }, composer, 0);
+            return null;
         });
-        rvArticles.setLayoutManager(glm);
 
-        adapter = new ArticleAdapter(collapsedCategories, this::updateList);
-        rvArticles.setAdapter(adapter);
-        etSearch.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int st, int c, int a) {}
-            @Override public void onTextChanged(CharSequence s, int st, int b, int c) { updateList(); }
-            @Override public void afterTextChanged(Editable s) {}
-        });
         fetchArticles();
     }
 
     private void setupToolbar() {
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        toolbar.setNavigationOnClickListener(v -> finish());
-    }
-
-    private void updateList() {
-        String query = etSearch.getText().toString().toLowerCase();
-        List<ListItem> items = new ArrayList<>();
-        Map<String, List<Article>> grouped = allArticles.stream()
-                .filter(a -> a.name.toLowerCase().contains(query))
-                .collect(Collectors.groupingBy(a -> a.category, TreeMap::new, Collectors.toList()));
-        for (Map.Entry<String, List<Article>> entry : grouped.entrySet()) {
-            String cat = entry.getKey();
-            boolean isCollapsed = collapsedCategories.contains(cat);
-            items.add(new ListItem(cat, isCollapsed));
-            if (!isCollapsed) {
-                List<Article> sorted = entry.getValue();
-                sorted.sort((a1, a2) -> a1.name.compareToIgnoreCase(a2.name));
-                for (Article a : sorted) items.add(new ListItem(a));
-            }
-        }
-        adapter.updateData(items);
     }
 
     private void fetchArticles() {
-        progressBar.setVisibility(View.VISIBLE);
+        isLoading.setValue(true);
 
         new Thread(() -> {
             try {
@@ -91,7 +51,7 @@ public class ArticleListActivity extends AppCompatActivity {
                 java.util.List<com.example.lagerverwaltung.data.dao.ArticleWithMhd> dbArticles = db.lagerDao().getFullArticlesWithMhd();
 
                 runOnUiThread(() -> {
-                    progressBar.setVisibility(View.GONE);
+                    isLoading.setValue(false);
                     allArticles.clear();
                     for (com.example.lagerverwaltung.data.dao.ArticleWithMhd am : dbArticles) {
                         java.util.List<com.example.lagerverwaltung.ui.models.MhdEntry> mhdEntries = new java.util.ArrayList<>();
@@ -100,14 +60,18 @@ public class ArticleListActivity extends AppCompatActivity {
                                 mhdEntries.add(new com.example.lagerverwaltung.ui.models.MhdEntry((int) b.id, vb.variante.bezeichnung, b.mhd, b.menge));
                             }
                         }
-                        allArticles.add(new Article(am.artikel.name, am.artikel.kategorie != null ? am.artikel.kategorie : "Unsortiert", am.artikel.imageUrl, am.artikel.menge, mhdEntries));
+                        java.util.List<String> locationNames = am.assignedLagerorte.stream().map(l -> l.name).collect(java.util.stream.Collectors.toList());
+                        Article art = new Article(am.artikel.name, am.artikel.kategorie != null ? am.artikel.kategorie : "Unsortiert", am.artikel.imageUrl, am.artikel.menge, mhdEntries);
+                        art.id = am.artikel.id;
+                        art.parentId = am.artikel.parentId;
+                        art.isGroup = am.artikel.isGroup;
+                        art.assignedLagerorte = locationNames;
+                        allArticles.add(art);
                     }
-                    updateList();
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    progressBar.setVisibility(View.GONE);
-                    com.google.android.material.snackbar.Snackbar.make(rvArticles, "Fehler: " + e.getMessage(), com.google.android.material.snackbar.Snackbar.LENGTH_LONG).show();
+                    isLoading.setValue(false);
                 });
             }
         }).start();

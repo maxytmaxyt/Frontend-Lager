@@ -60,7 +60,19 @@ public class ArticleAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         
         h.ivImage.setColorFilter(null); // Reset tint if it was set by placeholder
         if (a.imageUrl != null && !a.imageUrl.isEmpty()) {
-            Object model = a.imageUrl.startsWith("/") ? new java.io.File(a.imageUrl) : a.imageUrl;
+            Object model;
+            if (a.imageUrl.startsWith("/")) {
+                java.io.File f = new java.io.File(a.imageUrl);
+                if (f.exists()) {
+                    model = f;
+                } else {
+                    // Try as relative URL if it doesn't exist as local file
+                    model = com.example.lagerverwaltung.config.LagerConfig.BASE_URL.replaceAll("/$", "") + a.imageUrl;
+                }
+            } else {
+                model = a.imageUrl;
+            }
+
             Glide.with(h.itemView)
                 .load(model)
                 .placeholder(android.R.drawable.ic_menu_gallery)

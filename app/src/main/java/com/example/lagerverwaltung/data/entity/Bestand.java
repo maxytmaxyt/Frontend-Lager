@@ -9,14 +9,23 @@ import androidx.room.PrimaryKey;
 
 @Entity(
     tableName = "bestand",
-    foreignKeys = @ForeignKey(
-        entity = Variante.class,
-        parentColumns = "id",
-        childColumns = "variante_id",
-        onDelete = ForeignKey.CASCADE
-    ),
+    foreignKeys = {
+        @ForeignKey(
+            entity = Variante.class,
+            parentColumns = "id",
+            childColumns = "variante_id",
+            onDelete = ForeignKey.CASCADE
+        ),
+        @ForeignKey(
+            entity = Lagerort.class,
+            parentColumns = "id",
+            childColumns = "lagerort_id",
+            onDelete = ForeignKey.SET_NULL
+        )
+    },
     indices = {
         @Index("variante_id"),
+        @Index("lagerort_id"),
         @Index({"variante_id", "mhd"})
     }
 )
@@ -27,9 +36,12 @@ public class Bestand {
     @ColumnInfo(name = "variante_id")
     public long varianteId;
 
+    @ColumnInfo(name = "lagerort_id")
+    public Long lagerortId;
+
     public int menge;
     public String mhd;
-    public String lagerort;
+    public String lagerort; // Veraltet, wird durch lagerort_id ersetzt
 
     public Bestand() {}
 

@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-50:/values-ldrtl-v17/values-ldrtl-v17.xml",
+            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-67:/values-ldrtl-v17/values-ldrtl-v17.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.6.0\\transforms\\88cebd65f4e7eaeddb938277ae168864\\transformed\\material-1.11.0\\res\\values-ldrtl-v17\\values-ldrtl-v17.xml",
+                    "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.6.1\\transforms\\c8a4a5ca6ed4039cc3ccd513ef8411c2\\transformed\\material-1.11.0\\res\\values-ldrtl-v17\\values-ldrtl-v17.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",

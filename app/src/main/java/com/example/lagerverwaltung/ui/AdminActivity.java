@@ -273,10 +273,11 @@ public class AdminActivity extends AppCompatActivity {
                             mhdEntries.add(new com.example.lagerverwaltung.ui.models.MhdEntry((int) b.id, vb.variante.bezeichnung, b.mhd, b.menge, b.lagerort));
                         }
                     }
-                    Article art = new Article(am.artikel.name, 
+                    List<String> locationNames = am.assignedLagerorte.stream().map(l -> l.name).collect(java.util.stream.Collectors.toList());
+                    Article art = new Article(am.artikel.id, am.artikel.name, 
                         am.artikel.kategorie != null ? am.artikel.kategorie : "Unsortiert", 
-                        am.artikel.imageUrl, am.artikel.menge, mhdEntries);
-                    art.id = (int) am.artikel.id;
+                        am.artikel.imageUrl, am.artikel.menge, am.artikel.parentId, am.artikel.isGroup, locationNames);
+                    art.mhdEntries = mhdEntries;
                     fetched.add(art);
                 }
 

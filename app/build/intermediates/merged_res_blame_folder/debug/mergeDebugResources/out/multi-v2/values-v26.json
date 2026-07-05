@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-50:/values-v26/values-v26.xml",
+            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-67:/values-v26/values-v26.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.6.0\\transforms\\aa024c161bdf22fe6899d674f19ca7c8\\transformed\\appcompat-1.7.1\\res\\values-v26\\values-v26.xml",
+                    "source": "C:\\Users\\Administrator\\.gradle\\caches\\9.6.1\\transforms\\bfc708ea9a39b5291f49eaded3a628c9\\transformed\\appcompat-1.7.1\\res\\values-v26\\values-v26.xml",
                     "from": {
                         "startLines": "2,3,4,8,12,16",
                         "startColumns": "4,4,4,4,4,4",

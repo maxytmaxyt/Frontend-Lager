@@ -6,6 +6,7 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Transaction;
 import com.example.lagerverwaltung.data.entity.Artikel;
+import com.example.lagerverwaltung.data.entity.ArtikelLagerort;
 import com.example.lagerverwaltung.data.entity.Barcode;
 import com.example.lagerverwaltung.data.entity.Bestand;
 import com.example.lagerverwaltung.data.entity.Lagerort;
@@ -14,8 +15,35 @@ import java.util.List;
 
 @Dao
 public interface LagerDao {
-    @Query("SELECT * FROM artikel")
+    @Query("SELECT * FROM artikel WHERE is_group = 0")
     List<Artikel> getAllArtikel();
+
+    @Query("SELECT * FROM artikel WHERE is_group = 1")
+    List<Artikel> getAllGroups();
+
+    @Query("SELECT * FROM artikel WHERE parent_id IS NULL")
+    List<Artikel> getTopLevelArticles();
+
+    @Query("SELECT * FROM artikel WHERE parent_id = :parentId")
+    List<Artikel> getArticlesByParent(long parentId);
+
+    @Query("UPDATE artikel SET parent_id = :parentId WHERE id = :artikelId")
+    void setArtikelParent(long artikelId, Long parentId);
+
+    @Query("UPDATE artikel SET is_group = :isGroup WHERE id = :artikelId")
+    void setArtikelIsGroup(long artikelId, boolean isGroup);
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    void assignArtikelToLagerort(ArtikelLagerort artikelLagerort);
+
+    @Query("DELETE FROM artikel_lagerort WHERE artikel_id = :artikelId AND lagerort_id = :lagerortId")
+    void unassignArtikelFromLagerort(long artikelId, long lagerortId);
+
+    @Query("SELECT l.* FROM lagerorte l JOIN artikel_lagerort al ON l.id = al.lagerort_id WHERE al.artikel_id = :artikelId")
+    List<Lagerort> getLagerorteForArtikel(long artikelId);
+
+    @Query("SELECT a.* FROM artikel a JOIN artikel_lagerort al ON a.id = al.artikel_id WHERE al.lagerort_id = :lagerortId")
+    List<Artikel> getArtikelForLagerort(long lagerortId);
 
     @Query("SELECT * FROM lagerorte")
     List<Lagerort> getAllLagerorte();
@@ -36,11 +64,11 @@ public interface LagerDao {
     Long getVarianteIdByBarcode(String barcode);
 
     @Transaction
-    default void createComplete(String barcode, String name, String variant, String category, String imageUrl) {
+    default void createComplete(String barcode, String name, String variant, String category, String imageUrl, String lagerort) {
         List<Artikel> all = getAllArtikel();
         Artikel artikel = null;
         for (Artikel a : all) {
-            if (a.name.equals(name)) {
+            if (a.name.equalsIgnoreCase(name)) {
                 artikel = a;
                 break;
             }
@@ -51,12 +79,16 @@ public interface LagerDao {
             artikelId = insertArtikel(new Artikel(name, category, imageUrl));
         } else {
             artikelId = artikel.id;
+            // Optionally update category if it was "Unsortiert"
+            if (artikel.kategorie == null || artikel.kategorie.equals("Unsortiert")) {
+                updateArticle(artikelId, artikel.name, category, artikel.imageUrl);
+            }
         }
 
         List<Variante> varianten = getVariantenForArtikel(artikelId);
         Variante v = null;
         for (Variante var : varianten) {
-            if (var.bezeichnung.equals(variant)) {
+            if (var.bezeichnung.equalsIgnoreCase(variant)) {
                 v = var;
                 break;
             }
@@ -70,6 +102,24 @@ public interface LagerDao {
         }
 
         insertBarcode(new Barcode(barcode, varianteId));
+
+        // Assign to location if provided
+        if (lagerort != null && !lagerort.isEmpty()) {
+            Lagerort lo = getLagerortByBarcode(lagerort);
+            if (lo == null) {
+                // Check by name if barcode didn't match
+                List<Lagerort> allOrte = getAllLagerorte();
+                for (Lagerort l : allOrte) {
+                    if (l.name.equalsIgnoreCase(lagerort)) {
+                        lo = l;
+                        break;
+                    }
+                }
+            }
+            if (lo != null) {
+                assignArtikelToLagerort(new ArtikelLagerort(artikelId, lo.id));
+            }
+        }
     }
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)

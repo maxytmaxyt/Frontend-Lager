@@ -13,7 +13,6 @@ import android.os.PowerManager;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import com.example.lagerverwaltung.network.server.JavaApiServer;
-import com.google.firebase.crashlytics.FirebaseCrashlytics;
 
 public class LagerService extends Service {
     private PowerManager.WakeLock wakeLock;
@@ -24,7 +23,6 @@ public class LagerService extends Service {
         
         // Background initialization for non-UI critical components
         new Thread(() -> {
-            FirebaseCrashlytics.getInstance().log("LagerService created");
             acquireWakeLock();
             JavaApiServer.start(LagerService.this);
         }).start();

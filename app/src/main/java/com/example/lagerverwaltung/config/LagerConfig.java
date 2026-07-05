@@ -18,4 +18,10 @@ public class LagerConfig {
     public static final String ENDPOINT_ADD = "hinzufuegen";
     public static final String ENDPOINT_REMOVE = "entnehmen";
     public static final String ENDPOINT_LOOKUP = "barcodes/%s/artikel";
+
+    // PostgreSQL Configuration
+    // Deine lokale PC IP für den Zugriff vom Handy/Emulator
+    public static final String DB_URL = "jdbc:postgresql://192.168.179.3:5432/lagerverwaltung";
+    public static final String DB_USER = "postgres";
+    public static final String DB_PASS = "1234";
 }
