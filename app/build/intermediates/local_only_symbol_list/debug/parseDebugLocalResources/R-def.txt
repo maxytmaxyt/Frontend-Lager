@@ -39,6 +39,7 @@ id btnLagerorteAdmin
 id btnMassAdmin
 id btnRefreshAdmin
 id btnRemoveStock
+id btnToggleKeyboard
 id btnViewArticles
 id cardStatus
 id etProdName

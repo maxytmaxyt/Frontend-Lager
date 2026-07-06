@@ -15,14 +15,30 @@
         android:gravity="center"
         android:layout_marginBottom="16dp" />
 
-    <!-- Unsichtbares Feld für den Scanner-Fokus -->
-    <EditText
-        android:id="@+id/etScanBuffer"
-        android:layout_width="1dp"
-        android:layout_height="1dp"
-        android:alpha="0"
-        android:inputType="text"
-        android:imeOptions="actionDone" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Feld für den Scanner-Fokus oder manuelle Eingabe -->
+        <EditText
+            android:id="@+id/etScanBuffer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Barcode manuell oder Scanner"
+            android:inputType="text"
+            android:imeOptions="actionDone" />
+
+        <ImageButton
+            android:id="@+id/btnToggleKeyboard"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_input_add"
+            android:contentDescription="Tastatur umschalten" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvScanCount"

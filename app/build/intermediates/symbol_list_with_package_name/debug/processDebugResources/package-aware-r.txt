@@ -3281,6 +3281,7 @@ id btnLagerorteAdmin
 id btnMassAdmin
 id btnRefreshAdmin
 id btnRemoveStock
+id btnToggleKeyboard
 id btnViewArticles
 id buttonPanel
 id cache_measures

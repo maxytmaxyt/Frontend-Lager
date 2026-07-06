@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.lagerverwaltung.ui.models.Article
 import com.valentinilk.shimmer.shimmer
-import com.airbnb.android.lottie.compose.*
+import com.airbnb.lottie.compose.*
 
 @Composable
 fun ArticleItem(article: Article) {
@@ -153,6 +153,7 @@ fun ArticleShimmerItem() {
     }
 }
 
+/*
 @Composable
 fun LottieLoadingView() {
     val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(com.example.lagerverwaltung.R.raw.loading_animation))
@@ -162,3 +163,4 @@ fun LottieLoadingView() {
         modifier = Modifier.size(200.dp)
     )
 }
+*/

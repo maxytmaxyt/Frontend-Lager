@@ -37,9 +37,11 @@ public class ScanDialogManager {
     private AlertDialog dialog;
     private EditText etBuffer;
     private TextView tvStatus, tvCount;
+    private android.widget.ImageButton btnToggleKeyboard;
     private String activeBarcode, activeName, activeVar, activeCat, activeImg, activeLagerort;
     private int activeQty, activeCurrentStock;
     private boolean activeInternal;
+    private boolean isSoftInputEnabled = false;
 
     public ScanDialogManager(AppCompatActivity activity, ActivityResultLauncher<Intent> sL, ActivityResultLauncher<Intent> oL) {
         this.activity = activity; this.scannerLauncher = sL; this.ocrLauncher = oL;
@@ -51,7 +53,27 @@ public class ScanDialogManager {
         tvStatus = v.findViewById(R.id.tvScanStatus);
         etBuffer = v.findViewById(R.id.etScanBuffer);
         tvCount = v.findViewById(R.id.tvScanCount);
-        etBuffer.setShowSoftInputOnFocus(false);
+        btnToggleKeyboard = v.findViewById(R.id.btnToggleKeyboard);
+
+        // Standardmäßig physikalischer Scanner (keine Tastatur zeigen)
+        etBuffer.setShowSoftInputOnFocus(isSoftInputEnabled);
+        
+        if (btnToggleKeyboard != null) {
+            btnToggleKeyboard.setOnClickListener(view -> {
+                isSoftInputEnabled = !isSoftInputEnabled;
+                etBuffer.setShowSoftInputOnFocus(isSoftInputEnabled);
+                android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) activity.getSystemService(android.content.Context.INPUT_METHOD_SERVICE);
+                if (isSoftInputEnabled) {
+                    etBuffer.requestFocus();
+                    imm.showSoftInput(etBuffer, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+                    btnToggleKeyboard.setImageResource(android.R.drawable.ic_menu_edit);
+                } else {
+                    imm.hideSoftInputFromWindow(etBuffer.getWindowToken(), 0);
+                    btnToggleKeyboard.setImageResource(android.R.drawable.ic_input_add); // Oder passendes Icon
+                }
+            });
+        }
+
         if (mode == ActionMode.MASS_CREATE) tvCount.setVisibility(View.VISIBLE);
 
         dialog = new MaterialAlertDialogBuilder(activity).setTitle(getModeTitle())
@@ -76,6 +98,7 @@ public class ScanDialogManager {
     }
 
     public void handleScanResult(String barcode) {
+        if (barcode == null || barcode.isEmpty()) return;
         activity.findViewById(android.R.id.content).performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
         
         executor.execute(() -> {
@@ -112,33 +135,49 @@ public class ScanDialogManager {
     }
 
     private void lookupAndRefresh(String barcode) {
+        if (tvStatus != null) tvStatus.setText("Suche läuft: " + barcode + "...");
         ProductLookup.lookup(activity, barcode, new ProductLookup.LookupCallback() {
             @Override public void onSuccess(String n, String v, String c, String i, int s, boolean in) {
                 activeName = n; activeVar = v; activeCat = c; activeImg = i; activeCurrentStock = s; activeInternal = in;
-                activity.runOnUiThread(() -> updateBatchUI());
+                activity.runOnUiThread(() -> {
+                    updateBatchUI();
+                    // Wenn es von OFF kommt (nicht intern), direkt den Anlegen-Dialog zeigen
+                    if (!in && mode != ActionMode.MASS_CREATE) {
+                        showCreateFlow();
+                    }
+                });
             }
             @Override public void onNotFound() {
                 activity.runOnUiThread(() -> {
                     activeName = "Unbekannter Artikel"; 
-                    activeVar = "Standard";
+                    activeVar = "";
                     activeCat = "Unsortiert";
                     activeImg = "";
                     activeCurrentStock = 0;
                     activeInternal = false;
+                    if (tvStatus != null) tvStatus.setText("Nicht gefunden: " + barcode + "\n(Klicke Bestätigen zum manuellen Anlegen)");
                     updateBatchUI();
                 });
             }
-            @Override public void onError(String m) { activeName = m; activity.runOnUiThread(() -> updateBatchUI()); }
+            @Override public void onError(String m) { 
+                activity.runOnUiThread(() -> {
+                    activeName = "Fehler: " + m; 
+                    if (tvStatus != null) tvStatus.setText("Fehler bei Suche: " + m);
+                    updateBatchUI();
+                });
+            }
         });
     }
 
     private void updateBatchUI() {
         if (dialog == null) return;
         StringBuilder sb = new StringBuilder();
-        if (activeLagerort != null) sb.append("Lagerort: ").append(activeLagerort).append("\n");
-        sb.append("Artikel: ").append(activeName).append("\nBarcode: ").append(activeBarcode);
+        if (activeLagerort != null && !activeLagerort.isEmpty()) sb.append("Lagerort: ").append(activeLagerort).append("\n");
         
-        if (activeBarcode != null) {
+        if (activeBarcode == null) {
+            sb.append("Warten auf Barcode...");
+        } else {
+            sb.append("Artikel: ").append(activeName).append("\nBarcode: ").append(activeBarcode);
             if (!activeInternal) {
                 sb.append("\n(Wird neu angelegt)");
             } else {
@@ -150,12 +189,18 @@ public class ScanDialogManager {
         tvStatus.setText(sb.toString());
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText(activity.getString(R.string.btn_confirm) + " (" + activeQty + ")");
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (activeBarcode == null) return;
+            
             if (mode == ActionMode.REMOVE) {
-                executeFinalRequest(null);
-                dialog.dismiss();
+                if (activeInternal) {
+                    executeFinalRequest(null);
+                    dialog.dismiss();
+                } else {
+                    Toast.makeText(activity, "Artikel nicht im Bestand!", Toast.LENGTH_SHORT).show();
+                }
             } else if (!activeInternal) {
                 showCreateFlow();
-                dialog.dismiss();
+                // dialog wird in showCreateFlow bei Erfolg gedismissed
             } else {
                 startOcr();
                 dialog.dismiss();
@@ -312,7 +357,13 @@ public class ScanDialogManager {
                     }
 
                     ArticleManager.createComplete(activity, activeBarcode, activeName, activeVar, activeCat, activeImg, activeLagerort, new ArticleManager.ArticleCallback() {
-                        @Override public void onSuccess(String m) { activity.runOnUiThread(() -> startOcr()); }
+                        @Override public void onSuccess(String m) { 
+                            activity.runOnUiThread(() -> {
+                                // Erst die Buchung (OCR/MHD) starten, dann den ursprünglichen Dialog schließen
+                                startOcr();
+                                if (dialog != null) dialog.dismiss();
+                            });
+                        }
                         @Override public void onError(String m) { activity.runOnUiThread(() -> Toast.makeText(activity, "Fehler: " + m, Toast.LENGTH_SHORT).show()); }
                     });
                 })

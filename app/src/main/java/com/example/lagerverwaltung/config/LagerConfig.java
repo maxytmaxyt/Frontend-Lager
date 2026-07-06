@@ -21,7 +21,7 @@ public class LagerConfig {
 
     // PostgreSQL Configuration
     // Deine lokale PC IP für den Zugriff vom Handy/Emulator
-    public static final String DB_URL = "jdbc:postgresql://192.168.179.3:5432/lagerverwaltung";
-    public static final String DB_USER = "postgres";
+    public static final String DB_URL = "jdbc:postgresql://192.168.179.8:5432/lagerverwaltung";
+    public static final String DB_USER = "lager_admin";
     public static final String DB_PASS = "1234";
 }

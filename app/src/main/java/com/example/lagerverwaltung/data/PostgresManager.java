@@ -30,13 +30,21 @@ public class PostgresManager {
     }
 
     public Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(LagerConfig.DB_URL, LagerConfig.DB_USER, LagerConfig.DB_PASS);
+        java.util.Properties props = new java.util.Properties();
+        props.setProperty("user", LagerConfig.DB_USER);
+        props.setProperty("password", LagerConfig.DB_PASS);
+        props.setProperty("ssl", "false"); // Auf 'true' setzen falls SSL/TLS gefordert ist
+        // props.setProperty("gssEncMode", "disable"); // Optional bei Problemen mit GSSAPI
+        return DriverManager.getConnection(LagerConfig.DB_URL, props);
     }
 
     private Connection getMaintenanceConnection() throws SQLException {
-        // Verbindet zur Standard 'postgres' Datenbank, um die Ziel-DB zu erstellen
         String maintenanceUrl = LagerConfig.DB_URL.substring(0, LagerConfig.DB_URL.lastIndexOf("/") + 1) + "postgres";
-        return DriverManager.getConnection(maintenanceUrl, LagerConfig.DB_USER, LagerConfig.DB_PASS);
+        java.util.Properties props = new java.util.Properties();
+        props.setProperty("user", LagerConfig.DB_USER);
+        props.setProperty("password", LagerConfig.DB_PASS);
+        props.setProperty("ssl", "false");
+        return DriverManager.getConnection(maintenanceUrl, props);
     }
 
     public interface DbCallback<T> {

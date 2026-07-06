@@ -1,17 +1,38 @@
-# Compiled class file
+# ==========================================
+# Android / Android Studio Spezifisch
+# ==========================================
+*.iml
+.gradle
+/local.properties
+/.idea/workspace.xml
+/.idea/tasks.xml
+/.idea/assetWizardSettings.xml
+/.idea/modules.xml
+/.idea/navEditor.xml
+/.idea/caches/
+/.idea/libraries/
+.DS_Store
+/captures
+.externalNativeBuild
+.cxx
+/lint
+~*
+
+# Build-Ordner (Wichtig: ignoriert alle Build-Ausgaben)
+build/
+/*/build/
+
+# ==========================================
+# Java / Kotlin & Allgemeines Compiler-Zeug
+# ==========================================
 *.class
-
-# Log file
 *.log
-
-# BlueJ files
 *.ctxt
-
-# Mobile Tools for Java (J2ME)
 .mtj.tmp/
+hs_err_pid*
+replay_pid*
 
-# Package Files #
-*.jar
+# Package-Dateien (Nur die, die wirklich nicht ins Repo gehören)
 *.war
 *.nar
 *.ear
@@ -19,34 +40,27 @@
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
-# dotenv environment variable files
+# Falls du JARs lokal nutzt, oft ignoriert – libs/ Ordner wird aber meist eingecheckt
+# *.jar
+
+# ==========================================
+# Editoren & IDEs (VS Code & JetBrains)
+# ==========================================
+.vscode/
+.vscode-test
+.idea_modules/
+
+# ==========================================
+# Geheimnisse & Umgebungsvariablen (.env)
+# ==========================================
 .env
 .env.*
 !.env.example
 
-# Stores VSCode versions used for testing VSCode extensions
-.vscode-test
+# Android-spezifische Keystores (NIEMALS hochladen!)
+*.jks
+*.keystore
+*.p12
 
-# gradle files
-/.gradle/
-/.idea/
-/build/
-/logs/
-bot.properties
-# dotenv environment variable files
-.env
-.env.*
-!.env.example
-
-# Stores VSCode versions used for testing VSCode extensions
-.vscode-test
-
-# gradle files
-/.gradle/
-/.idea/
-/build/
-/logs/
-bot.properties
+# Google Services Konfiguration (falls du für Prod/Dev unterschiedliche nutzt)
+google-services.json

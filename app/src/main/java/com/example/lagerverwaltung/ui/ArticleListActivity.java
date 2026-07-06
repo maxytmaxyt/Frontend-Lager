@@ -2,38 +2,38 @@ package com.example.lagerverwaltung.ui;
 
 import android.os.Bundle;
 import androidx.activity.ComponentActivity;
-import androidx.compose.runtime.mutableStateListOf;
-import androidx.compose.runtime.mutableStateOf;
+import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.snapshots.SnapshotStateList;
-import com.example.lagerverwaltung.ui.compose.ArticleListScreen;
-import com.example.lagerverwaltung.ui.compose.LagerverwaltungTheme;
+import com.example.lagerverwaltung.ui.compose.ArticleListScreenKt;
+import com.example.lagerverwaltung.ui.compose.ThemeKt;
 import com.example.lagerverwaltung.ui.models.Article;
 import androidx.activity.compose.ComponentActivityKt;
+import kotlin.Unit;
 
 public class ArticleListActivity extends ComponentActivity {
-    private final SnapshotStateList<Article> allArticles = mutableStateListOf();
-    private final androidx.compose.runtime.MutableState<Boolean> isLoading = mutableStateOf(false);
-    private final androidx.compose.runtime.MutableState<String> searchQuery = mutableStateOf("");
+    private final SnapshotStateList<Article> allArticles = SnapshotStateKt.mutableStateListOf();
+    private final androidx.compose.runtime.MutableState<Boolean> isLoading = SnapshotStateKt.mutableStateOf(false, SnapshotStateKt.structuralEqualityPolicy());
+    private final androidx.compose.runtime.MutableState<String> searchQuery = SnapshotStateKt.mutableStateOf("", SnapshotStateKt.structuralEqualityPolicy());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         
         ComponentActivityKt.setContent(this, null, (composer, i) -> {
-            LagerverwaltungTheme(() -> {
-                ArticleListScreen(
+            ThemeKt.LagerverwaltungTheme((c1, i1) -> {
+                ArticleListScreenKt.ArticleListScreen(
                     allArticles,
                     isLoading.getValue(),
                     searchQuery.getValue(),
                     query -> {
                         searchQuery.setValue(query);
-                        return null;
+                        return Unit.INSTANCE;
                     },
-                    composer, 0
+                    c1, 0
                 );
-                return null;
+                return Unit.INSTANCE;
             }, composer, 0);
-            return null;
+            return Unit.INSTANCE;
         });
 
         fetchArticles();
