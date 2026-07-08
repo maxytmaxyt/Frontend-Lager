@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace 'com.example.lagerverwaltung'
-    compileSdk 37
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.example.lagerverwaltung"
         minSdk 28
-        targetSdk 37
+        targetSdk 35
         versionCode 1
         versionName "1.0"
 

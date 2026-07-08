@@ -33,8 +33,7 @@ public class PostgresManager {
         java.util.Properties props = new java.util.Properties();
         props.setProperty("user", LagerConfig.DB_USER);
         props.setProperty("password", LagerConfig.DB_PASS);
-        props.setProperty("ssl", "false"); // Auf 'true' setzen falls SSL/TLS gefordert ist
-        // props.setProperty("gssEncMode", "disable"); // Optional bei Problemen mit GSSAPI
+        props.setProperty("ssl", "false");
         return DriverManager.getConnection(LagerConfig.DB_URL, props);
     }
 
@@ -54,24 +53,21 @@ public class PostgresManager {
 
     public void initDatabase() {
         executor.execute(() -> {
-            // 1. Sicherstellen, dass die Datenbank existiert
+            // 1. Ensure database exists
             try (Connection conn = getMaintenanceConnection(); Statement stmt = conn.createStatement()) {
                 ResultSet rs = stmt.executeQuery("SELECT 1 FROM pg_database WHERE datname = 'lagerverwaltung'");
                 if (!rs.next()) {
                     stmt.execute("CREATE DATABASE lagerverwaltung");
                 }
             } catch (SQLException e) {
-                // Wenn sie schon existiert oder wir keine Rechte haben, machen wir weiter
                 e.printStackTrace();
             }
 
-            // 2. Schema in der Ziel-Datenbank anlegen
+            // 2. Create schema
             try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
-                // Extensions
                 stmt.execute("CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\"");
                 stmt.execute("CREATE EXTENSION IF NOT EXISTS citext");
 
-                // Tables
                 stmt.execute("CREATE TABLE IF NOT EXISTS artikel (" +
                         "id SERIAL PRIMARY KEY, " +
                         "name CITEXT UNIQUE NOT NULL, " +
@@ -86,7 +82,8 @@ public class PostgresManager {
                         "id SERIAL PRIMARY KEY, " +
                         "artikel_id INTEGER REFERENCES artikel(id) ON DELETE CASCADE, " +
                         "bezeichnung TEXT NOT NULL, " +
-                        "image_url TEXT)");
+                        "image_url TEXT, " +
+                        "UNIQUE (artikel_id, bezeichnung))");
 
                 stmt.execute("CREATE TABLE IF NOT EXISTS barcodes (" +
                         "barcode TEXT PRIMARY KEY, " +
@@ -105,7 +102,7 @@ public class PostgresManager {
                         "lagerort_id INTEGER REFERENCES lagerorte(id) ON DELETE SET NULL, " +
                         "UNIQUE (variante_id, mhd, lagerort_id))");
 
-                // Trigger Function for automatic quantity update
+                // Trigger function for automatic quantity update
                 stmt.execute("CREATE OR REPLACE FUNCTION update_artikel_menge() RETURNS TRIGGER AS $$\n" +
                         "BEGIN\n" +
                         "    UPDATE artikel SET gesamt_menge = (\n" +
@@ -118,13 +115,11 @@ public class PostgresManager {
                         "END;\n" +
                         "$$ LANGUAGE plpgsql;");
 
-                // Drop and recreate trigger to avoid duplicates
                 stmt.execute("DROP TRIGGER IF EXISTS trg_update_menge ON bestand;");
                 stmt.execute("CREATE TRIGGER trg_update_menge " +
                         "AFTER INSERT OR UPDATE OR DELETE ON bestand " +
                         "FOR EACH ROW EXECUTE FUNCTION update_artikel_menge();");
 
-                // ADVANCED FEATURE: Single Function for Article/Variant/Barcode creation with JSONB
                 stmt.execute("CREATE OR REPLACE FUNCTION upsert_article_complete(" +
                         "p_barcode TEXT, p_name TEXT, p_variant TEXT, p_category TEXT, p_image_url TEXT, p_lagerort TEXT, p_metadata JSONB" +
                         ") RETURNS VOID AS $$\n" +
@@ -133,7 +128,6 @@ public class PostgresManager {
                         "    v_variant_id INTEGER;\n" +
                         "    v_lagerort_id INTEGER;\n" +
                         "BEGIN\n" +
-                        "    -- 1. Article UPSERT\n" +
                         "    INSERT INTO artikel (name, kategorie, image_url, metadaten) \n" +
                         "    VALUES (p_name, p_category, p_image_url, p_metadata)\n" +
                         "    ON CONFLICT (name) DO UPDATE SET \n" +
@@ -142,27 +136,21 @@ public class PostgresManager {
                         "        metadaten = artikel.metadaten || EXCLUDED.metadaten\n" +
                         "    RETURNING id INTO v_article_id;\n" +
                         "\n" +
-                        "    -- 2. Variant UPSERT\n" +
                         "    INSERT INTO varianten (artikel_id, bezeichnung, image_url) \n" +
                         "    VALUES (v_article_id, p_variant, p_image_url)\n" +
-                        "    -- Note: We should ideally have a unique constraint on (artikel_id, bezeichnung)\n" +
-                        "    ON CONFLICT DO NOTHING; -- Placeholder for proper variant handling\n" +
+                        "    ON CONFLICT (artikel_id, bezeichnung) DO NOTHING;\n" +
                         "    \n" +
                         "    SELECT id INTO v_variant_id FROM varianten WHERE artikel_id = v_article_id AND bezeichnung = p_variant;\n" +
                         "\n" +
-                        "    -- 3. Barcode\n" +
                         "    INSERT INTO barcodes (barcode, variante_id) VALUES (p_barcode, v_variant_id)\n" +
                         "    ON CONFLICT (barcode) DO NOTHING;\n" +
                         "\n" +
-                        "    -- 4. Optional Lagerort assignment\n" +
                         "    IF p_lagerort IS NOT NULL AND p_lagerort <> '' THEN\n" +
                         "        SELECT id INTO v_lagerort_id FROM lagerorte WHERE name = p_lagerort OR barcode = p_lagerort;\n" +
-                        "        -- If lagerort exists, link it (needs article_lagerort table if you want fixed assignment)\n" +
                         "    END IF;\n" +
                         "END;\n" +
                         "$$ LANGUAGE plpgsql;");
 
-                // ADVANCED FEATURE: FIFO Removal in SQL
                 stmt.execute("CREATE OR REPLACE FUNCTION remove_stock_fifo(p_barcode TEXT, p_menge INTEGER) RETURNS VOID AS $$\n" +
                         "DECLARE\n" +
                         "    v_variant_id INTEGER;\n" +
@@ -221,21 +209,17 @@ public class PostgresManager {
                         }
                     }
 
-                    // Insert or Update Stock
-                    // Using Postgres UPSERT (ON CONFLICT)
+                    // UPSERT: add to existing stock row or insert new one
                     String sql = "INSERT INTO bestand (variante_id, menge, mhd, lagerort_id) VALUES (?, ?, ?, ?) " +
                                  "ON CONFLICT (variante_id, mhd, lagerort_id) DO UPDATE SET menge = bestand.menge + EXCLUDED.menge";
-                    // Note: We need a unique constraint on (variante_id, mhd, lagerort_id) for this to work perfectly.
-                    // Let's ensure that constraint exists in initDatabase.
-                    
-                    try (PreparedStatement ps = conn.prepareStatement("INSERT INTO bestand (variante_id, menge, mhd, lagerort_id) VALUES (?, ?, ?, ?)")) {
+                    try (PreparedStatement ps = conn.prepareStatement(sql)) {
                         ps.setInt(1, variantId);
                         ps.setInt(2, menge);
-                        if (mhd != null) ps.setDate(3, java.sql.Date.valueOf(mhd)); else ps.setNull(3, java.sql.Types.DATE);
+                        if (mhd != null && !mhd.isEmpty()) ps.setDate(3, java.sql.Date.valueOf(mhd)); else ps.setNull(3, java.sql.Types.DATE);
                         if (lagerortId != null) ps.setInt(4, lagerortId); else ps.setNull(4, java.sql.Types.INTEGER);
                         ps.executeUpdate();
                     }
-                    
+
                     conn.commit();
                     if (callback != null) callback.onResult(null);
                 } catch (SQLException e) {

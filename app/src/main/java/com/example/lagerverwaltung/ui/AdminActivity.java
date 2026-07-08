@@ -19,8 +19,6 @@ import com.example.lagerverwaltung.ui.dialogs.ScanDialogManager;
 import com.example.lagerverwaltung.ui.models.Article;
 import com.example.lagerverwaltung.utils.JsonParser;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import okhttp3.Call;

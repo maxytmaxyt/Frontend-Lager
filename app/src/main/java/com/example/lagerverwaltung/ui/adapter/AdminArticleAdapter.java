@@ -59,7 +59,7 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
         }
 
         h.llDetails.removeAllViews();
-        for (MhdEntry m : a.mhdEntries) {
+        if (a.mhdEntries != null) for (MhdEntry m : a.mhdEntries) {
             TextView tv = new TextView(activity);
             tv.setText("• " + m.variant + ": " + m.menge + " (MHD: " + m.mhd + ")");
             tv.setTextSize(13);
