@@ -53,6 +53,7 @@ jobs:
       - name: Build and Sign APK
         run: |
           ./gradlew assembleRelease \
+            -Porg.gradle.java.installations.auto-download=false \
             -Pandroid.injected.signing.store.file=$(pwd)/my-release-key.jks \
             -Pandroid.injected.signing.store.password=${{ secrets.STORE_PASSWORD }} \
             -Pandroid.injected.signing.key.alias=${{ secrets.KEY_ALIAS }} \
