@@ -1,8 +1,8 @@
 package com.example.lagerverwaltung.network.server;
 
 import android.content.Context;
-import com.example.lagerverwaltung.data.AppDatabase;
-import com.example.lagerverwaltung.data.entity.Artikel;
+import com.example.lagerverwaltung.data.LagerFileManager;
+import com.example.lagerverwaltung.ui.models.Article;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.BufferedReader;
@@ -10,7 +10,6 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -55,14 +54,18 @@ public class JavaApiServer {
                 json.put("engine", "Java-Simple-Socket");
                 responseBody = json.toString();
             } else if (path.equals("/artikel")) {
-                List<Artikel> articles = AppDatabase.getDatabase(context).lagerDao().getAllArtikel();
                 JSONArray array = new JSONArray();
-                for (Artikel a : articles) {
-                    JSONObject obj = new JSONObject();
-                    obj.put("id", a.id);
-                    obj.put("name", a.name);
-                    obj.put("menge", a.menge);
-                    array.put(obj);
+                try {
+                    LagerFileManager.LagerData data = LagerFileManager.loadData(context);
+                    for (Article a : data.articles) {
+                        JSONObject obj = new JSONObject();
+                        obj.put("id", a.id);
+                        obj.put("name", a.name);
+                        obj.put("menge", a.menge);
+                        array.put(obj);
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
                 JSONObject json = new JSONObject();
                 json.put("data", array);

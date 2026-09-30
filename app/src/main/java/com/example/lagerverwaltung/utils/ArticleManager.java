@@ -3,10 +3,12 @@ package com.example.lagerverwaltung.utils;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
-import com.example.lagerverwaltung.data.PostgresManager;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
+import com.example.lagerverwaltung.data.LagerFileManager;
+import com.example.lagerverwaltung.ui.models.Article;
+import com.example.lagerverwaltung.ui.models.MhdEntry;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -30,22 +32,53 @@ public class ArticleManager {
         final ArticleCallback callback
     ) {
         executor.execute(() -> {
-            try (Connection conn = PostgresManager.getInstance().getConnection();
-                 PreparedStatement ps = conn.prepareStatement("SELECT upsert_article_complete(?, ?, ?, ?, ?, ?, ?)")) {
-                
-                ps.setString(1, barcode);
-                ps.setString(2, name);
-                ps.setString(3, variant);
-                ps.setString(4, category);
-                ps.setString(5, imageUrl);
-                ps.setString(6, lagerort);
-                // For metadata, we could pass a JSON string. For now, empty JSON.
-                ps.setObject(7, "{}", java.sql.Types.OTHER); 
+            try {
+                Context ctx = context.getApplicationContext();
+                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
 
-                ps.executeQuery();
-                mainHandler.post(() -> callback.onSuccess("Artikel in Postgres angelegt (via Function)"));
-            } catch (SQLException e) {
-                mainHandler.post(() -> callback.onError("Postgres Fehler: " + e.getMessage()));
+                Article existingArt = null;
+                for (Article a : data.articles) {
+                    if (a.name != null && a.name.equalsIgnoreCase(name)) {
+                        existingArt = a;
+                        break;
+                    }
+                }
+
+                if (existingArt != null) {
+                    existingArt.menge += 1;
+                    if (existingArt.mhdEntries == null) existingArt.mhdEntries = new ArrayList<>();
+                    existingArt.mhdEntries.add(new MhdEntry(existingArt.mhdEntries.size() + 1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", 1, lagerort));
+                } else {
+                    List<MhdEntry> mhdList = new ArrayList<>();
+                    mhdList.add(new MhdEntry(1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", 1, lagerort));
+                    Article newArt = new Article(System.currentTimeMillis(), name, category != null && !category.isEmpty() ? category : "Unsortiert", imageUrl, 1, null, false, new ArrayList<>());
+                    newArt.mhdEntries = mhdList;
+                    data.articles.add(newArt);
+
+                    if (!data.categories.contains(newArt.category)) {
+                        data.categories.add(newArt.category);
+                    }
+                }
+
+                if (lagerort != null && !lagerort.isEmpty()) {
+                    boolean loFound = false;
+                    for (String[] l : data.lagerorte) {
+                        if (l[0].equalsIgnoreCase(lagerort)) {
+                            loFound = true;
+                            break;
+                        }
+                    }
+                    if (!loFound) {
+                        data.lagerorte.add(new String[]{lagerort, barcode});
+                    }
+                }
+
+                LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                LagerFileManager.logAction(ctx, "Artikel angelegt", name + (variant != null && !variant.isEmpty() ? " (" + variant + ")" : ""));
+                
+                mainHandler.post(() -> callback.onSuccess("Artikel erfolgreich in .lager gespeichert"));
+            } catch (Exception e) {
+                mainHandler.post(() -> callback.onError("Fehler beim Speichern: " + e.getMessage()));
             }
         });
     }

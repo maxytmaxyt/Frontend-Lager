@@ -1,7 +1,11 @@
 package com.example.lagerverwaltung.ui;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.KeyEvent;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
@@ -9,14 +13,21 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.lagerverwaltung.data.LagerFileManager;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.example.lagerverwaltung.R;
 import com.example.lagerverwaltung.core.ActionMode;
-import com.example.lagerverwaltung.data.PostgresManager;
 import com.example.lagerverwaltung.data.PostgresRepository;
 import com.example.lagerverwaltung.ui.adapter.AdminArticleAdapter;
 import com.example.lagerverwaltung.ui.dialogs.ScanDialogManager;
 import com.example.lagerverwaltung.ui.models.Article;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executors;
@@ -91,7 +102,7 @@ public class AdminActivity extends AppCompatActivity {
                     items[i] = locations.get(i)[1] + " (" + locations.get(i)[2] + ")";
                 items[locations.size()] = "+ Neuen Lagerort hinzufügen";
 
-                new com.google.android.material.dialog.MaterialAlertDialogBuilder(AdminActivity.this)
+                new MaterialAlertDialogBuilder(AdminActivity.this)
                     .setTitle("Lagerorte")
                     .setItems(items, (d, i) -> {
                         if (i == locations.size()) showAddLagerortDialog();
@@ -108,14 +119,14 @@ public class AdminActivity extends AppCompatActivity {
     }
 
     private void showAddLagerortDialog() {
-        android.widget.LinearLayout l = new android.widget.LinearLayout(this);
-        l.setOrientation(android.widget.LinearLayout.VERTICAL); l.setPadding(60,20,60,0);
-        final android.widget.EditText etName = new android.widget.EditText(this);
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL); l.setPadding(60,20,60,0);
+        final EditText etName = new EditText(this);
         etName.setHint("Name (z.B. Keller)"); l.addView(etName);
-        final android.widget.EditText etBarcode = new android.widget.EditText(this);
+        final EditText etBarcode = new EditText(this);
         etBarcode.setHint("Barcode"); l.addView(etBarcode);
 
-        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+        new MaterialAlertDialogBuilder(this)
             .setTitle("Neuer Lagerort").setView(l)
             .setPositiveButton("Speichern", (d, w) -> {
                 String name = etName.getText().toString().trim();
@@ -130,14 +141,14 @@ public class AdminActivity extends AppCompatActivity {
     }
 
     private void showEditLagerortDialog(long id, String currentName, String currentBarcode) {
-        android.widget.LinearLayout l = new android.widget.LinearLayout(this);
-        l.setOrientation(android.widget.LinearLayout.VERTICAL); l.setPadding(60,20,60,0);
-        final android.widget.EditText etName = new android.widget.EditText(this);
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL); l.setPadding(60,20,60,0);
+        final EditText etName = new EditText(this);
         etName.setHint("Name"); etName.setText(currentName); l.addView(etName);
-        final android.widget.EditText etBarcode = new android.widget.EditText(this);
+        final EditText etBarcode = new EditText(this);
         etBarcode.setHint("Barcode"); etBarcode.setText(currentBarcode); l.addView(etBarcode);
 
-        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+        new MaterialAlertDialogBuilder(this)
             .setTitle("Lagerort bearbeiten").setView(l)
             .setPositiveButton("Speichern", (d, w) -> {
                 String name = etName.getText().toString().trim();
@@ -149,48 +160,48 @@ public class AdminActivity extends AppCompatActivity {
             }).setNegativeButton("Abbrechen", null).show();
     }
 
-    // ── Backup: pg_dump via COPY TO STDOUT ──────────────────────────────────
+    // ── Backup: .lager Datei exportieren ────────────────────────────────────
 
     private void showBackupDialog() {
-        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-            .setTitle("Datenbank Backup")
-            .setMessage("Exportiert alle Tabellen als CSV-Archiv.")
+        new MaterialAlertDialogBuilder(this)
+            .setTitle(".lager Backup")
+            .setMessage("Exportiert die lokale Lager-Datei (.lager) als Backup.")
             .setPositiveButton("Exportieren", (d, w) -> {
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.setType("application/octet-stream");
-                i.putExtra(Intent.EXTRA_TITLE, "lager_backup.sql");
+                i.putExtra(Intent.EXTRA_TITLE, "lager_backup.lager");
                 exportLauncher.launch(i);
             })
             .setNegativeButton("Abbrechen", null).show();
     }
 
-    private void handleDump(android.net.Uri uri) {
+    private void handleDump(Uri uri) {
         Executors.newSingleThreadExecutor().execute(() -> {
-            // Postgres-Dump: alle Tabellen per COPY … TO STDOUT
-            StringBuilder dump = new StringBuilder();
-            String[] tables = {"lagerorte", "artikel", "varianten", "barcodes", "bestand", "artikel_lagerort"};
-            try (java.sql.Connection conn = PostgresManager.getInstance().getConnection()) {
-                org.postgresql.copy.CopyManager cm = new org.postgresql.copy.CopyManager(
-                    conn.unwrap(org.postgresql.core.BaseConnection.class));
-                for (String t : tables) {
-                    dump.append("-- TABLE: ").append(t).append("\n");
-                    java.io.StringWriter sw = new java.io.StringWriter();
-                    cm.copyOut("COPY " + t + " TO STDOUT WITH CSV HEADER", sw);
-                    dump.append(sw).append("\n");
+            try {
+                File sourceFile = LagerFileManager.getFile(this);
+                if (!sourceFile.exists()) {
+                    runOnUiThread(() -> Toast.makeText(this, "Keine Daten zum Sichern vorhanden", Toast.LENGTH_SHORT).show());
+                    return;
                 }
-                byte[] data = dump.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
-                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri)) {
-                    if (out != null) out.write(data);
+                try (InputStream in = new FileInputStream(sourceFile);
+                     OutputStream out = getContentResolver().openOutputStream(uri)) {
+                    if (out != null) {
+                        byte[] buf = new byte[8192];
+                        int len;
+                        while ((len = in.read(buf)) > 0) {
+                            out.write(buf, 0, len);
+                        }
+                    }
                 }
-                runOnUiThread(() -> Toast.makeText(this, "Backup exportiert", Toast.LENGTH_SHORT).show());
+                runOnUiThread(() -> Toast.makeText(this, "Backup erfolgreich exportiert", Toast.LENGTH_SHORT).show());
             } catch (Exception e) {
                 runOnUiThread(() -> Toast.makeText(this, "Backup fehlgeschlagen: " + e.getMessage(), Toast.LENGTH_LONG).show());
             }
         });
     }
 
-    @Override public boolean dispatchKeyEvent(android.view.KeyEvent ev) {
+    @Override public boolean dispatchKeyEvent(KeyEvent ev) {
         if (scanManager.onKeyEvent(ev)) return true;
         return super.dispatchKeyEvent(ev);
     }

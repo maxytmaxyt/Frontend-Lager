@@ -1,11 +1,15 @@
 package com.example.lagerverwaltung.ui.compose
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
@@ -22,14 +26,25 @@ fun ArticleListScreen(
     articles: List<Article>,
     isLoading: Boolean,
     searchQuery: String,
-    onSearchQueryChange: (String) -> Unit
+    onSearchQueryChange: (String) -> Unit,
+    onBackClick: () -> Unit
 ) {
     var collapsedCategories by remember { mutableStateOf(setOf<String>()) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Lagerbestand") },
+                title = { 
+                    Column {
+                        Text("Lagerbestand", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text("${articles.size} Artikel gesamt", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Zurück", tint = MaterialTheme.colorScheme.onPrimary)
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     titleContentColor = MaterialTheme.colorScheme.onPrimary
@@ -37,47 +52,92 @@ fun ArticleListScreen(
             )
         }
     ) { paddingValues ->
-        Column(modifier = Modifier.padding(paddingValues)) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .background(MaterialTheme.colorScheme.background)
+        ) {
+            // Modern Search Bar
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = onSearchQueryChange,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(8.dp),
-                placeholder = { Text("Suchen...") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    .padding(16.dp),
+                placeholder = { Text("Artikel oder Kategorie suchen...") },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                trailingIcon = {
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(onClick = { onSearchQueryChange("") }) {
+                            Icon(Icons.Default.Clear, contentDescription = "Löschen", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                },
+                shape = RoundedCornerShape(14.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface
+                ),
                 singleLine = true
             )
 
             if (isLoading) {
-                LazyColumn {
-                    items(10) { ArticleShimmerItem() }
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+                ) {
+                    items(6) { ArticleShimmerItem() }
                 }
             } else {
-                val grouped = articles.filter { 
+                val filtered = articles.filter { 
                     (it.name?.contains(searchQuery, ignoreCase = true) ?: false) || 
                     (it.category?.contains(searchQuery, ignoreCase = true) ?: false) 
-                }.groupBy { it.category ?: "Unsortiert" }
+                }
 
-                LazyColumn {
-                    grouped.forEach { (category, categoryArticles) ->
-                        item {
-                            CategoryHeader(
-                                category = category,
-                                isCollapsed = collapsedCategories.contains(category),
-                                onToggle = {
-                                    collapsedCategories = if (collapsedCategories.contains(category)) {
-                                        collapsedCategories - category
-                                    } else {
-                                        collapsedCategories + category
+                if (filtered.isEmpty()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(32.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "Keine Artikel gefunden",
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                } else {
+                    val grouped = filtered.groupBy { it.category ?: "Unsortiert" }
+
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+                    ) {
+                        grouped.forEach { (category, categoryArticles) ->
+                            item(key = "cat_$category") {
+                                CategoryHeader(
+                                    category = category,
+                                    count = categoryArticles.size,
+                                    isCollapsed = collapsedCategories.contains(category),
+                                    onToggle = {
+                                        collapsedCategories = if (collapsedCategories.contains(category)) {
+                                            collapsedCategories - category
+                                        } else {
+                                            collapsedCategories + category
+                                        }
                                     }
-                                }
-                            )
-                        }
+                                )
+                            }
 
-                        if (!collapsedCategories.contains(category)) {
-                            items(categoryArticles) { article ->
-                                ArticleItem(article = article)
+                            if (!collapsedCategories.contains(category)) {
+                                items(categoryArticles, key = { it.id }) { article ->
+                                    ArticleItem(article = article)
+                                }
                             }
                         }
                     }
@@ -88,26 +148,37 @@ fun ArticleListScreen(
 }
 
 @Composable
-fun CategoryHeader(category: String, isCollapsed: Boolean, onToggle: () -> Unit) {
+fun CategoryHeader(category: String, count: Int, isCollapsed: Boolean, onToggle: () -> Unit) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(vertical = 8.dp)
             .clickable { onToggle() },
-        color = MaterialTheme.colorScheme.secondaryContainer
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f)
     ) {
         Row(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = category,
+                text = category.uppercase(),
                 modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
             )
+            Badge(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
+            ) {
+                Text(text = count.toString(), modifier = Modifier.padding(horizontal = 6.dp))
+            }
+            Spacer(modifier = Modifier.width(8.dp))
             Icon(
                 imageVector = if (isCollapsed) Icons.Default.ArrowDropDown else Icons.Default.KeyboardArrowUp,
-                contentDescription = null
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer
             )
         }
     }

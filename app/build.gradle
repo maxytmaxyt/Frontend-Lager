@@ -85,14 +85,4 @@ dependencies {
     // Networking
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'com.github.bumptech.glide:glide:4.16.0'
-
-    // PostgreSQL JDBC
-    implementation 'org.postgresql:postgresql:42.2.5'
-    implementation 'com.ongres.scram:client:2.1'
-
-    // HikariCP – Connection Pool für Postgres (Android-kompatible Version)
-    implementation 'com.zaxxer:HikariCP:4.0.3'
-
-    // SLF4J – wird von HikariCP für Logging gebraucht
-    implementation 'org.slf4j:slf4j-android:1.7.36'
 }

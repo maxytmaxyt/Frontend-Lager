@@ -1,13 +1,17 @@
 package com.example.lagerverwaltung.ui;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.WindowManager;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.lagerverwaltung.R;
 import com.example.lagerverwaltung.core.ActionMode;
 import com.example.lagerverwaltung.data.PostgresManager;
+import com.example.lagerverwaltung.service.LagerService;
 import com.example.lagerverwaltung.utils.KioskManager;
 import com.example.lagerverwaltung.ui.dialogs.ScanDialogManager;
 import com.example.lagerverwaltung.ui.dialogs.AdminDialogManager;
@@ -33,16 +37,16 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Postgres-Schema + Pool im Hintergrund initialisieren
-        PostgresManager.getInstance().initDatabase();
+        // Lokalen .lager Speicher initialisieren
+        PostgresManager.getInstance().initDatabase(this);
 
-        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setContentView(R.layout.activity_main);
 
         new Thread(() -> {
             KioskManager.setupKioskMode(MainActivity.this);
-            Intent serviceIntent = new Intent(MainActivity.this, com.example.lagerverwaltung.service.LagerService.class);
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
+            Intent serviceIntent = new Intent(MainActivity.this, LagerService.class);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                 startForegroundService(serviceIntent);
             else
                 startService(serviceIntent);
@@ -52,11 +56,12 @@ public class MainActivity extends AppCompatActivity {
 
         setupCardButton(R.id.btnAddStock, ActionMode.ADD);
         setupCardButton(R.id.btnRemoveStock, ActionMode.REMOVE);
+        setupCardButton(R.id.btnCreateArticle, ActionMode.CREATE);
 
         findViewById(R.id.btnViewArticles).setOnClickListener(v ->
             startActivity(new Intent(this, ArticleListActivity.class)));
 
-        findViewById(R.id.cardStatus).setOnLongClickListener(v -> {
+        findViewById(R.id.cardLocalStorage).setOnLongClickListener(v -> {
             adminDialog = AdminDialogManager.showExitDialog(this);
             return true;
         });

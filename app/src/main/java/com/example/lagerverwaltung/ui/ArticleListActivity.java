@@ -2,6 +2,7 @@ package com.example.lagerverwaltung.ui;
 
 import android.os.Bundle;
 import androidx.activity.ComponentActivity;
+import androidx.compose.runtime.MutableState;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.snapshots.SnapshotStateList;
 import com.example.lagerverwaltung.data.PostgresRepository;
@@ -14,9 +15,9 @@ import java.util.List;
 
 public class ArticleListActivity extends ComponentActivity {
     private final SnapshotStateList<Article> allArticles = SnapshotStateKt.mutableStateListOf();
-    private final androidx.compose.runtime.MutableState<Boolean> isLoading =
+    private final MutableState<Boolean> isLoading =
         SnapshotStateKt.mutableStateOf(false, SnapshotStateKt.structuralEqualityPolicy());
-    private final androidx.compose.runtime.MutableState<String> searchQuery =
+    private final MutableState<String> searchQuery =
         SnapshotStateKt.mutableStateOf("", SnapshotStateKt.structuralEqualityPolicy());
 
     @Override
@@ -30,7 +31,9 @@ public class ArticleListActivity extends ComponentActivity {
                     isLoading.getValue(),
                     searchQuery.getValue(),
                     query -> { searchQuery.setValue(query); return Unit.INSTANCE; },
-                    c1, 0);
+                    () -> { finish(); return Unit.INSTANCE; },
+                    c1, 0
+                );
                 return Unit.INSTANCE;
             }, composer, 0);
             return Unit.INSTANCE;
@@ -42,7 +45,6 @@ public class ArticleListActivity extends ComponentActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Bei jedem Anzeigen neu laden – Daten können sich geändert haben
         fetchArticles();
     }
 
