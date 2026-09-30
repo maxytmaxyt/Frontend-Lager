@@ -10,7 +10,7 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/surface"
+        android:background="@color/primary"
         app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
@@ -19,9 +19,9 @@
             android:layout_height="?attr/actionBarSize"
             app:title="@string/admin_title"
             app:titleCentered="true"
-            app:titleTextColor="@color/text_main"
+            app:titleTextColor="@color/on_primary"
             app:navigationIcon="@android:drawable/ic_menu_revert"
-            app:navigationIconTint="@color/text_main" />
+            app:navigationIconTint="@color/on_primary" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -31,124 +31,279 @@
         android:orientation="vertical"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+        <!-- Header mit Stats + Exit -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="10dp"
+            android:background="@color/surface">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvAdminStats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bestandsverwaltung"
+                    android:textColor="@color/text_main"
+                    android:textStyle="bold"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tvAdminSubStats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Artikel werden geladen..."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExitKiosk"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Beenden"
+                android:textColor="@color/error"
+                app:strokeColor="@color/error"
+                app:icon="@android:drawable/ic_lock_power_off"
+                app:iconTint="@color/error"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
+
+        <!-- Schnellzugriff-Kacheln -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="12dp">
-
-            <!-- Summary Header -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="16dp">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView
-                        android:id="@+id/tvAdminStats"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/admin_subtitle"
-                        android:textColor="@color/text_main"
-                        android:textStyle="bold"
-                        android:textSize="14sp" />
-                </LinearLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnExitKiosk"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/admin_exit"
-                    android:textColor="@color/error"
-                    app:icon="@android:drawable/ic_lock_power_off"
-                    app:iconTint="@color/error" />
-            </LinearLayout>
-
-            <!-- Quick Action Row -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="24dp">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnMassAdmin"
-                    style="@style/DashboardCard"
-                    android:layout_margin="4dp">
-                    <LinearLayout style="@style/DashboardCardContent" android:padding="12dp">
-                        <ImageView style="@style/DashboardIcon"
-                            android:layout_width="24dp" android:layout_height="24dp"
-                            android:src="@android:drawable/ic_menu_camera"
-                            app:tint="@color/status_mass" />
-                        <TextView style="@style/DashboardText"
-                            android:textSize="12sp"
-                            android:text="@string/admin_mass_scan" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnRefreshAdmin"
-                    style="@style/DashboardCard"
-                    android:layout_margin="4dp">
-                    <LinearLayout style="@style/DashboardCardContent" android:padding="12dp">
-                        <ImageView style="@style/DashboardIcon"
-                            android:layout_width="24dp" android:layout_height="24dp"
-                            android:src="@android:drawable/stat_notify_sync"
-                            app:tint="@color/primary" />
-                        <TextView style="@style/DashboardText"
-                            android:textSize="12sp"
-                            android:text="@string/admin_refresh" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnBackupAdmin"
-                    style="@style/DashboardCard"
-                    android:layout_margin="4dp">
-                    <LinearLayout style="@style/DashboardCardContent" android:padding="12dp">
-                        <ImageView style="@style/DashboardIcon"
-                            android:layout_width="24dp" android:layout_height="24dp"
-                            android:src="@android:drawable/ic_menu_save"
-                            app:tint="@color/secondary" />
-                        <TextView style="@style/DashboardText"
-                            android:textSize="12sp"
-                            android:text="Backup" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnLagerorteAdmin"
-                    style="@style/DashboardCard"
-                    android:layout_margin="4dp">
-                    <LinearLayout style="@style/DashboardCardContent" android:padding="12dp">
-                        <ImageView style="@style/DashboardIcon"
-                            android:layout_width="24dp" android:layout_height="24dp"
-                            android:src="@android:drawable/ic_dialog_map"
-                            app:tint="@color/accent" />
-                        <TextView style="@style/DashboardText"
-                            android:textSize="12sp"
-                            android:text="Lagerorte" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-            </LinearLayout>
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/admin_edit_stock"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/text_main"
-                android:layout_marginBottom="12dp"/>
+                android:text="SCHNELLZUGRIFF"
+                style="@style/SectionTitle" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- Massen-Scan -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnMassAdmin"
+                    android:layout_width="0dp"
+                    android:layout_height="90dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/surface">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="10dp">
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardCornerRadius="10dp"
+                            app:cardBackgroundColor="#F0F0F0"
+                            app:cardElevation="0dp"
+                            android:layout_marginBottom="6dp">
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_menu_camera"
+                                app:tint="@color/status_mass"
+                                android:importantForAccessibility="no"/>
+                        </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Massen-Scan"
+                            android:textColor="@color/text_main"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:gravity="center" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Aktualisieren -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnRefreshAdmin"
+                    android:layout_width="0dp"
+                    android:layout_height="90dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/surface">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="10dp">
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardCornerRadius="10dp"
+                            app:cardBackgroundColor="@color/badge_blue_bg"
+                            app:cardElevation="0dp"
+                            android:layout_marginBottom="6dp">
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/stat_notify_sync"
+                                app:tint="@color/primary"
+                                android:importantForAccessibility="no"/>
+                        </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Aktualisieren"
+                            android:textColor="@color/text_main"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:gravity="center" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Backup -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnBackupAdmin"
+                    android:layout_width="0dp"
+                    android:layout_height="90dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/surface">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="10dp">
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardCornerRadius="10dp"
+                            app:cardBackgroundColor="@color/badge_green_bg"
+                            app:cardElevation="0dp"
+                            android:layout_marginBottom="6dp">
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_menu_save"
+                                app:tint="@color/success"
+                                android:importantForAccessibility="no"/>
+                        </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Backup"
+                            android:textColor="@color/text_main"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:gravity="center" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Lagerorte -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnLagerorteAdmin"
+                    android:layout_width="0dp"
+                    android:layout_height="90dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/surface">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="10dp">
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardCornerRadius="10dp"
+                            app:cardBackgroundColor="@color/badge_yellow_bg"
+                            app:cardElevation="0dp"
+                            android:layout_marginBottom="6dp">
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_dialog_map"
+                                app:tint="@color/secondary"
+                                android:importantForAccessibility="no"/>
+                        </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lagerorte"
+                            android:textColor="@color/text_main"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:gravity="center" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Trennlinie vor Artikelliste -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="BESTAND BEARBEITEN"
+                style="@style/SectionTitle"
+                android:layout_marginBottom="0dp" />
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
@@ -156,6 +311,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:paddingHorizontal="12dp"
+            android:paddingBottom="16dp"
             android:clipToPadding="false"
             tools:listitem="@layout/item_admin_article" />
 
