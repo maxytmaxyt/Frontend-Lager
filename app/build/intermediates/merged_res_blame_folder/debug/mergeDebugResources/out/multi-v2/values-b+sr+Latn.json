@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-64:/values-b+sr+Latn/values-b+sr+Latn.xml",
+            "outputFile": "de.smartlager.app-mergeDebugResources-64:/values-b+sr+Latn/values-b+sr+Latn.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\cd8ff4af5e84c90a591e3849988f6619\\transformed\\jetified-play-services-basement-18.4.0\\res\\values-b+sr+Latn\\values.xml",

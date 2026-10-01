@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.example.lagerverwaltung",
+  "applicationId": "de.smartlager.app",
   "variantName": "debug",
   "elements": [
     {

@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace 'com.example.lagerverwaltung'
+    namespace 'de.smartlager.app'
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.example.lagerverwaltung"
+        applicationId "de.smartlager.app"
         minSdk 28
         targetSdk 35
         versionCode 1

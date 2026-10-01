@@ -1,0 +1,81 @@
+package de.smartlager.app.api;
+
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import de.smartlager.app.data.LagerFileManager;
+import de.smartlager.app.ui.models.Article;
+import de.smartlager.app.ui.models.MhdEntry;
+
+public class ProductLookup {
+    private static final String TAG = "ProductLookup";
+
+    public interface LookupCallback {
+        void onSuccess(String productName, String variantName, String category, String imageUrl, int currentStock, boolean isInternal);
+        void onNotFound();
+        void onError(String message);
+    }
+
+    private static final Handler mainHandler = new Handler(Looper.getMainLooper());
+
+    public static void lookup(final Context context, final String barcode, final LookupCallback callback) {
+        Log.d(TAG, "Starting lookup for barcode: " + barcode);
+        try {
+            Context ctx = context.getApplicationContext();
+            LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+
+            // Search local .lager data for matching article or barcode
+            Article matchedArticle = null;
+            String matchedVariant = "Standard";
+            int matchedStock = 0;
+
+            for (Article a : data.articles) {
+                // Check if barcode matches article name or ID or variant
+                if (a.name != null && (a.name.equalsIgnoreCase(barcode) || String.valueOf(a.id).equals(barcode))) {
+                    matchedArticle = a;
+                    matchedStock = a.menge;
+                    break;
+                }
+                if (a.mhdEntries != null) {
+                    for (MhdEntry m : a.mhdEntries) {
+                        if (m.variant != null && m.variant.equalsIgnoreCase(barcode)) {
+                            matchedArticle = a;
+                            matchedVariant = m.variant;
+                            matchedStock = m.menge;
+                            break;
+                        }
+                    }
+                }
+                if (matchedArticle != null) break;
+            }
+
+            if (matchedArticle != null) {
+                Log.d(TAG, "Internal match found for barcode " + barcode + ": " + matchedArticle.name);
+                final String name = matchedArticle.name;
+                final String cat = matchedArticle.category;
+                final String img = matchedArticle.imageUrl;
+                final int stock = matchedStock;
+                final String var = matchedVariant;
+                mainHandler.post(() -> callback.onSuccess(name, var, cat, img, stock, true));
+            } else {
+                Log.d(TAG, "No internal match for barcode " + barcode + ". Falling back to OpenFoodFacts.");
+                OpenFoodFactsApi.fetchProduct(context, barcode, new OpenFoodFactsApi.OffCallback() {
+                    @Override
+                    public void onSuccess(String name, String variant, String category, String imageUrl) {
+                        Log.d(TAG, "OpenFoodFacts success for barcode " + barcode + ": " + name);
+                        callback.onSuccess(name, variant, category, imageUrl, 0, false);
+                    }
+                    @Override
+                    public void onError() {
+                        Log.w(TAG, "OpenFoodFacts failure for barcode " + barcode);
+                        callback.onNotFound();
+                    }
+                });
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error during local lookup for barcode " + barcode, e);
+            mainHandler.post(() -> callback.onError("Lokaler Suchfehler: " + e.getMessage()));
+        }
+    }
+}

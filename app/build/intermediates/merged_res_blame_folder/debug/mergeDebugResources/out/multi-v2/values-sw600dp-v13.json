@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.lagerverwaltung.app-mergeDebugResources-64:/values-sw600dp-v13/values-sw600dp-v13.xml",
+            "outputFile": "de.smartlager.app-mergeDebugResources-64:/values-sw600dp-v13/values-sw600dp-v13.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Danie\\AndroidStudioProjects\\Frontend-Lager\\app\\src\\main\\res\\values-sw600dp\\dimens.xml",

@@ -54,6 +54,7 @@ id btnDecrement
 id btnDialogCancel
 id btnDialogConfirm
 id btnExitKiosk
+id btnHistoryLog
 id btnIncrement
 id btnLagerorteAdmin
 id btnMassAdmin
@@ -62,6 +63,7 @@ id btnMassClear
 id btnMassStart
 id btnRefreshAdmin
 id btnRemoveStock
+id btnShoppingList
 id btnToggleKeyboard
 id btnViewArticles
 id cardArticleInfo

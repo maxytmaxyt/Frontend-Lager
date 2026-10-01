@@ -1,1 +1,0 @@
-package com.example.lagerverwaltung.data.dao;
