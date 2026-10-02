@@ -1,33 +1,73 @@
-# Zukünftige Features & Professionelle Erweiterungen für Haushalts-Lager-Apps (`futures.md`)
+# SmartLager – Feature-Status & Roadmap
 
-Basierend auf Best Practices und Features professioneller Haushalts- und Inventar-Management-Anwendungen sind hier die wichtigsten Erweiterungen und Features, die für die `.lager`-App implementiert werden können:
+Package: `de.smartlager.app` · Dateiformat: `.lager` (binär, eigenes Format)
 
-## 1. MHD- & Verfallsdatum-Management (Expiration Tracking)
-- **Farbliche Warnindikatoren**: Automatische Hervorhebung von Artikeln, deren Mindesthaltbarkeitsdatum (MHD) bald erreicht ist (z. B. Rot bei < 3 Tagen, Gelb bei < 7 Tagen).
-- **Ablauf-Benachrichtigungen**: Tägliche Hintergrundprüfung (über WorkManager) und Benachrichtigung bei bald ablaufenden Lebensmitteln oder Vorräten zur Vermeidung von Lebensmittelverschwendung.
+---
 
-## 2. Intelligente Einkaufsliste (Smart Shopping List)
-- **Mindestbestand-Überwachung**: Automatisches Hinzufügen von Artikeln zur Einkaufsliste, sobald der Bestand unter einen definierten Schwellenwert (Minimum-Menge) fällt.
-- **Wunschzettel / Manuelle Einträge**: Direkte Ergänzung von Artikeln, die beim nächsten Einkauf benötigt werden, per Spracheingabe oder Barcode.
+## ✅ Bereits implementiert
 
-## 3. Lagerort-Hierarchie (Multi-Level Storage Locations)
-- **Hierarchische Struktur**: Unterstützung verschachtelter Lagerorte (z. B. *Haus -> Keller -> Regal A -> Fach 2*).
-- **QR-Code / Barcode pro Lagerort**: Generierung und Druck von Barcodes für Lagerorte, um beim Buchen direkt den Ort per Scanner auszuwählen.
+### Kern-Datenhaltung
+- **`.lager`-Dateiformat** – eigenes binäres Format (Magic Header `LGRE`, Version 2) mit Artikeln, Lagerorten, Kategorien und History-Log; kein externer Server nötig
+- **Barcode-Lookup** – zuerst lokale `.lager`-Datei, Fallback auf OpenFoodFacts API (Name, Variante, Kategorie, Produktbild automatisch befüllt)
+- **Produktbilder** – werden von OpenFoodFacts heruntergeladen und lokal auf dem Gerät gecacht
 
-## 4. Verbrauchs- & Statistik-Analysen (Analytics & Insights)
-- **Verbrauchs-Charts**: Grafische Auswertung (z. B. mit MPAndroidChart), welche Artikel am häufigsten verbraucht werden.
-- **Bestands-Gesamtwert**: Schätzung oder Erfassung des Gesamtwerts der eingelagerten Artikel.
-- **Verbrauchs-Prognose**: Berechnung, wie lange der aktuelle Vorrat bei durchschnittlichem Verbrauch noch reicht.
+### Scanner & Erfassung
+- **Barcode-Scanner** (CameraX + ML Kit) – Echtzeit-Scan über Kamera oder angeschlossener Handscanner (HID-Keyboard-Emulation)
+- **OCR-MHD-Erkennung** (ML Kit Text Recognition) – Foto des Mindesthaltbarkeitsdatums, automatische Erkennung; bei Misserfolg manueller Eingabe-Dialog
+- **Massen-Scan-Modus** – mehrere Barcodes hintereinander scannen, dann gesammelt anlegen
 
-## 5. Rezept- & Vorrats-Matching ("Was koche ich heute?")
-- **Rezept-Vorschläge**: Durchsuchen von Rezepten basierend auf den aktuell im `.lager` vorhandenen Lebensmitteln.
-- **Automatischer Abzug**: Direktes Entnehmen der Rezept-Zutaten aus dem Bestand beim Kochen.
+### Bestandsverwaltung
+- **Wareneingang** (Aufnahme) – Bestand per Barcode buchen, MHD und Lagerort zuweisen
+- **Warenausgang** (Entnahme) – Bestand per Barcode entnehmen
+- **Artikel neu anlegen** – mit Name, Variante, Kategorie, Lagerort; Autocomplete aus vorhandenen Daten
+- **Lagerorte** – Lagerorte per Barcode-Scan identifizierbar; im Admin-Bereich anlegen und bearbeiten
 
-## 6. Lokale Netzwerk-Synchronisation (P2P / Multi-Device Sync)
-- **Haushalts-Sync**: Synchronisation der `.lager`-Datei zwischen mehreren Geräten im Heimnetzwerk (z. B. Tablet in der Speisekammer und Smartphones der Familienmitglieder) ohne externen Cloud-Hoster.
+### MHD-Anzeige & Warnung
+- **Farbliche MHD-Indikatoren** in der Artikelliste: Rot bei < 3 Tagen / abgelaufen, Orange bei < 7 Tagen, Grau sonst
+- **MHD je Bestandseinheit** – jede eingelagerte Einheit hat ein eigenes MHD und einen eigenen Lagerort
 
-## 7. Historie & Audit-Log (Activity Log)
-- **Lückenlose Historie**: Protokollierung jeder Einlagerung, Entnahme und Korrektur mit Zeitstempel, Benutzer und Mengendifferenz.
+### Screens & UI
+- **Dashboard** (MainActivity) – Schnellzugriff auf alle Funktionen, Live-Statistik (Artikel, Einheiten, Kategorien)
+- **Artikelliste** (Compose) – gruppiert nach Kategorie, aufklappbar, Suchfunktion, Shimmer-Ladeanimation
+- **Intelligente Einkaufsliste** (Compose) – zeigt Artikel mit Bestand ≤ 1 automatisch an
+- **Historie / Audit-Log** (Compose) – lückenlose Protokollierung jeder Buchung mit Zeitstempel
+- **Admin-Bereich** – Artikelbearbeitung, Bestandskorrektur, Lagerort-Verwaltung, `.lager`-Backup-Export
 
-## 8. Automatisierte Cloud- & WebDAV-Backups
-- **Cloud-Anbindung**: Optionales Sichern der `.lager`-Datei auf einen eigenen Nextcloud-/WebDAV-Server oder Google Drive, um Datenverlust bei Defekt des Endgeräts zu verhindern.
+### System
+- **Kiosk-Modus** (Device Owner / LockTask) – App lässt sich als Kiosk-Terminal sperren
+- **Foreground-Service** mit lokalem API-Server (JavaApiServer) – bleibt im Hintergrund aktiv
+- **Boot-Receiver** – startet den Service automatisch nach Geräteneustart
+- **PIN-geschützter Admin-Zugang** – Langdruck auf Speicher-Karte öffnet PIN-Dialog
+
+---
+
+## 🔲 Noch ausstehend / geplant
+
+### MHD-Benachrichtigungen
+- Tägliche Hintergrundprüfung (WorkManager) und Push-Benachrichtigung bei bald ablaufenden Artikeln
+
+### Einkaufsliste – Erweiterungen
+- Konfigurierbarer Mindestbestand pro Artikel (statt fest ≤ 1)
+- Manuelle Einträge direkt in der Einkaufsliste ergänzen
+
+### Lagerort-Hierarchie
+- Verschachtelte Lagerorte (*Haus → Keller → Regal A → Fach 2*)
+- QR-Code-Generierung und -Druck für Lagerorte
+
+### Statistiken & Analysen
+- Verbrauchs-Charts (z. B. MPAndroidChart) – welche Artikel am häufigsten entnommen werden
+- Gesamtwert des Lagerbestands (Preiserfassung)
+- Verbrauchsprognose – wie lange reicht der aktuelle Vorrat
+
+### Rezept-Matching
+- Rezeptvorschläge basierend auf verfügbaren Vorräten
+- Automatischer Bestandsabzug beim Kochen
+
+### Multi-Device-Sync
+- P2P-Synchronisation der `.lager`-Datei im lokalen Heimnetzwerk
+
+### Cloud-Backup
+- Optionales Backup auf Nextcloud / WebDAV / Google Drive (bisher nur manueller Export als Datei)
+
+### Dark Mode
+- Compose-Theme unterstützt aktuell nur Hell-Modus; Dark-Mode-Unterstützung fehlt noch
