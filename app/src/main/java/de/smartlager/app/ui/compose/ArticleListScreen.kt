@@ -119,9 +119,13 @@ fun ArticleListScreen(
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
                     ) {
                         grouped.forEach { (category, categoryArticles) ->
+                            val locations = categoryArticles
+                                .flatMap { article -> article.mhdEntries.orEmpty().mapNotNull { it.lagerort?.takeIf(String::isNotBlank) } }
+                                .distinct()
                             item(key = "cat_$category") {
                                 CategoryHeader(
                                     category = category,
+                                    locations = locations,
                                     count = categoryArticles.size,
                                     isCollapsed = collapsedCategories.contains(category),
                                     onToggle = {
@@ -148,7 +152,7 @@ fun ArticleListScreen(
 }
 
 @Composable
-fun CategoryHeader(category: String, count: Int, isCollapsed: Boolean, onToggle: () -> Unit) {
+fun CategoryHeader(category: String, locations: List<String>, count: Int, isCollapsed: Boolean, onToggle: () -> Unit) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -162,11 +166,15 @@ fun CategoryHeader(category: String, count: Int, isCollapsed: Boolean, onToggle:
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = category.uppercase(),
+                text = buildString {
+                    append(category.uppercase())
+                    if (locations.isNotEmpty()) append(" · ${locations.joinToString(", ")}")
+                },
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSecondaryContainer
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                maxLines = 2
             )
             Badge(
                 containerColor = MaterialTheme.colorScheme.primary,
