@@ -105,6 +105,8 @@ public class LagerFileManager {
 
             dos.flush();
             atomicFile.finishWrite(fos);
+            // Externes Backup aktualisieren – schützt Daten vor Neuinstallation
+            DataBackupManager.backup(context);
         } catch (Exception e) {
             if (fos != null) {
                 atomicFile.failWrite(fos);
