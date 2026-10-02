@@ -43,31 +43,51 @@ Package: `de.smartlager.app` · Dateiformat: `.lager` (binär, eigenes Format)
 
 ## 🔲 Noch ausstehend / geplant
 
-### MHD-Benachrichtigungen
-- Tägliche Hintergrundprüfung (WorkManager) und Push-Benachrichtigung bei bald ablaufenden Artikeln
+Von Nutzern populärer Haushalts-Apps (Grocy, Pantry Check, Sortly, HomeZada u.a.) als besonders nützlich bewertete Features, die noch fehlen:
 
-### Einkaufsliste – Erweiterungen
-- Konfigurierbarer Mindestbestand pro Artikel (statt fest ≤ 1)
-- Manuelle Einträge direkt in der Einkaufsliste ergänzen
+### 🔔 MHD-Benachrichtigungen
+- **Push-Benachrichtigung bei ablaufenden Artikeln** – tägliche Hintergrundprüfung via WorkManager, konfigurierbare Vorwarnzeit (z.B. 3 / 7 Tage vor Ablauf)
+- Eines der meistgewünschten Features in Pantry-Apps; reduziert Lebensmittelverschwendung spürbar
 
-### Lagerort-Hierarchie
+### 📋 Einkaufsliste – Erweiterungen
+- **Konfigurierbarer Mindestbestand pro Artikel** – automatisch auf die Einkaufsliste, sobald Bestand unter x fällt (statt fest ≤ 1)
+- **Manuelle Einträge** direkt in der Einkaufsliste ergänzen (Wunschliste / spontane Einkäufe)
+- **Preiserfassung** – Kaufpreis pro Einheit speichern; Gesamtwert des Lagerbestands und Listenkosten berechnen (von Grocy und Pantry Check als sehr beliebt bewertet)
+- **Verbrauchsbasierte Vorschläge** – Artikel, die regelmäßig zur Neige gehen, werden automatisch vorgeschlagen
+
+### 🍳 Rezept-Matching ("Was koche ich heute?")
+- Rezepte mit Zutatenliste anlegen; App zeigt, welche Rezepte mit aktuellem Bestand kochbar sind
+- Beim Kochen direkt Zutaten aus dem Bestand abziehen
+- Grocy-Nutzer zählen das zu den nützlichsten Features überhaupt
+
+### 📦 Lagerort-Hierarchie
 - Verschachtelte Lagerorte (*Haus → Keller → Regal A → Fach 2*)
 - QR-Code-Generierung und -Druck für Lagerorte
 
-### Statistiken & Analysen
-- Verbrauchs-Charts (z. B. MPAndroidChart) – welche Artikel am häufigsten entnommen werden
-- Gesamtwert des Lagerbestands (Preiserfassung)
-- Verbrauchsprognose – wie lange reicht der aktuelle Vorrat
+### 📊 Statistiken & Analysen
+- **Verbrauchshistorie als Chart** – welche Artikel wann und wie oft entnommen wurden
+- **Verbrauchsprognose** – wie lange reicht der aktuelle Vorrat bei durchschnittlichem Verbrauch
+- **Gesamtwert des Lagerbestands** (setzt Preiserfassung voraus)
 
-### Rezept-Matching
-- Rezeptvorschläge basierend auf verfügbaren Vorräten
-- Automatischer Bestandsabzug beim Kochen
+### 📷 Erweiterte Bildverwaltung
+- **Eigene Fotos per Kamera** direkt beim Anlegen aufnehmen (statt nur OpenFoodFacts-Bilder)
+- Nutzer von Sortly und Encircle nennen eigene Fotos als einen der größten Mehrwerte
 
-### Multi-Device-Sync
-- P2P-Synchronisation der `.lager`-Datei im lokalen Heimnetzwerk
+### 🔄 Multi-Device & Sync
+- **P2P-Sync im Heimnetzwerk** – `.lager`-Datei zwischen Tablet (Speisekammer) und Smartphone synchronisieren, ohne Cloud
+- **Familien-Sharing** – mehrere Personen greifen auf denselben Bestand zu; von Pantry Check-Nutzern als Top-Feature bewertet
 
-### Cloud-Backup
-- Optionales Backup auf Nextcloud / WebDAV / Google Drive (bisher nur manueller Export als Datei)
+### ☁️ Backup & Export
+- **Automatisches Backup** auf Nextcloud / WebDAV / Google Drive (bisher nur manueller Datei-Export)
+- **CSV/Excel-Export** des gesamten Bestands – für Auswertungen außerhalb der App
 
-### Dark Mode
+### 🌙 Dark Mode
 - Compose-Theme unterstützt aktuell nur Hell-Modus; Dark-Mode-Unterstützung fehlt noch
+
+### 🔊 Barrierefreiheit & Komfort
+- **Spracheingabe** für Artikelname und Menge (nützlich bei vollen Händen in der Küche)
+- **Widgets** für den Homescreen – z.B. "5 Artikel laufen bald ab" oder Schnellzugriff auf Scan
+- **NFC-Tags** an Lagerorten anbringen und per Antippen direkt den Scan-Dialog für diesen Ort öffnen
+
+### 🏠 Home Automation Integration
+- **REST API ausbauen** – vollständige Lese- und Schreibzugriffe, damit Home Assistant oder andere Tools den Bestand abfragen und aktualisieren können (Grocy-Nutzer nutzen das intensiv)
