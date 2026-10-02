@@ -2,6 +2,7 @@ package de.smartlager.app.utils;
 
 import android.content.Context;
 import de.smartlager.app.api.ProductLookup;
+import de.smartlager.app.data.repository.ArticleCreator;
 import java.util.List;
 import java.util.Map;
 
