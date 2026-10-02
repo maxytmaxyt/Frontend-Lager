@@ -4,9 +4,9 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
-import de.smartlager.app.data.LagerFileManager;
-import de.smartlager.app.ui.models.Article;
-import de.smartlager.app.ui.models.MhdEntry;
+import de.smartlager.app.data.storage.LagerFileStore;
+import de.smartlager.app.model.Article;
+import de.smartlager.app.model.MhdEntry;
 
 public class ProductLookup {
     private static final String TAG = "ProductLookup";
@@ -23,7 +23,7 @@ public class ProductLookup {
         Log.d(TAG, "Starting lookup for barcode: " + barcode);
         try {
             Context ctx = context.getApplicationContext();
-            LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+            LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
 
             // Search local .lager data for matching article or barcode
             Article matchedArticle = null;

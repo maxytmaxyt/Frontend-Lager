@@ -12,11 +12,11 @@ import androidx.activity.ComponentActivity;
 import androidx.compose.runtime.MutableState;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.snapshots.SnapshotStateList;
-import de.smartlager.app.data.PostgresRepository;
-import de.smartlager.app.network.BackendApi;
+import de.smartlager.app.data.repository.LagerRepository;
+import de.smartlager.app.data.repository.InventoryRepository;
 import de.smartlager.app.ui.compose.ScreenBridgeKt;
-import de.smartlager.app.ui.models.Article;
-import de.smartlager.app.ui.models.MhdEntry;
+import de.smartlager.app.model.Article;
+import de.smartlager.app.model.MhdEntry;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import kotlin.Unit;
@@ -54,7 +54,7 @@ public class ArticleListActivity extends ComponentActivity {
 
     private void fetchArticles() {
         isLoading.setValue(true);
-        PostgresRepository.fetchAllArticles(new PostgresRepository.Callback<List<Article>>() {
+        LagerRepository.fetchAllArticles(new LagerRepository.Callback<List<Article>>() {
             @Override public void onResult(List<Article> result) {
                 allArticles.clear();
                 allArticles.addAll(result);
@@ -77,7 +77,7 @@ public class ArticleListActivity extends ComponentActivity {
         layout.addView(categoryField, editorFieldLayoutParams());
         EditText imageField = addTextField(layout, "Bild-URL oder lokaler Pfad", article.imageUrl, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
 
-        PostgresRepository.fetchCategories(new PostgresRepository.Callback<List<String>>() {
+        LagerRepository.fetchCategories(new LagerRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> categories) {
                 categoryField.setAdapter(new ArrayAdapter<>(ArticleListActivity.this, android.R.layout.simple_dropdown_item_1line, categories));
             }
@@ -99,7 +99,7 @@ public class ArticleListActivity extends ComponentActivity {
                 nameField.setError("Name erforderlich");
                 return;
             }
-            BackendApi.updateArticle(this, article.id, name, category, image, new BackendApi.ApiCallback() {
+            InventoryRepository.updateArticle(this, article.id, name, category, image, new InventoryRepository.ApiCallback() {
                 @Override public void onSuccess(String response) {
                     editor.dismiss();
                     fetchArticles();
@@ -124,7 +124,7 @@ public class ArticleListActivity extends ComponentActivity {
         locationField.setThreshold(1);
         locationField.setOnClickListener(view -> locationField.showDropDown());
         layout.addView(locationField, editorFieldLayoutParams());
-        PostgresRepository.fetchLagerortNames(new PostgresRepository.Callback<List<String>>() {
+        LagerRepository.fetchLagerortNames(new LagerRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> locations) {
                 locationField.setAdapter(new ArrayAdapter<>(ArticleListActivity.this, android.R.layout.simple_dropdown_item_1line, locations));
             }
@@ -152,9 +152,9 @@ public class ArticleListActivity extends ComponentActivity {
                 variantField.setError("Variante erforderlich");
                 return;
             }
-            BackendApi.updateStock(this, article.id, entry.id, quantity, variant,
+            InventoryRepository.updateStock(this, article.id, entry.id, quantity, variant,
                 barcodeField.getText().toString().trim(), mhdField.getText().toString().trim(),
-                locationField.getText().toString().trim(), new BackendApi.ApiCallback() {
+                locationField.getText().toString().trim(), new InventoryRepository.ApiCallback() {
                     @Override public void onSuccess(String response) {
                         editor.dismiss();
                         fetchArticles();

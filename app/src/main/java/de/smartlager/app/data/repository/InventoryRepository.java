@@ -1,19 +1,19 @@
-package de.smartlager.app.network;
+package de.smartlager.app.data.repository;
 
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import de.smartlager.app.core.ActionMode;
-import de.smartlager.app.data.LagerFileManager;
-import de.smartlager.app.ui.models.Article;
-import de.smartlager.app.ui.models.MhdEntry;
+import de.smartlager.app.data.storage.LagerFileStore;
+import de.smartlager.app.model.Article;
+import de.smartlager.app.model.MhdEntry;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class BackendApi {
+public class InventoryRepository {
 
     public interface ApiCallback {
         void onSuccess(String response);
@@ -73,7 +73,7 @@ public class BackendApi {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
-                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
                 for (Article a : data.articles) {
                     if (isArticleMatch(a, barcode)) {
                         if (a.mhdEntries != null && !a.mhdEntries.isEmpty()) {
@@ -82,7 +82,7 @@ public class BackendApi {
                         break;
                     }
                 }
-                LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
                 mainHandler.post(() -> { if (callback != null) callback.onSuccess("MHD aktualisiert"); });
             } catch (Exception e) {
                 mainHandler.post(() -> { if (callback != null) callback.onError("Fehler: " + e.getMessage()); });
@@ -94,7 +94,7 @@ public class BackendApi {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
-                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
                 
                 boolean found = false;
                 for (Article a : data.articles) {
@@ -106,7 +106,7 @@ public class BackendApi {
                         if (a.mhdEntries == null) a.mhdEntries = new ArrayList<>();
                         a.mhdEntries.add(new MhdEntry(a.mhdEntries.size() + 1, variant != null && !variant.trim().isEmpty() ? variant : "Standard", mhd != null ? mhd : "2025-12-31", qty, lagerort, barcode));
                         found = true;
-                        LagerFileManager.logAction(ctx, "Bestand zugefügt", a.name + " (+" + qty + ")");
+                        LagerFileStore.logAction(ctx, "Bestand zugefügt", a.name + " (+" + qty + ")");
                         break;
                     }
                 }
@@ -118,10 +118,10 @@ public class BackendApi {
                     newArt.barcode = barcode;
                     newArt.mhdEntries = mhdList;
                     data.articles.add(newArt);
-                    LagerFileManager.logAction(ctx, "Bestand zugefügt", "Barcode " + barcode + " (+" + qty + ")");
+                    LagerFileStore.logAction(ctx, "Bestand zugefügt", "Barcode " + barcode + " (+" + qty + ")");
                 }
 
-                LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
                 mainHandler.post(() -> callback.onSuccess("Bestand hinzugefügt (.lager)"));
             } catch (Exception e) {
                 mainHandler.post(() -> callback.onError("Fehler: " + e.getMessage()));
@@ -133,7 +133,7 @@ public class BackendApi {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
-                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
                 boolean found = false;
 
                 for (Article a : data.articles) {
@@ -144,13 +144,13 @@ public class BackendApi {
                             a.menge = 0;
                         }
                         found = true;
-                        LagerFileManager.logAction(ctx, "Bestand entnommen", a.name + " (-" + qty + ")");
+                        LagerFileStore.logAction(ctx, "Bestand entnommen", a.name + " (-" + qty + ")");
                         break;
                     }
                 }
 
                 if (found) {
-                    LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                    LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
                     mainHandler.post(() -> callback.onSuccess("Bestand entnommen (.lager)"));
                 } else {
                     mainHandler.post(() -> callback.onError("Artikel für Barcode " + barcode + " nicht im Bestand!"));
@@ -169,7 +169,7 @@ public class BackendApi {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
-                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
                 for (Article a : data.articles) {
                     if (a.id == id) {
                         a.name = name;
@@ -178,7 +178,7 @@ public class BackendApi {
                         if (menge >= 0) a.menge = menge;
                         a.parentId = parentId;
                         a.isGroup = isGroup;
-                        LagerFileManager.logAction(ctx, "Artikel aktualisiert", name);
+                        LagerFileStore.logAction(ctx, "Artikel aktualisiert", name);
                         break;
                     }
                 }
@@ -194,7 +194,7 @@ public class BackendApi {
                         data.categories.add(category.trim());
                     }
                 }
-                LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
                 mainHandler.post(() -> callback.onSuccess("Artikel aktualisiert (.lager)"));
             } catch (Exception e) {
                 mainHandler.post(() -> callback.onError("Fehler: " + e.getMessage()));
@@ -206,7 +206,7 @@ public class BackendApi {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
-                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
                 for (Article a : data.articles) {
                     if (a.mhdEntries != null) {
                         for (MhdEntry m : a.mhdEntries) {
@@ -214,7 +214,7 @@ public class BackendApi {
                                 m.menge = menge;
                                 m.mhd = mhd;
                                 m.lagerort = lagerort;
-                                LagerFileManager.logAction(ctx, "Bestand korrigiert", a.name + " -> " + menge + "x");
+                                LagerFileStore.logAction(ctx, "Bestand korrigiert", a.name + " -> " + menge + "x");
                                 break;
                             }
                         }
@@ -232,7 +232,7 @@ public class BackendApi {
                         data.lagerorte.add(new String[]{lagerort.trim(), ""});
                     }
                 }
-                LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
                 mainHandler.post(() -> callback.onSuccess("Bestand aktualisiert (.lager)"));
             } catch (Exception e) {
                 mainHandler.post(() -> callback.onError("Fehler: " + e.getMessage()));
@@ -245,7 +245,7 @@ public class BackendApi {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
-                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
                 Article matchedArticle = null;
                 MhdEntry matchedEntry = null;
                 for (Article article : data.articles) {
@@ -288,10 +288,10 @@ public class BackendApi {
                     if (!locationExists) data.lagerorte.add(new String[]{matchedEntry.lagerort, ""});
                 }
 
-                LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
                 String updatedArticleName = matchedArticle.name;
                 int updatedArticleQuantity = matchedArticle.menge;
-                LagerFileManager.logAction(ctx, "Bestand korrigiert", updatedArticleName + " -> " + updatedArticleQuantity + "x");
+                LagerFileStore.logAction(ctx, "Bestand korrigiert", updatedArticleName + " -> " + updatedArticleQuantity + "x");
                 mainHandler.post(() -> callback.onSuccess("Bestand aktualisiert (.lager)"));
             } catch (Exception e) {
                 mainHandler.post(() -> callback.onError("Fehler: " + e.getMessage()));
@@ -303,15 +303,15 @@ public class BackendApi {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
-                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
                 data.articles.removeIf(a -> {
                     if (a.id == id) {
-                        LagerFileManager.logAction(ctx, "Artikel gelöscht", a.name);
+                        LagerFileStore.logAction(ctx, "Artikel gelöscht", a.name);
                         return true;
                     }
                     return false;
                 });
-                LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
                 mainHandler.post(() -> callback.onSuccess("Artikel gelöscht (.lager)"));
             } catch (Exception e) {
                 mainHandler.post(() -> callback.onError("Fehler: " + e.getMessage()));

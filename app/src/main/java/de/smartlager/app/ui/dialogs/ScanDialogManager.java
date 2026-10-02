@@ -20,10 +20,10 @@ import de.smartlager.app.R;
 import de.smartlager.app.config.LagerConfig;
 import de.smartlager.app.api.ProductLookup;
 import de.smartlager.app.core.ActionMode;
-import de.smartlager.app.data.PostgresRepository;
-import de.smartlager.app.network.BackendApi;
+import de.smartlager.app.data.repository.LagerRepository;
+import de.smartlager.app.data.repository.InventoryRepository;
 import de.smartlager.app.ui.ScannerActivity;
-import de.smartlager.app.utils.ArticleManager;
+import de.smartlager.app.data.repository.ArticleCreator;
 import de.smartlager.app.utils.MassCreator;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
@@ -123,7 +123,7 @@ public class ScanDialogManager {
             @Override public void afterTextChanged(Editable s) {}
         });
         etStockLocation.setOnClickListener(view -> etStockLocation.showDropDown());
-        PostgresRepository.fetchLagerortNames(new PostgresRepository.Callback<List<String>>() {
+        LagerRepository.fetchLagerortNames(new LagerRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> names) {
                 etStockLocation.setAdapter(new ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, names));
             }
@@ -160,7 +160,7 @@ public class ScanDialogManager {
         if (root != null) root.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
 
         // Erst prüfen ob Barcode ein Lagerort ist
-        PostgresRepository.findLagerortByBarcode(barcode, new PostgresRepository.Callback<String>() {
+        LagerRepository.findLagerortByBarcode(barcode, new LagerRepository.Callback<String>() {
             @Override public void onResult(String lagerortName) {
                 if (lagerortName != null) {
                     activeLagerort = lagerortName;
@@ -324,7 +324,7 @@ public class ScanDialogManager {
         if (isJustCreated) {
             isJustCreated = false;
             if (mhd != null && !mhd.isEmpty()) {
-                BackendApi.updateLatestMhd(activity, activeBarcode, mhd, new BackendApi.ApiCallback() {
+                InventoryRepository.updateLatestMhd(activity, activeBarcode, mhd, new InventoryRepository.ApiCallback() {
                     @Override public void onSuccess(String r) { activity.runOnUiThread(() -> Toast.makeText(activity, "Erfolgreich angelegt!", Toast.LENGTH_SHORT).show()); }
                     @Override public void onError(String m)   { activity.runOnUiThread(() -> Toast.makeText(activity, "Fehler: " + m, Toast.LENGTH_LONG).show()); }
                 });
@@ -334,18 +334,18 @@ public class ScanDialogManager {
             return;
         }
 
-        BackendApi.executeMovement(activity,
+        InventoryRepository.executeMovement(activity,
             mode == ActionMode.REMOVE ? ActionMode.REMOVE : ActionMode.ADD,
             activeBarcode, activeQty, mhd, activeLagerort, activeVar,
-            new BackendApi.ApiCallback() {
+            new InventoryRepository.ApiCallback() {
                 @Override public void onSuccess(String r) { activity.runOnUiThread(() -> Toast.makeText(activity, "Erfolg!", Toast.LENGTH_SHORT).show()); }
                 @Override public void onError(String m)   { activity.runOnUiThread(() -> Toast.makeText(activity, "Buchungsfehler: " + m, Toast.LENGTH_LONG).show()); }
             });
     }
 
     private void executeFinalRequestForMass(String b, int q) {
-        BackendApi.executeMovement(activity, ActionMode.ADD, b, q, null, activeLagerort,
-            new BackendApi.ApiCallback() {
+        InventoryRepository.executeMovement(activity, ActionMode.ADD, b, q, null, activeLagerort,
+            new InventoryRepository.ApiCallback() {
                 @Override public void onSuccess(String r) {}
                 @Override public void onError(String m) {}
             });
@@ -373,13 +373,13 @@ public class ScanDialogManager {
         etOrt.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etOrt.showDropDown(); });
         layout.addView(etOrt);
 
-        PostgresRepository.fetchCategories(new PostgresRepository.Callback<List<String>>() {
+        LagerRepository.fetchCategories(new LagerRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> cats) {
                 etCat.setAdapter(new android.widget.ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, cats));
             }
             @Override public void onError(String m) {}
         });
-        PostgresRepository.fetchLagerortNames(new PostgresRepository.Callback<List<String>>() {
+        LagerRepository.fetchLagerortNames(new LagerRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> names) {
                 etOrt.setAdapter(new android.widget.ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, names));
             }
@@ -394,8 +394,8 @@ public class ScanDialogManager {
                 activeLagerort = etOrt.getText().toString().trim();
                 if (activeName.isEmpty()) { Toast.makeText(activity, "Name erforderlich", Toast.LENGTH_SHORT).show(); return; }
                 int qtyToCreate = activeQty > 0 ? activeQty : 1;
-                ArticleManager.createComplete(activity, activeBarcode, activeName, activeVar, activeCat, activeImg, activeLagerort, qtyToCreate,
-                    new ArticleManager.ArticleCallback() {
+                ArticleCreator.createComplete(activity, activeBarcode, activeName, activeVar, activeCat, activeImg, activeLagerort, qtyToCreate,
+                    new ArticleCreator.ArticleCallback() {
                         @Override public void onSuccess(String m) {
                             activity.runOnUiThread(() -> {
                                 activeInternal = true;

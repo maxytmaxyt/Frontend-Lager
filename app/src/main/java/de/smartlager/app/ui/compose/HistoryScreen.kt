@@ -12,12 +12,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import de.smartlager.app.data.LagerFileManager
+import de.smartlager.app.data.storage.LagerFileStore
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreen(
-    historyList: List<LagerFileManager.HistoryEntry>,
+    historyList: List<LagerFileStore.HistoryEntry>,
     onBackClick: () -> Unit
 ) {
     Scaffold(

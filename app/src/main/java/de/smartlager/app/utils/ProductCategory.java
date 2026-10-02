@@ -1,6 +1,6 @@
 package de.smartlager.app.utils;
 
-import de.smartlager.app.ui.models.Article;
+import de.smartlager.app.model.Article;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;

@@ -46,7 +46,7 @@ public class MassCreator {
     }
 
     public static void createArticleVariantAndStock(Context context, String barcode, String name, String variant, String category, String imageUrl, String lagerort, int qty, List<String> list, int idx, Map<String, Integer> scanMap, MassCallback callback) {
-        ArticleManager.createComplete(context, barcode, name, variant, category, imageUrl, lagerort, qty, new ArticleManager.ArticleCallback() {
+        ArticleCreator.createComplete(context, barcode, name, variant, category, imageUrl, lagerort, qty, new ArticleCreator.ArticleCallback() {
             @Override
             public void onSuccess(String message) {
                 processNext(context, list, idx + 1, scanMap, callback);

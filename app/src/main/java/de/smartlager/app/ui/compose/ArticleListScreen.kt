@@ -18,8 +18,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import de.smartlager.app.ui.models.Article
-import de.smartlager.app.ui.models.MhdEntry
+import de.smartlager.app.model.Article
+import de.smartlager.app.model.MhdEntry
 import de.smartlager.app.utils.ProductCategory
 
 @OptIn(ExperimentalMaterial3Api::class)

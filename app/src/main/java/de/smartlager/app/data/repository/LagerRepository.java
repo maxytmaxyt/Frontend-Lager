@@ -1,9 +1,11 @@
-package de.smartlager.app.data;
+package de.smartlager.app.data.repository;
 
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
-import de.smartlager.app.ui.models.Article;
+import de.smartlager.app.LagerApp;
+import de.smartlager.app.data.storage.LagerFileStore;
+import de.smartlager.app.model.Article;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +13,7 @@ import java.util.List;
 /**
  * Repository layer backed by the custom .lager binary file format.
  */
-public class PostgresRepository {
+public class LagerRepository {
 
     public interface Callback<T> {
         void onResult(T result);
@@ -21,7 +23,7 @@ public class PostgresRepository {
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private static Context getContext() {
-        return PostgresManager.getInstance().getContext();
+        return LagerApp.getContext();
     }
 
     public static void fetchAllArticles(Callback<List<Article>> cb) {
@@ -30,7 +32,7 @@ public class PostgresRepository {
             cb.onResult(new ArrayList<>());
             return;
         }
-        LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
         mainHandler.post(() -> cb.onResult(data.articles));
     }
 
@@ -40,7 +42,7 @@ public class PostgresRepository {
             cb.onResult(new ArrayList<>());
             return;
         }
-        LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
         List<String[]> result = new ArrayList<>();
         int id = 1;
         for (String[] l : data.lagerorte) {
@@ -55,7 +57,7 @@ public class PostgresRepository {
             cb.onError("Context null");
             return;
         }
-        LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
         boolean found = false;
         for (String[] l : data.lagerorte) {
             if (l[0].equalsIgnoreCase(name)) {
@@ -67,7 +69,7 @@ public class PostgresRepository {
         if (!found) {
             data.lagerorte.add(new String[]{name, barcode});
         }
-        LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+        LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
         mainHandler.post(() -> cb.onResult(null));
     }
 
@@ -77,7 +79,7 @@ public class PostgresRepository {
             cb.onResult(new ArrayList<>());
             return;
         }
-        LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
         mainHandler.post(() -> cb.onResult(data.categories));
     }
 
@@ -87,7 +89,7 @@ public class PostgresRepository {
             cb.onResult(new ArrayList<>());
             return;
         }
-        LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
         List<String> names = new ArrayList<>();
         for (String[] l : data.lagerorte) {
             names.add(l[0]);
@@ -101,7 +103,7 @@ public class PostgresRepository {
             cb.onResult(null);
             return;
         }
-        LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
         String foundName = null;
         for (String[] l : data.lagerorte) {
             if (l[1] != null && l[1].equals(barcode)) {

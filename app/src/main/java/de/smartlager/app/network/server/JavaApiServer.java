@@ -1,8 +1,8 @@
 package de.smartlager.app.network.server;
 
 import android.content.Context;
-import de.smartlager.app.data.LagerFileManager;
-import de.smartlager.app.ui.models.Article;
+import de.smartlager.app.data.storage.LagerFileStore;
+import de.smartlager.app.model.Article;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.BufferedReader;
@@ -56,7 +56,7 @@ public class JavaApiServer {
             } else if (path.equals("/artikel")) {
                 JSONArray array = new JSONArray();
                 try {
-                    LagerFileManager.LagerData data = LagerFileManager.loadData(context);
+                    LagerFileStore.LagerData data = LagerFileStore.loadData(context);
                     for (Article a : data.articles) {
                         JSONObject obj = new JSONObject();
                         obj.put("id", a.id);

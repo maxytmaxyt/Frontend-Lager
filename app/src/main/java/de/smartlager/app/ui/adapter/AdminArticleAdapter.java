@@ -12,10 +12,10 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import de.smartlager.app.R;
-import de.smartlager.app.data.PostgresRepository;
-import de.smartlager.app.network.BackendApi;
-import de.smartlager.app.ui.models.Article;
-import de.smartlager.app.ui.models.MhdEntry;
+import de.smartlager.app.data.repository.LagerRepository;
+import de.smartlager.app.data.repository.InventoryRepository;
+import de.smartlager.app.model.Article;
+import de.smartlager.app.model.MhdEntry;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.io.File;
 import java.util.List;
@@ -87,7 +87,7 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
         etMin.setText(String.valueOf(a.minStock));
         layout.addView(etMin);
 
-        PostgresRepository.fetchCategories(new PostgresRepository.Callback<List<String>>() {
+        LagerRepository.fetchCategories(new LagerRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> cats) {
                 etCat.setAdapter(new android.widget.ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, cats));
             }
@@ -100,7 +100,7 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
                 String newCat  = etCat.getText().toString().trim();
                 String newImg  = etImg.getText().toString().trim();
                 try { a.minStock = Math.max(0, Integer.parseInt(etMin.getText().toString().trim())); } catch (NumberFormatException ignored) {}
-                BackendApi.updateArticle(activity, a.id, newName, newCat, newImg, new BackendApi.ApiCallback() {
+                InventoryRepository.updateArticle(activity, a.id, newName, newCat, newImg, new InventoryRepository.ApiCallback() {
                     @Override public void onSuccess(String r) {
                         activity.runOnUiThread(() -> {
                             a.name = newName; a.category = newCat; a.imageUrl = newImg;
@@ -125,7 +125,7 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
             String old = a.imageUrl; a.imageUrl = "";
             int idx = articles.indexOf(a);
             if (idx != -1) notifyItemChanged(idx);
-            BackendApi.updateArticle(activity, a.id, a.name, a.category, "", new BackendApi.ApiCallback() {
+            InventoryRepository.updateArticle(activity, a.id, a.name, a.category, "", new InventoryRepository.ApiCallback() {
                 @Override public void onSuccess(String r) { activity.runOnUiThread(() -> Toast.makeText(activity, "Bild gelöscht", Toast.LENGTH_SHORT).show()); }
                 @Override public void onError(String m)  { a.imageUrl = old; activity.runOnUiThread(() -> Toast.makeText(activity, "Fehler: " + m, Toast.LENGTH_SHORT).show()); }
             });
@@ -152,7 +152,7 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
         etOrt.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etOrt.showDropDown(); });
         layout.addView(etOrt);
 
-        PostgresRepository.fetchLagerortNames(new PostgresRepository.Callback<List<String>>() {
+        LagerRepository.fetchLagerortNames(new LagerRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> l) {
                 etOrt.setAdapter(new android.widget.ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, l));
             }
@@ -166,7 +166,7 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
                     String mhdStr = etMhd.getText().toString().trim();
                     String mhd = mhdStr.isEmpty() ? null : mhdStr;
                     String ort = etOrt.getText().toString().trim();
-                    BackendApi.updateStock(activity, m.id, menge, mhd, ort, new BackendApi.ApiCallback() {
+                    InventoryRepository.updateStock(activity, m.id, menge, mhd, ort, new InventoryRepository.ApiCallback() {
                         @Override public void onSuccess(String r) {
                             activity.runOnUiThread(() -> { m.menge = menge; m.mhd = mhd; m.lagerort = ort; notifyDataSetChanged(); Toast.makeText(activity, "Aktualisiert", Toast.LENGTH_SHORT).show(); });
                         }
@@ -181,7 +181,7 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
 
     private void showDeleteDialog(Article a) {
         new MaterialAlertDialogBuilder(activity).setTitle("Löschen?").setMessage(a.name + " wirklich löschen?")
-            .setPositiveButton("Ja", (d, w) -> BackendApi.deleteArticle(activity, a.id, true, new BackendApi.ApiCallback() {
+            .setPositiveButton("Ja", (d, w) -> InventoryRepository.deleteArticle(activity, a.id, true, new InventoryRepository.ApiCallback() {
                 @Override public void onSuccess(String r) {
                     activity.runOnUiThread(() -> { int pos = articles.indexOf(a); if (pos != -1) { articles.remove(pos); notifyItemRemoved(pos); } Toast.makeText(activity, "Gelöscht", Toast.LENGTH_SHORT).show(); });
                 }

@@ -1,4 +1,4 @@
-package de.smartlager.app.ui.models;
+package de.smartlager.app.model;
 
 import java.util.List;
 
