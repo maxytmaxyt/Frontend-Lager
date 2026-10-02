@@ -7,6 +7,9 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.inputmethod.EditorInfo;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -33,6 +36,7 @@ public class ScanDialogManager {
     private ActionMode mode;
     private AlertDialog dialog;
     private EditText etBuffer;
+    private EditText etQuantity;
     private TextView tvStatus, tvCount;
     private android.widget.ImageButton btnToggleKeyboard;
     private String activeBarcode, activeName, activeVar, activeCat, activeImg, activeLagerort;
@@ -52,6 +56,7 @@ public class ScanDialogManager {
         View v = activity.getLayoutInflater().inflate(R.layout.dialog_scan, null);
         tvStatus = v.findViewById(R.id.tvScanStatus);
         etBuffer = v.findViewById(R.id.etScanBuffer);
+        etQuantity = v.findViewById(R.id.etQuantity);
         tvCount  = v.findViewById(R.id.tvScanCount);
         btnToggleKeyboard = v.findViewById(R.id.btnToggleKeyboard);
 
@@ -76,12 +81,47 @@ public class ScanDialogManager {
             .setPositiveButton(R.string.btn_confirm, (d, w) -> {}).create();
 
         etBuffer.setOnEditorActionListener((view, id, ev) -> {
-            String b = etBuffer.getText().toString().trim();
-            if (!b.isEmpty()) { etBuffer.setText(""); handleScanResult(b); }
-            return true;
+            if (id == EditorInfo.IME_ACTION_SEARCH || id == EditorInfo.IME_ACTION_DONE ||
+                (ev != null && ev.getKeyCode() == KeyEvent.KEYCODE_ENTER && ev.getAction() == KeyEvent.ACTION_DOWN)) {
+                submitScanBuffer();
+                return true;
+            }
+            return false;
         });
+        etBuffer.setOnKeyListener((view, keyCode, event) -> {
+            if (keyCode == KeyEvent.KEYCODE_ENTER && event.getAction() == KeyEvent.ACTION_DOWN) {
+                submitScanBuffer();
+                return true;
+            }
+            return false;
+        });
+        etQuantity.setText("1");
+        etQuantity.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                try { activeQty = Integer.parseInt(s.toString()); }
+                catch (NumberFormatException e) { activeQty = 0; }
+                if (activeBarcode != null) updateBatchUI();
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+        v.findViewById(R.id.btnDecrement).setOnClickListener(view -> setQuantity(activeQty - 1));
+        v.findViewById(R.id.btnIncrement).setOnClickListener(view -> setQuantity(activeQty + 1));
         dialog.show();
         etBuffer.requestFocus();
+    }
+
+    private void submitScanBuffer() {
+        String barcode = etBuffer.getText().toString().trim();
+        etBuffer.setText("");
+        etBuffer.requestFocus();
+        if (!barcode.isEmpty()) handleScanResult(barcode);
+    }
+
+    private void setQuantity(int quantity) {
+        if (etQuantity == null) return;
+        etQuantity.setText(String.valueOf(Math.max(1, quantity)));
+        etQuantity.setSelection(etQuantity.length());
     }
 
     private String getModeTitle() {
@@ -116,9 +156,11 @@ public class ScanDialogManager {
             updateMassUI(); return;
         }
         if (activeBarcode == null || !activeBarcode.equals(barcode)) {
-            activeBarcode = barcode; activeQty = 1; isJustCreated = false; lookupAndRefresh(barcode);
+            activeBarcode = barcode; activeQty = 1; isJustCreated = false;
+            setQuantity(activeQty);
+            lookupAndRefresh(barcode);
         } else {
-            activeQty++; updateBatchUI();
+            setQuantity(activeQty + 1);
         }
     }
 
@@ -167,6 +209,10 @@ public class ScanDialogManager {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText(activity.getString(R.string.btn_confirm) + " (" + activeQty + ")");
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (activeBarcode == null) return;
+            if (activeQty < 1) {
+                Toast.makeText(activity, "Menge muss mindestens 1 sein", Toast.LENGTH_SHORT).show();
+                return;
+            }
             if (mode == ActionMode.REMOVE) {
                 if (activeInternal) { executeFinalRequest(null); dialog.dismiss(); }
                 else Toast.makeText(activity, "Artikel nicht im Bestand!", Toast.LENGTH_SHORT).show();

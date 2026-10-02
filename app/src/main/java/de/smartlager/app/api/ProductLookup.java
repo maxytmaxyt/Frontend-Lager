@@ -32,7 +32,7 @@ public class ProductLookup {
 
             for (Article a : data.articles) {
                 // Check if barcode matches article barcode, name, ID, or variant
-                if ((a.barcode != null && !a.barcode.isEmpty() && a.barcode.equalsIgnoreCase(barcode)) ||
+                if ((barcodeMatches(a.barcode, barcode)) ||
                     (a.name != null && (a.name.equalsIgnoreCase(barcode) || String.valueOf(a.id).equals(barcode)))) {
                     matchedArticle = a;
                     matchedStock = a.menge;
@@ -78,6 +78,15 @@ public class ProductLookup {
             Log.e(TAG, "Error during local lookup for barcode " + barcode, e);
             mainHandler.post(() -> callback.onError("Lokaler Suchfehler: " + e.getMessage()));
         }
+    }
+
+    private static boolean barcodeMatches(String storedBarcode, String scannedBarcode) {
+        if (storedBarcode == null || scannedBarcode == null) return false;
+        String stored = storedBarcode.trim().replaceAll("[\\s-]", "");
+        String scanned = scannedBarcode.trim().replaceAll("[\\s-]", "");
+        if (stored.equalsIgnoreCase(scanned)) return true;
+        return stored.length() == 13 && stored.charAt(0) == '0' && stored.substring(1).equals(scanned) ||
+            scanned.length() == 13 && scanned.charAt(0) == '0' && scanned.substring(1).equals(stored);
     }
 }
 

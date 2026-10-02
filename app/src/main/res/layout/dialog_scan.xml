@@ -81,6 +81,7 @@
             android:layout_weight="1"
             android:hint="Barcode eingeben"
             android:inputType="text"
+            android:imeOptions="actionSearch"
             android:singleLine="true" />
 
         <ImageButton
@@ -205,7 +206,7 @@
                 android:id="@+id/etQuantity"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="numberDecimal"
+                android:inputType="number"
                 android:gravity="center"
                 android:textSize="18sp"
                 android:textStyle="bold"
