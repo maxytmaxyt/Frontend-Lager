@@ -8,13 +8,17 @@ import android.view.WindowManager;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import android.widget.TextView;
 import de.smartlager.app.R;
 import de.smartlager.app.core.ActionMode;
+import de.smartlager.app.data.LagerFileManager;
 import de.smartlager.app.data.PostgresManager;
 import de.smartlager.app.service.LagerService;
+import de.smartlager.app.ui.models.Article;
 import de.smartlager.app.utils.KioskManager;
 import de.smartlager.app.ui.dialogs.ScanDialogManager;
 import de.smartlager.app.ui.dialogs.AdminDialogManager;
+import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -70,6 +74,34 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.cardLocalStorage).setOnLongClickListener(v -> {
             adminDialog = AdminDialogManager.showExitDialog(this);
             return true;
+        });
+
+        updateStats();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateStats();
+    }
+
+    private void updateStats() {
+        Executors.newSingleThreadExecutor().execute(() -> {
+            LagerFileManager.LagerData data = LagerFileManager.loadData(this);
+            int artikelCount = data.articles.size();
+            int bestandCount = 0;
+            for (Article a : data.articles) bestandCount += a.menge;
+            int katCount = data.categories.size();
+            int finalBestand = bestandCount;
+            int finalKat = katCount;
+            runOnUiThread(() -> {
+                TextView tvA = findViewById(R.id.tvStatArtikelCount);
+                TextView tvB = findViewById(R.id.tvStatBestandCount);
+                TextView tvK = findViewById(R.id.tvStatKatCount);
+                if (tvA != null) tvA.setText(String.valueOf(artikelCount));
+                if (tvB != null) tvB.setText(String.valueOf(finalBestand));
+                if (tvK != null) tvK.setText(String.valueOf(finalKat));
+            });
         });
     }
 

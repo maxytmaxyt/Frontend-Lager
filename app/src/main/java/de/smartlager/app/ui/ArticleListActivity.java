@@ -6,10 +6,8 @@ import androidx.compose.runtime.MutableState;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.snapshots.SnapshotStateList;
 import de.smartlager.app.data.PostgresRepository;
-import de.smartlager.app.ui.compose.ArticleListScreenKt;
-import de.smartlager.app.ui.compose.ThemeKt;
+import de.smartlager.app.ui.compose.ScreenBridgeKt;
 import de.smartlager.app.ui.models.Article;
-import androidx.activity.compose.ComponentActivityKt;
 import kotlin.Unit;
 import java.util.List;
 
@@ -24,20 +22,13 @@ public class ArticleListActivity extends ComponentActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        ComponentActivityKt.setContent(this, null, (composer, i) -> {
-            ThemeKt.LagerverwaltungTheme((c1, i1) -> {
-                ArticleListScreenKt.ArticleListScreen(
-                    allArticles,
-                    isLoading.getValue(),
-                    searchQuery.getValue(),
-                    query -> { searchQuery.setValue(query); return Unit.INSTANCE; },
-                    () -> { finish(); return Unit.INSTANCE; },
-                    c1, 0
-                );
-                return Unit.INSTANCE;
-            }, composer, 0);
-            return Unit.INSTANCE;
-        });
+        ScreenBridgeKt.setArticleListContent(
+            this,
+            allArticles,
+            isLoading,
+            searchQuery,
+            () -> { finish(); return Unit.INSTANCE; }
+        );
 
         fetchArticles();
     }

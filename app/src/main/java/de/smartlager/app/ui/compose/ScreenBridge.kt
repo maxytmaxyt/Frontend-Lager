@@ -2,11 +2,32 @@ package de.smartlager.app.ui.compose
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import de.smartlager.app.data.LagerFileManager
 import de.smartlager.app.ui.models.Article
 
+fun ComponentActivity.setArticleListContent(
+    articles: SnapshotStateList<Article>,
+    isLoading: MutableState<Boolean>,
+    searchQuery: MutableState<String>,
+    onBackClick: () -> Unit
+) {
+    setContent {
+        LagerverwaltungTheme {
+            ArticleListScreen(
+                articles = articles,
+                isLoading = isLoading.value,
+                searchQuery = searchQuery.value,
+                onSearchQueryChange = { searchQuery.value = it },
+                onBackClick = onBackClick
+            )
+        }
+    }
+}
+
 fun ComponentActivity.setShoppingListContent(
-    items: List<Article>,
+    items: SnapshotStateList<Article>,
     onBackClick: () -> Unit
 ) {
     setContent {
@@ -17,7 +38,7 @@ fun ComponentActivity.setShoppingListContent(
 }
 
 fun ComponentActivity.setHistoryContent(
-    historyList: List<LagerFileManager.HistoryEntry>,
+    historyList: SnapshotStateList<LagerFileManager.HistoryEntry>,
     onBackClick: () -> Unit
 ) {
     setContent {
