@@ -3305,8 +3305,10 @@ id btnMassClear
 id btnMassStart
 id btnRefreshAdmin
 id btnRemoveStock
+id btnSettings
 id btnShoppingList
 id btnToggleKeyboard
+id btnToolbarSettings
 id btnViewArticles
 id buttonPanel
 id cache_measures

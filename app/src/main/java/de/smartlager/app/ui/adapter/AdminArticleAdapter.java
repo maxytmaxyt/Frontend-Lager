@@ -76,7 +76,10 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
         EditText etName = new EditText(activity); etName.setHint("Name"); etName.setText(a.name); layout.addView(etName);
         com.google.android.material.textfield.MaterialAutoCompleteTextView etCat =
             new com.google.android.material.textfield.MaterialAutoCompleteTextView(activity);
-        etCat.setHint("Warengruppe"); etCat.setText(a.category); layout.addView(etCat);
+        etCat.setHint("Warengruppe"); etCat.setText(a.category); etCat.setThreshold(1);
+        etCat.setOnClickListener(v -> etCat.showDropDown());
+        etCat.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etCat.showDropDown(); });
+        layout.addView(etCat);
         EditText etImg = new EditText(activity); etImg.setHint("Bild URL / Pfad"); etImg.setText(a.imageUrl); layout.addView(etImg);
 
         PostgresRepository.fetchCategories(new PostgresRepository.Callback<List<String>>() {
@@ -138,7 +141,10 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
 
         com.google.android.material.textfield.MaterialAutoCompleteTextView etOrt =
             new com.google.android.material.textfield.MaterialAutoCompleteTextView(activity);
-        etOrt.setHint("Lagerort"); if (m.lagerort != null) etOrt.setText(m.lagerort); layout.addView(etOrt);
+        etOrt.setHint("Lagerort"); if (m.lagerort != null) etOrt.setText(m.lagerort); etOrt.setThreshold(1);
+        etOrt.setOnClickListener(v -> etOrt.showDropDown());
+        etOrt.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etOrt.showDropDown(); });
+        layout.addView(etOrt);
 
         PostgresRepository.fetchLagerortNames(new PostgresRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> l) {

@@ -17,7 +17,7 @@ public class LagerFileManager {
     private static final String TAG = "LagerFileManager";
     private static final String FILE_NAME = "app_data.lager";
     private static final int MAGIC_HEADER = 0x4C475245; // "LGRE"
-    private static final int FORMAT_VERSION = 2;
+    private static final int FORMAT_VERSION = 3;
 
     public static synchronized File getFile(Context context) {
         return new File(context.getFilesDir(), FILE_NAME);
@@ -78,6 +78,7 @@ public class LagerFileManager {
                 dos.writeUTF(a.name != null ? a.name : "");
                 dos.writeUTF(a.category != null ? a.category : "");
                 dos.writeUTF(a.imageUrl != null ? a.imageUrl : "");
+                dos.writeUTF(a.barcode != null ? a.barcode : "");
                 dos.writeBoolean(a.parentId != null);
                 if (a.parentId != null) dos.writeLong(a.parentId);
                 dos.writeBoolean(a.isGroup);
@@ -115,15 +116,78 @@ public class LagerFileManager {
         }
     }
 
+    public static final List<String> DEFAULT_CATEGORIES = Arrays.asList(
+        "Lebensmittel (Grundnahrungsmittel)",
+        "Süßigkeiten & Snacks",
+        "Getränke",
+        "Tiefkühlkost",
+        "Drogerie & Kosmetik",
+        "Haushalt & Reinigung",
+        "Elektronik & Technik",
+        "Kleidung & Textilien"
+    );
+
+    public static final List<String[]> DEFAULT_LAGERORTE = Arrays.asList(
+        new String[]{"Vorratsschrank", ""},
+        new String[]{"Kühlschrank", ""},
+        new String[]{"Gefrierschrank", ""},
+        new String[]{"Keller / Lager", ""},
+        new String[]{"Regal A", ""},
+        new String[]{"Box 1", ""}
+    );
+
+    private static boolean ensureDefaults(LagerData data) {
+        boolean modified = false;
+
+        for (String defaultCat : DEFAULT_CATEGORIES) {
+            boolean found = false;
+            for (String cat : data.categories) {
+                if (cat != null && cat.equalsIgnoreCase(defaultCat)) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                data.categories.add(defaultCat);
+                modified = true;
+            }
+        }
+
+        for (String[] defaultOrt : DEFAULT_LAGERORTE) {
+            boolean found = false;
+            for (String[] ort : data.lagerorte) {
+                if (ort != null && ort.length > 0 && ort[0] != null && ort[0].equalsIgnoreCase(defaultOrt[0])) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                data.lagerorte.add(new String[]{defaultOrt[0], defaultOrt[1]});
+                modified = true;
+            }
+        }
+
+        return modified;
+    }
+
     public static synchronized LagerData loadData(Context context) {
         File file = getFile(context);
         LagerData data = new LagerData();
-        if (!file.exists()) return data;
+        if (!file.exists()) {
+            ensureDefaults(data);
+            if (context != null) {
+                saveData(context, data.articles, data.lagerorte, data.categories, data.history);
+            }
+            return data;
+        }
 
         AtomicFile atomicFile = new AtomicFile(file);
         try (DataInputStream dis = new DataInputStream(new BufferedInputStream(atomicFile.openRead()))) {
             int magic = dis.readInt();
-            if (magic != MAGIC_HEADER) return data;
+            if (magic != MAGIC_HEADER) {
+                ensureDefaults(data);
+                return data;
+            }
             int version = dis.readInt();
 
             // 1. Lagerorte
@@ -145,6 +209,7 @@ public class LagerFileManager {
                 String name = dis.readUTF();
                 String category = dis.readUTF();
                 String imageUrl = dis.readUTF();
+                String barcode = version >= 3 ? dis.readUTF() : "";
                 boolean hasParent = dis.readBoolean();
                 Long parentId = hasParent ? dis.readLong() : null;
                 boolean isGroup = dis.readBoolean();
@@ -162,6 +227,7 @@ public class LagerFileManager {
                 }
 
                 Article a = new Article(id, name, category, imageUrl, menge, parentId, isGroup, new ArrayList<>());
+                a.barcode = barcode;
                 a.mhdEntries = mhdEntries;
                 data.articles.add(a);
             }
@@ -173,10 +239,39 @@ public class LagerFileManager {
                     data.history.add(new HistoryEntry(dis.readUTF(), dis.readUTF(), dis.readUTF()));
                 }
             }
+
+            cleanupDuplicateArticles(data);
+            if (ensureDefaults(data) && context != null) {
+                saveData(context, data.articles, data.lagerorte, data.categories, data.history);
+            }
         } catch (Exception e) {
             Log.e(TAG, "Error loading .lager file", e);
+            ensureDefaults(data);
         }
         return data;
+    }
+
+    private static void cleanupDuplicateArticles(LagerData data) {
+        if (data == null || data.articles == null || data.articles.size() <= 1) return;
+        List<Article> toRemove = new ArrayList<>();
+        for (Article fallback : data.articles) {
+            if (fallback.name != null && fallback.name.startsWith("Artikel ")) {
+                String bc = fallback.name.substring(8).trim();
+                if (!bc.isEmpty()) {
+                    for (Article real : data.articles) {
+                        if (real != fallback && real.name != null && !real.name.startsWith("Artikel ")) {
+                            if ((real.barcode != null && real.barcode.equals(bc)) || bc.equals(String.valueOf(real.id))) {
+                                toRemove.add(fallback);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (!toRemove.isEmpty()) {
+            data.articles.removeAll(toRemove);
+        }
     }
 
     public static class HistoryEntry {
@@ -196,3 +291,4 @@ public class LagerFileManager {
         public List<HistoryEntry> history = new ArrayList<>();
     }
 }
+

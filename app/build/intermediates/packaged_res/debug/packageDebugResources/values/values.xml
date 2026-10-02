@@ -48,8 +48,8 @@
     <string name="admin_quick_actions">Schnellzugriff</string>
     <string name="admin_refresh">Daten aktualisieren</string>
     <string name="admin_stats_format">%d Artikel im Gesamtsystem erfasst</string>
-    <string name="admin_subtitle">Lagerbestand &amp; Systemkonfiguration</string>
-    <string name="admin_title">System-Administration</string>
+    <string name="admin_subtitle">Einstellungen &amp; Systemkonfiguration</string>
+    <string name="admin_title">Einstellungen</string>
     <string name="admin_wrong_pin">PIN ungültig</string>
     <string name="api_key_hint">API-Schlüssel (optional)</string>
     <string name="app_name">SmartLager Pro</string>

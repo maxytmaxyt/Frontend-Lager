@@ -8,6 +8,7 @@ import android.view.WindowManager;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import android.view.View;
 import android.widget.TextView;
 import de.smartlager.app.R;
 import de.smartlager.app.core.ActionMode;
@@ -17,13 +18,11 @@ import de.smartlager.app.service.LagerService;
 import de.smartlager.app.ui.models.Article;
 import de.smartlager.app.utils.KioskManager;
 import de.smartlager.app.ui.dialogs.ScanDialogManager;
-import de.smartlager.app.ui.dialogs.AdminDialogManager;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
 
     private ScanDialogManager scanDialogManager;
-    private androidx.appcompat.app.AlertDialog adminDialog;
 
     private final ActivityResultLauncher<Intent> scannerLauncher =
         registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -71,10 +70,17 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnHistoryLog).setOnClickListener(v ->
             startActivity(new Intent(this, HistoryActivity.class)));
 
-        findViewById(R.id.cardLocalStorage).setOnLongClickListener(v -> {
-            adminDialog = AdminDialogManager.showExitDialog(this);
-            return true;
-        });
+        View btnSettings = findViewById(R.id.btnSettings);
+        if (btnSettings != null) {
+            btnSettings.setOnClickListener(v ->
+                startActivity(new Intent(this, AdminActivity.class)));
+        }
+
+        View btnToolbarSettings = findViewById(R.id.btnToolbarSettings);
+        if (btnToolbarSettings != null) {
+            btnToolbarSettings.setOnClickListener(v ->
+                startActivity(new Intent(this, AdminActivity.class)));
+        }
 
         updateStats();
     }
@@ -108,7 +114,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         if (scanDialogManager != null) scanDialogManager.dismiss();
-        if (adminDialog != null && adminDialog.isShowing()) adminDialog.dismiss();
         super.onDestroy();
     }
 

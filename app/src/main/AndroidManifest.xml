@@ -99,7 +99,7 @@
 
         <activity
             android:name="de.smartlager.app.ui.AdminActivity"
-            android:label="System-Administration" />
+            android:label="Einstellungen" />
 
         <activity
             android:name="de.smartlager.app.ui.ShoppingListActivity"

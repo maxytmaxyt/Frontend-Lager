@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Article {
     public long id;
-    public String name, category, imageUrl;
+    public String name, category, imageUrl, barcode;
     public int menge;
     public List<MhdEntry> mhdEntries;
     public boolean expanded = false;
@@ -35,3 +35,4 @@ public class Article {
         this.assignedLagerorte = assignedLagerorte;
     }
 }
+

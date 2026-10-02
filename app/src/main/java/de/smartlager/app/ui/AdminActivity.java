@@ -117,17 +117,29 @@ public class AdminActivity extends AppCompatActivity {
     private void showAddLagerortDialog() {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL); l.setPadding(60,20,60,0);
-        final EditText etName = new EditText(this);
-        etName.setHint("Name (z.B. Keller)"); l.addView(etName);
+        final com.google.android.material.textfield.MaterialAutoCompleteTextView etName =
+            new com.google.android.material.textfield.MaterialAutoCompleteTextView(this);
+        etName.setHint("Name (z.B. Keller / Lager)"); etName.setThreshold(1);
+        etName.setOnClickListener(v -> etName.showDropDown());
+        etName.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etName.showDropDown(); });
+        l.addView(etName);
+
+        PostgresRepository.fetchLagerortNames(new PostgresRepository.Callback<List<String>>() {
+            @Override public void onResult(List<String> names) {
+                etName.setAdapter(new android.widget.ArrayAdapter<>(AdminActivity.this, android.R.layout.simple_dropdown_item_1line, names));
+            }
+            @Override public void onError(String msg) {}
+        });
+
         final EditText etBarcode = new EditText(this);
-        etBarcode.setHint("Barcode"); l.addView(etBarcode);
+        etBarcode.setHint("Barcode (optional)"); l.addView(etBarcode);
 
         new MaterialAlertDialogBuilder(this)
             .setTitle("Neuer Lagerort").setView(l)
             .setPositiveButton("Speichern", (d, w) -> {
                 String name = etName.getText().toString().trim();
                 String bc   = etBarcode.getText().toString().trim();
-                if (!name.isEmpty() && !bc.isEmpty()) {
+                if (!name.isEmpty()) {
                     PostgresRepository.upsertLagerort(name, bc, -1, new PostgresRepository.Callback<Void>() {
                         @Override public void onResult(Void r) { Toast.makeText(AdminActivity.this, "Gespeichert", Toast.LENGTH_SHORT).show(); }
                         @Override public void onError(String msg) { Toast.makeText(AdminActivity.this, "Fehler: " + msg, Toast.LENGTH_SHORT).show(); }

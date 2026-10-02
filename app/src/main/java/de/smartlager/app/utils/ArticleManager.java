@@ -31,6 +31,20 @@ public class ArticleManager {
         final String lagerort,
         final ArticleCallback callback
     ) {
+        createComplete(context, barcode, name, variant, category, imageUrl, lagerort, 1, callback);
+    }
+
+    public static void createComplete(
+        final Context context,
+        final String barcode,
+        final String name,
+        final String variant,
+        final String category,
+        final String imageUrl,
+        final String lagerort,
+        final int qty,
+        final ArticleCallback callback
+    ) {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
@@ -38,24 +52,38 @@ public class ArticleManager {
 
                 Article existingArt = null;
                 for (Article a : data.articles) {
-                    if (a.name != null && a.name.equalsIgnoreCase(name)) {
+                    if ((a.barcode != null && !a.barcode.isEmpty() && a.barcode.equalsIgnoreCase(barcode)) ||
+                        (a.name != null && a.name.equalsIgnoreCase(name))) {
                         existingArt = a;
                         break;
                     }
                 }
 
+                int addQty = qty > 0 ? qty : 1;
+
                 if (existingArt != null) {
-                    existingArt.menge += 1;
+                    if (existingArt.barcode == null || existingArt.barcode.isEmpty()) {
+                        existingArt.barcode = barcode;
+                    }
+                    existingArt.menge += addQty;
                     if (existingArt.mhdEntries == null) existingArt.mhdEntries = new ArrayList<>();
-                    existingArt.mhdEntries.add(new MhdEntry(existingArt.mhdEntries.size() + 1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", 1, lagerort));
+                    existingArt.mhdEntries.add(new MhdEntry(existingArt.mhdEntries.size() + 1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", addQty, lagerort));
                 } else {
                     List<MhdEntry> mhdList = new ArrayList<>();
-                    mhdList.add(new MhdEntry(1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", 1, lagerort));
-                    Article newArt = new Article(System.currentTimeMillis(), name, category != null && !category.isEmpty() ? category : "Unsortiert", imageUrl, 1, null, false, new ArrayList<>());
+                    mhdList.add(new MhdEntry(1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", addQty, lagerort));
+                    Article newArt = new Article(System.currentTimeMillis(), name, category != null && !category.isEmpty() ? category : "Unsortiert", imageUrl, addQty, null, false, new ArrayList<>());
+                    newArt.barcode = barcode;
                     newArt.mhdEntries = mhdList;
                     data.articles.add(newArt);
 
-                    if (!data.categories.contains(newArt.category)) {
+                    boolean catFound = false;
+                    for (String c : data.categories) {
+                        if (c.equalsIgnoreCase(newArt.category)) {
+                            catFound = true;
+                            break;
+                        }
+                    }
+                    if (!catFound) {
                         data.categories.add(newArt.category);
                     }
                 }
@@ -83,3 +111,4 @@ public class ArticleManager {
         });
     }
 }
+

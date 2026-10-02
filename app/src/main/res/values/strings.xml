@@ -29,8 +29,8 @@
     <string name="error_scan_first">Bitte scannen Sie zuerst einen Barcode.</string>
     <string name="success_added">Erfolgreich hinzugefügt</string>
     <string name="success_all_processed">Alle Positionen verarbeitet!</string>
-    <string name="admin_title">System-Administration</string>
-    <string name="admin_subtitle">Lagerbestand &amp; Systemkonfiguration</string>
+    <string name="admin_title">Einstellungen</string>
+    <string name="admin_subtitle">Einstellungen &amp; Systemkonfiguration</string>
     <string name="admin_quick_actions">Schnellzugriff</string>
     <string name="admin_edit_stock">Bestand bearbeiten</string>
     <string name="admin_mass_scan">Stapelerfassung</string>

@@ -21,29 +21,52 @@
             app:titleTextColor="@color/on_primary"
             app:subtitleTextColor="#B0C4DE">
 
-            <!-- Logo-Bereich links -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_vertical">
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingEnd="16dp">
 
-                <TextView
+                <!-- Logo-Bereich links -->
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Lager-Terminal"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Lager-Terminal"
+                        android:textColor="@color/on_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvServerStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="● Verbunden"
+                        android:textColor="#90EE90"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- Einstellungen Button rechts -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToolbarSettings"
+                    style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="Einstellungen"
                     android:textColor="@color/on_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:textSize="13sp"
+                    app:icon="@android:drawable/ic_menu_preferences"
+                    app:iconTint="@color/on_primary" />
 
-                <TextView
-                    android:id="@+id/tvServerStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="● Verbunden"
-                    android:textColor="#90EE90"
-                    android:textSize="11sp" />
-            </LinearLayout>
+            </RelativeLayout>
 
         </com.google.android.material.appbar.MaterialToolbar>
 
@@ -70,30 +93,7 @@
                 app:cardElevation="0dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/divider"
-                app:cardBackgroundColor="@color/surface">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="LOKALER SPEICHER (.LAGER)"
-                        style="@style/SectionTitle" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Alle Daten werden lokal auf dem Gerät im eigenen .lager-Format gespeichert. Keine Server-Verbindung oder Hoster erforderlich."
-                        android:textSize="13sp"
-                        android:textColor="@color/text_secondary"
-                        android:layout_marginTop="4dp" />
-
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                app:cardBackgroundColor="@color/surface"/>
 
             <!-- Sektion: Hauptfunktionen -->
             <TextView
@@ -324,7 +324,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Einkaufsliste & Historie Zeile -->
+            <!-- Navigation: Einkaufsliste, Historie Log & Einstellungen -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -336,7 +336,7 @@
                     android:layout_width="0dp"
                     android:layout_height="64dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="5dp"
+                    android:layout_marginEnd="4dp"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardCornerRadius="@dimen/card_corner_radius"
@@ -350,21 +350,21 @@
                         android:layout_height="match_parent"
                         android:orientation="horizontal"
                         android:gravity="center"
-                        android:paddingHorizontal="12dp">
+                        android:paddingHorizontal="6dp">
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:src="@android:drawable/ic_menu_agenda"
                             app:tint="@color/primary"
-                            android:layout_marginEnd="8dp" />
+                            android:layout_marginEnd="4dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Einkaufsliste"
+                            android:text="Einkauf"
                             android:textColor="@color/text_main"
-                            android:textSize="13sp"
+                            android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -374,7 +374,7 @@
                     android:layout_width="0dp"
                     android:layout_height="64dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginHorizontal="4dp"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardCornerRadius="@dimen/card_corner_radius"
@@ -388,21 +388,59 @@
                         android:layout_height="match_parent"
                         android:orientation="horizontal"
                         android:gravity="center"
-                        android:paddingHorizontal="12dp">
+                        android:paddingHorizontal="6dp">
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
                             android:src="@android:drawable/ic_menu_recent_history"
                             app:tint="@color/secondary"
-                            android:layout_marginEnd="8dp" />
+                            android:layout_marginEnd="4dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Historie Log"
+                            android:text="Historie"
                             android:textColor="@color/text_main"
-                            android:textSize="13sp"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnSettings"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/divider"
+                    app:cardBackgroundColor="@color/surface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:paddingHorizontal="6dp">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@android:drawable/ic_menu_preferences"
+                            app:tint="@color/primary"
+                            android:layout_marginEnd="4dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Einstellungen"
+                            android:textColor="@color/text_main"
+                            android:textSize="11sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>

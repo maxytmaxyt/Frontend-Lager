@@ -33,6 +33,9 @@ public class BackendApi {
 
     private static boolean isArticleMatch(Article a, String barcode) {
         if (barcode == null || barcode.isEmpty()) return false;
+        if (a.barcode != null && !a.barcode.isEmpty() && a.barcode.equalsIgnoreCase(barcode)) {
+            return true;
+        }
         if (a.name != null && (a.name.equalsIgnoreCase(barcode) || String.valueOf(a.id).equals(barcode))) {
             return true;
         }
@@ -46,6 +49,31 @@ public class BackendApi {
         return false;
     }
 
+    public static void updateLatestMhd(final Context context, final String barcode, final String mhd, final ApiCallback callback) {
+        if (mhd == null || mhd.isEmpty()) {
+            if (callback != null) callback.onSuccess("Kein MHD zu aktualisieren");
+            return;
+        }
+        executor.execute(() -> {
+            try {
+                Context ctx = context.getApplicationContext();
+                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                for (Article a : data.articles) {
+                    if (isArticleMatch(a, barcode)) {
+                        if (a.mhdEntries != null && !a.mhdEntries.isEmpty()) {
+                            a.mhdEntries.get(a.mhdEntries.size() - 1).mhd = mhd;
+                        }
+                        break;
+                    }
+                }
+                LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                mainHandler.post(() -> { if (callback != null) callback.onSuccess("MHD aktualisiert"); });
+            } catch (Exception e) {
+                mainHandler.post(() -> { if (callback != null) callback.onError("Fehler: " + e.getMessage()); });
+            }
+        });
+    }
+
     private static void addStock(Context context, String barcode, int qty, String mhd, String lagerort, ApiCallback callback) {
         executor.execute(() -> {
             try {
@@ -55,6 +83,9 @@ public class BackendApi {
                 boolean found = false;
                 for (Article a : data.articles) {
                     if (isArticleMatch(a, barcode)) {
+                        if (a.barcode == null || a.barcode.isEmpty()) {
+                            a.barcode = barcode;
+                        }
                         a.menge += qty;
                         if (a.mhdEntries == null) a.mhdEntries = new ArrayList<>();
                         a.mhdEntries.add(new MhdEntry(a.mhdEntries.size() + 1, "Standard", mhd != null ? mhd : "2025-12-31", qty, lagerort));
@@ -68,6 +99,7 @@ public class BackendApi {
                     List<MhdEntry> mhdList = new ArrayList<>();
                     mhdList.add(new MhdEntry(1, "Standard", mhd != null ? mhd : "2025-12-31", qty, lagerort));
                     Article newArt = new Article(System.currentTimeMillis(), "Artikel " + barcode, "Unsortiert", "", qty, null, false, new ArrayList<>());
+                    newArt.barcode = barcode;
                     newArt.mhdEntries = mhdList;
                     data.articles.add(newArt);
                     LagerFileManager.logAction(ctx, "Bestand zugefügt", "Barcode " + barcode + " (+" + qty + ")");
@@ -134,6 +166,18 @@ public class BackendApi {
                         break;
                     }
                 }
+                if (category != null && !category.trim().isEmpty()) {
+                    boolean found = false;
+                    for (String c : data.categories) {
+                        if (c.equalsIgnoreCase(category.trim())) {
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        data.categories.add(category.trim());
+                    }
+                }
                 LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
                 mainHandler.post(() -> callback.onSuccess("Artikel aktualisiert (.lager)"));
             } catch (Exception e) {
@@ -158,6 +202,18 @@ public class BackendApi {
                                 break;
                             }
                         }
+                    }
+                }
+                if (lagerort != null && !lagerort.trim().isEmpty()) {
+                    boolean found = false;
+                    for (String[] l : data.lagerorte) {
+                        if (l != null && l.length > 0 && l[0].equalsIgnoreCase(lagerort.trim())) {
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        data.lagerorte.add(new String[]{lagerort.trim(), ""});
                     }
                 }
                 LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);

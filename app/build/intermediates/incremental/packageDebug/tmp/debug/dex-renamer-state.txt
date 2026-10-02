@@ -1,4 +1,4 @@
-#Thu Oct 01 19:44:40 CEST 2026
+#Fri Oct 02 14:22:24 CEST 2026
 base.0=C\:\\Users\\Danie\\AndroidStudioProjects\\Frontend-Lager\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=C\:\\Users\\Danie\\AndroidStudioProjects\\Frontend-Lager\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
 base.10=C\:\\Users\\Danie\\AndroidStudioProjects\\Frontend-Lager\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\9\\classes.dex

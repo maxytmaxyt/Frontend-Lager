@@ -31,8 +31,9 @@ public class ProductLookup {
             int matchedStock = 0;
 
             for (Article a : data.articles) {
-                // Check if barcode matches article name or ID or variant
-                if (a.name != null && (a.name.equalsIgnoreCase(barcode) || String.valueOf(a.id).equals(barcode))) {
+                // Check if barcode matches article barcode, name, ID, or variant
+                if ((a.barcode != null && !a.barcode.isEmpty() && a.barcode.equalsIgnoreCase(barcode)) ||
+                    (a.name != null && (a.name.equalsIgnoreCase(barcode) || String.valueOf(a.id).equals(barcode)))) {
                     matchedArticle = a;
                     matchedStock = a.menge;
                     break;
@@ -42,7 +43,7 @@ public class ProductLookup {
                         if (m.variant != null && m.variant.equalsIgnoreCase(barcode)) {
                             matchedArticle = a;
                             matchedVariant = m.variant;
-                            matchedStock = m.menge;
+                            matchedStock = a.menge;
                             break;
                         }
                     }
@@ -79,3 +80,4 @@ public class ProductLookup {
         }
     }
 }
+
