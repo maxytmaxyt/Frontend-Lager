@@ -8,7 +8,7 @@ import okhttp3.MediaType;
 public class LagerConfig {
     // Netzwerk
     public static final String BASE_URL      = "http://127.0.0.1:5000/";
-    public static final String OFF_API_URL   = "https://world.openfoodfacts.org/api/v2/product/";
+    public static final String OFF_API_URL   = "https://world.openfoodfacts.org/api/v3/product/";
     public static final MediaType JSON_MEDIA_TYPE = MediaType.get("application/json; charset=utf-8");
 
     // Admin

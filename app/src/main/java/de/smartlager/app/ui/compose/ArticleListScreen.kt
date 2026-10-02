@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import de.smartlager.app.ui.models.Article
+import de.smartlager.app.utils.ProductCategory
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -94,7 +95,8 @@ fun ArticleListScreen(
             } else {
                 val filtered = articles.filter { 
                     (it.name?.contains(searchQuery, ignoreCase = true) ?: false) || 
-                    (it.category?.contains(searchQuery, ignoreCase = true) ?: false) 
+                    (it.category?.contains(searchQuery, ignoreCase = true) ?: false) ||
+                    ProductCategory.normalize(it.category, it.name).contains(searchQuery, ignoreCase = true)
                 }
 
                 if (filtered.isEmpty()) {
@@ -112,7 +114,7 @@ fun ArticleListScreen(
                         )
                     }
                 } else {
-                    val grouped = filtered.groupBy { it.category ?: "Unsortiert" }
+                    val grouped = filtered.groupBy { ProductCategory.normalize(it.category, it.name) }
 
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),

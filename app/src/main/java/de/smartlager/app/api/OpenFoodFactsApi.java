@@ -5,6 +5,7 @@ import android.util.Log;
 import de.smartlager.app.config.LagerConfig;
 import de.smartlager.app.network.NetworkClient;
 import de.smartlager.app.utils.ImageStorageUtils;
+import de.smartlager.app.utils.ProductCategory;
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.Response;
@@ -20,7 +21,9 @@ public class OpenFoodFactsApi {
     }
 
     public static void fetchProduct(Context context, String barcode, OffCallback callback) {
-        String url = LagerConfig.OFF_API_URL + barcode + ".json";
+        String fields = "code,product_name,product_name_de,brands,quantity,product_quantity,product_quantity_unit," +
+            "categories,categories_hierarchy,categories_tags,categories_lc,image_front_url,image_small_url";
+        String url = LagerConfig.OFF_API_URL + barcode + ".json?fields=" + fields;
         Log.d(TAG, "Fetching product for barcode: " + barcode + " from " + url);
         NetworkClient.getInstance().fetchExternal(url, new Callback() {
             @Override
@@ -35,9 +38,10 @@ public class OpenFoodFactsApi {
                     if (r.isSuccessful() && b != null) {
                         String bodyString = b.string();
                         JSONObject json = new JSONObject(bodyString);
-                        if (json.getInt("status") == 1) {
+                        JSONObject product = json.optJSONObject("product");
+                        if ("success".equalsIgnoreCase(json.optString("status")) && product != null) {
                             Log.d(TAG, "Product found for barcode " + barcode);
-                            parseAndProcess(context, barcode, json.getJSONObject("product"), callback);
+                            parseAndProcess(context, barcode, product, callback);
                             return;
                         } else {
                             Log.w(TAG, "Product not found in OFF database for barcode " + barcode + ". Status: " + json.getInt("status"));
@@ -83,7 +87,14 @@ public class OpenFoodFactsApi {
                 catTemp = catTemp.substring(catTemp.indexOf(":") + 1).trim();
             }
         }
-        final String category = catTemp;
+        org.json.JSONArray hierarchy = p.optJSONArray("categories_hierarchy");
+        String[] categoryTags = new String[hierarchy == null ? 0 : hierarchy.length()];
+        if (hierarchy != null) {
+            for (int index = 0; index < hierarchy.length(); index++) {
+                categoryTags[index] = hierarchy.optString(index, "");
+            }
+        }
+        final String category = ProductCategory.normalize(catTemp, name, categoryTags);
         Log.d(TAG, "Final parsed Category: " + category);
 
         final String remoteImg = p.optString("image_front_url", p.optString("image_small_url", ""));

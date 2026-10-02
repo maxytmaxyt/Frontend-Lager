@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import de.smartlager.app.ui.models.Article
 import de.smartlager.app.ui.models.MhdEntry
+import de.smartlager.app.utils.ProductCategory
 import com.valentinilk.shimmer.shimmer
 import java.util.Calendar
 
@@ -70,7 +71,7 @@ fun ArticleItem(article: Article) {
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = article.category ?: "Unsortiert",
+                        text = ProductCategory.normalize(article.category, article.name),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

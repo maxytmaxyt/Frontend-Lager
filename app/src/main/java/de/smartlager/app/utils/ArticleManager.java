@@ -50,6 +50,7 @@ public class ArticleManager {
             try {
                 Context ctx = context.getApplicationContext();
                 LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                String normalizedCategory = ProductCategory.normalize(category, name);
 
                 Article existingArt = null;
                 for (Article a : data.articles) {
@@ -63,6 +64,7 @@ public class ArticleManager {
                 int addQty = qty > 0 ? qty : 1;
 
                 if (existingArt != null) {
+                    existingArt.category = ProductCategory.normalize(existingArt.category, existingArt.name);
                     if (existingArt.barcode == null || existingArt.barcode.isEmpty()) {
                         existingArt.barcode = barcode;
                     }
@@ -72,7 +74,7 @@ public class ArticleManager {
                 } else {
                     List<MhdEntry> mhdList = new ArrayList<>();
                     mhdList.add(new MhdEntry(1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", addQty, lagerort, barcode));
-                    Article newArt = new Article(System.currentTimeMillis(), name, category != null && !category.isEmpty() ? category : "Unsortiert", imageUrl, addQty, null, false, new ArrayList<>());
+                    Article newArt = new Article(System.currentTimeMillis(), name, normalizedCategory, imageUrl, addQty, null, false, new ArrayList<>());
                     newArt.barcode = barcode;
                     newArt.mhdEntries = mhdList;
                     data.articles.add(newArt);

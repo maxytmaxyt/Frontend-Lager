@@ -47,7 +47,7 @@ public class NetworkClient {
     }
 
     public void fetchExternal(String url, Callback cb) {
-        Request r = new Request.Builder().url(url).build();
+        Request r = new Request.Builder().url(url).header("User-Agent", "Lager-Terminal/1.0 (Android)").build();
         client.newCall(r).enqueue(cb);
     }
 }
