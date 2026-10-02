@@ -25,7 +25,7 @@ public class ShoppingListActivity extends ComponentActivity {
             @Override public void onResult(List<Article> result) {
                 shoppingItems.clear();
                 for (Article a : result) {
-                    if (a.menge <= 1) {
+                    if (a.menge <= a.minStock) {
                         shoppingItems.add(a);
                     }
                 }

@@ -17,7 +17,7 @@ public class LagerFileManager {
     private static final String TAG = "LagerFileManager";
     private static final String FILE_NAME = "app_data.lager";
     private static final int MAGIC_HEADER = 0x4C475245; // "LGRE"
-    private static final int FORMAT_VERSION = 4;
+    private static final int FORMAT_VERSION = 5;
 
     public static synchronized File getFile(Context context) {
         return new File(context.getFilesDir(), FILE_NAME);
@@ -83,6 +83,7 @@ public class LagerFileManager {
                 if (a.parentId != null) dos.writeLong(a.parentId);
                 dos.writeBoolean(a.isGroup);
                 dos.writeInt(a.menge);
+                dos.writeInt(a.minStock);
 
                 List<MhdEntry> entries = a.mhdEntries != null ? a.mhdEntries : new ArrayList<>();
                 dos.writeInt(entries.size());
@@ -215,6 +216,7 @@ public class LagerFileManager {
                 Long parentId = hasParent ? dis.readLong() : null;
                 boolean isGroup = dis.readBoolean();
                 int menge = dis.readInt();
+                int minStock = (version >= 5) ? dis.readInt() : 1;
 
                 List<MhdEntry> mhdEntries = new ArrayList<>();
                 int mhdCount = dis.readInt();
@@ -230,6 +232,7 @@ public class LagerFileManager {
 
                 Article a = new Article(id, name, category, imageUrl, menge, parentId, isGroup, new ArrayList<>());
                 a.barcode = barcode;
+                a.minStock = minStock;
                 a.mhdEntries = mhdEntries;
                 data.articles.add(a);
             }

@@ -81,6 +81,11 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
         etCat.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etCat.showDropDown(); });
         layout.addView(etCat);
         EditText etImg = new EditText(activity); etImg.setHint("Bild URL / Pfad"); etImg.setText(a.imageUrl); layout.addView(etImg);
+        EditText etMin = new EditText(activity);
+        etMin.setHint("Mindestbestand (Einkaufsliste ab ≤ x)");
+        etMin.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        etMin.setText(String.valueOf(a.minStock));
+        layout.addView(etMin);
 
         PostgresRepository.fetchCategories(new PostgresRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> cats) {
@@ -94,6 +99,7 @@ public class AdminArticleAdapter extends RecyclerView.Adapter<AdminArticleAdapte
                 String newName = etName.getText().toString().trim();
                 String newCat  = etCat.getText().toString().trim();
                 String newImg  = etImg.getText().toString().trim();
+                try { a.minStock = Math.max(0, Integer.parseInt(etMin.getText().toString().trim())); } catch (NumberFormatException ignored) {}
                 BackendApi.updateArticle(activity, a.id, newName, newCat, newImg, new BackendApi.ApiCallback() {
                     @Override public void onSuccess(String r) {
                         activity.runOnUiThread(() -> {
