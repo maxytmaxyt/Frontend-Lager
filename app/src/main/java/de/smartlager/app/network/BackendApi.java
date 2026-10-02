@@ -240,6 +240,65 @@ public class BackendApi {
         });
     }
 
+    public static void updateStock(final Context context, long articleId, int entryId, int menge,
+                                   String variant, String barcode, String mhd, String lagerort, final ApiCallback callback) {
+        executor.execute(() -> {
+            try {
+                Context ctx = context.getApplicationContext();
+                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                Article matchedArticle = null;
+                MhdEntry matchedEntry = null;
+                for (Article article : data.articles) {
+                    if (article.id != articleId || article.mhdEntries == null) continue;
+                    for (MhdEntry entry : article.mhdEntries) {
+                        if (entry.id == entryId) {
+                            matchedArticle = article;
+                            matchedEntry = entry;
+                            break;
+                        }
+                    }
+                    if (matchedEntry != null) break;
+                }
+
+                if (matchedArticle == null || matchedEntry == null) {
+                    mainHandler.post(() -> callback.onError("Bestandseintrag nicht gefunden"));
+                    return;
+                }
+                if (menge < 0) {
+                    mainHandler.post(() -> callback.onError("Menge darf nicht negativ sein"));
+                    return;
+                }
+
+                matchedEntry.menge = menge;
+                if (variant != null && !variant.trim().isEmpty()) matchedEntry.variant = variant.trim();
+                matchedEntry.barcode = barcode == null ? "" : barcode.trim();
+                matchedEntry.mhd = mhd;
+                matchedEntry.lagerort = lagerort == null ? "" : lagerort.trim();
+                matchedArticle.menge = 0;
+                for (MhdEntry entry : matchedArticle.mhdEntries) matchedArticle.menge += entry.menge;
+
+                if (!matchedEntry.lagerort.isEmpty()) {
+                    boolean locationExists = false;
+                    for (String[] location : data.lagerorte) {
+                        if (location != null && location.length > 0 && location[0].equalsIgnoreCase(matchedEntry.lagerort)) {
+                            locationExists = true;
+                            break;
+                        }
+                    }
+                    if (!locationExists) data.lagerorte.add(new String[]{matchedEntry.lagerort, ""});
+                }
+
+                LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                String updatedArticleName = matchedArticle.name;
+                int updatedArticleQuantity = matchedArticle.menge;
+                LagerFileManager.logAction(ctx, "Bestand korrigiert", updatedArticleName + " -> " + updatedArticleQuantity + "x");
+                mainHandler.post(() -> callback.onSuccess("Bestand aktualisiert (.lager)"));
+            } catch (Exception e) {
+                mainHandler.post(() -> callback.onError("Fehler: " + e.getMessage()));
+            }
+        });
+    }
+
     public static void deleteArticle(final Context context, long id, boolean force, final ApiCallback callback) {
         executor.execute(() -> {
             try {

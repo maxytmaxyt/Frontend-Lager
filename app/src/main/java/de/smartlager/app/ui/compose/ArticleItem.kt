@@ -9,6 +9,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,7 +27,11 @@ import com.valentinilk.shimmer.shimmer
 import java.util.Calendar
 
 @Composable
-fun ArticleItem(article: Article) {
+fun ArticleItem(
+    article: Article,
+    onEditArticle: (Article) -> Unit,
+    onEditStock: (Article, MhdEntry) -> Unit
+) {
     var expanded by remember { mutableStateOf(false) }
 
     Card(
@@ -92,6 +98,10 @@ fun ArticleItem(article: Article) {
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
+
+                IconButton(onClick = { onEditArticle(article) }) {
+                    Icon(Icons.Default.Edit, contentDescription = "Artikel bearbeiten")
+                }
             }
 
             AnimatedVisibility(
@@ -136,6 +146,8 @@ fun ArticleItem(article: Article) {
                             ) {
                                 Text(
                                     text = "• ${mhd.variant ?: "Standard"}${if (mhd.lagerort != null) " (${mhd.lagerort})" else ""}",
+                                    modifier = Modifier.weight(1f),
+                                    maxLines = 1,
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -161,6 +173,16 @@ fun ArticleItem(article: Article) {
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary
                                     )
+                                    IconButton(
+                                        onClick = { onEditStock(article, mhd) },
+                                        modifier = Modifier.size(40.dp)
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Edit,
+                                            contentDescription = "Bestandseintrag bearbeiten",
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
                                 }
                             }
                         }

@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import de.smartlager.app.ui.models.Article
+import de.smartlager.app.ui.models.MhdEntry
 import de.smartlager.app.utils.ProductCategory
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -28,7 +29,9 @@ fun ArticleListScreen(
     isLoading: Boolean,
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onEditArticle: (Article) -> Unit,
+    onEditStock: (Article, MhdEntry) -> Unit
 ) {
     var collapsedCategories by remember { mutableStateOf(setOf<String>()) }
 
@@ -142,7 +145,7 @@ fun ArticleListScreen(
 
                             if (!collapsedCategories.contains(category)) {
                                 items(categoryArticles, key = { it.id }) { article ->
-                                    ArticleItem(article = article)
+                                    ArticleItem(article = article, onEditArticle = onEditArticle, onEditStock = onEditStock)
                                 }
                             }
                         }
