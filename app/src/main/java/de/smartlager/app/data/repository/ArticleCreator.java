@@ -6,6 +6,7 @@ import android.os.Looper;
 import de.smartlager.app.data.storage.LagerFileStore;
 import de.smartlager.app.model.Article;
 import de.smartlager.app.model.MhdEntry;
+import de.smartlager.app.utils.ProductCategory;
 
 import java.util.ArrayList;
 import java.util.List;
