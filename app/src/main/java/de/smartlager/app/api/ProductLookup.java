@@ -27,15 +27,36 @@ public class ProductLookup {
 
             // Search local .lager data for matching article or barcode
             Article matchedArticle = null;
-            String matchedVariant = "Standard";
+            String matchedVariant = "";
             int matchedStock = 0;
 
             for (Article a : data.articles) {
+                if (a.mhdEntries != null) {
+                    for (MhdEntry m : a.mhdEntries) {
+                        if (barcodeMatches(m.barcode, barcode)) {
+                            matchedArticle = a;
+                            matchedVariant = m.variant;
+                            matchedStock = a.menge;
+                            break;
+                        }
+                    }
+                    if (matchedArticle != null) break;
+                }
+
                 // Check if barcode matches article barcode, name, ID, or variant
-                if ((barcodeMatches(a.barcode, barcode)) ||
+                if (barcodeMatches(a.barcode, barcode) ||
                     (a.name != null && (a.name.equalsIgnoreCase(barcode) || String.valueOf(a.id).equals(barcode)))) {
                     matchedArticle = a;
                     matchedStock = a.menge;
+                    if (a.mhdEntries != null) {
+                        for (MhdEntry entry : a.mhdEntries) {
+                            String variant = entry.variant;
+                            if (variant != null && !variant.trim().isEmpty() && !variant.equalsIgnoreCase("Standard")) {
+                                matchedVariant = variant;
+                                break;
+                            }
+                        }
+                    }
                     break;
                 }
                 if (a.mhdEntries != null) {
@@ -58,6 +79,19 @@ public class ProductLookup {
                 final String img = matchedArticle.imageUrl;
                 final int stock = matchedStock;
                 final String var = matchedVariant;
+                if (var == null || var.trim().isEmpty() || var.equalsIgnoreCase("Standard")) {
+                    OpenFoodFactsApi.fetchProduct(context, barcode, new OpenFoodFactsApi.OffCallback() {
+                        @Override public void onSuccess(String remoteName, String remoteVariant, String remoteCategory, String remoteImage) {
+                            String resolvedVariant = remoteVariant == null || remoteVariant.trim().isEmpty() ? var : remoteVariant;
+                            String resolvedImage = img == null || img.isEmpty() ? remoteImage : img;
+                            mainHandler.post(() -> callback.onSuccess(name, resolvedVariant, cat, resolvedImage, stock, true));
+                        }
+                        @Override public void onError() {
+                            mainHandler.post(() -> callback.onSuccess(name, var, cat, img, stock, true));
+                        }
+                    });
+                    return;
+                }
                 mainHandler.post(() -> callback.onSuccess(name, var, cat, img, stock, true));
             } else {
                 Log.d(TAG, "No internal match for barcode " + barcode + ". Falling back to OpenFoodFacts.");

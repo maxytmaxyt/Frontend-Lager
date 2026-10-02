@@ -2,7 +2,7 @@ package de.smartlager.app.ui.models;
 
 public class MhdEntry {
     public int id;
-    public String variant, mhd, lagerort;
+    public String variant, mhd, lagerort, barcode;
     public int menge;
 
     public MhdEntry(int id, String v, String m, int q) {
@@ -19,5 +19,10 @@ public class MhdEntry {
     public MhdEntry(int id, String v, String m, int q, String o) {
         this(id, v, m, q);
         this.lagerort = o;
+    }
+
+    public MhdEntry(int id, String v, String m, int q, String o, String barcode) {
+        this(id, v, m, q, o);
+        this.barcode = barcode;
     }
 }

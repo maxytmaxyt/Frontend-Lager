@@ -55,13 +55,22 @@ public class OpenFoodFactsApi {
 
     private static void parseAndProcess(Context context, String barcode, JSONObject p, OffCallback callback) {
         final String brand = p.optString("brands", "");
-        final String prodName = p.optString("product_name", "Unbekannt");
+        String prodName = p.optString("product_name_de", "").trim();
+        if (prodName.isEmpty()) prodName = p.optString("product_name", "Unbekannt").trim();
         Log.d(TAG, "Parsing product: Brand=" + brand + ", Name=" + prodName);
         
         final String name = brand.isEmpty() || prodName.toLowerCase().contains(brand.toLowerCase().split(",")[0].trim()) 
                      ? prodName : brand.split(",")[0].trim() + " " + prodName;
         
-        final String variant = p.optString("quantity", "");
+        String variant = p.optString("quantity", "").trim();
+        if (variant.isEmpty()) {
+            String productQuantity = p.optString("product_quantity", "").trim();
+            String quantityUnit = p.optString("product_quantity_unit", "").trim();
+            if (!productQuantity.isEmpty() && !quantityUnit.isEmpty()) {
+                variant = productQuantity + " " + quantityUnit;
+            }
+        }
+        final String productVariant = variant;
         String catTemp = "Unsortiert";
         
         // Try to get German categories first
@@ -83,15 +92,15 @@ public class OpenFoodFactsApi {
             ImageStorageUtils.downloadAndSaveImage(context, remoteImg, barcode, new ImageStorageUtils.ImageSaveCallback() {
                 @Override public void onSaved(String local) { 
                     Log.d(TAG, "Image saved locally: " + local);
-                    callback.onSuccess(name, variant, category, local); 
+                    callback.onSuccess(name, productVariant, category, local);
                 }
                 @Override public void onError() { 
                     Log.w(TAG, "Failed to save image locally, using remote URL");
-                    callback.onSuccess(name, variant, category, remoteImg); 
+                    callback.onSuccess(name, productVariant, category, remoteImg);
                 }
             });
         } else {
-            callback.onSuccess(name, variant, category, "");
+            callback.onSuccess(name, productVariant, category, "");
         }
     }
 }

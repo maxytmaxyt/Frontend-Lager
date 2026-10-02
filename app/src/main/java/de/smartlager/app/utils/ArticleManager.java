@@ -9,6 +9,7 @@ import de.smartlager.app.ui.models.MhdEntry;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -52,8 +53,8 @@ public class ArticleManager {
 
                 Article existingArt = null;
                 for (Article a : data.articles) {
-                    if ((a.barcode != null && !a.barcode.isEmpty() && a.barcode.equalsIgnoreCase(barcode)) ||
-                        (a.name != null && a.name.equalsIgnoreCase(name))) {
+                    if (barcodeMatches(a.barcode, barcode) || hasBarcode(a, barcode) ||
+                        normalizeProductName(a.name).equals(normalizeProductName(name))) {
                         existingArt = a;
                         break;
                     }
@@ -67,10 +68,10 @@ public class ArticleManager {
                     }
                     existingArt.menge += addQty;
                     if (existingArt.mhdEntries == null) existingArt.mhdEntries = new ArrayList<>();
-                    existingArt.mhdEntries.add(new MhdEntry(existingArt.mhdEntries.size() + 1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", addQty, lagerort));
+                    existingArt.mhdEntries.add(new MhdEntry(existingArt.mhdEntries.size() + 1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", addQty, lagerort, barcode));
                 } else {
                     List<MhdEntry> mhdList = new ArrayList<>();
-                    mhdList.add(new MhdEntry(1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", addQty, lagerort));
+                    mhdList.add(new MhdEntry(1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", addQty, lagerort, barcode));
                     Article newArt = new Article(System.currentTimeMillis(), name, category != null && !category.isEmpty() ? category : "Unsortiert", imageUrl, addQty, null, false, new ArrayList<>());
                     newArt.barcode = barcode;
                     newArt.mhdEntries = mhdList;
@@ -109,6 +110,30 @@ public class ArticleManager {
                 mainHandler.post(() -> callback.onError("Fehler beim Speichern: " + e.getMessage()));
             }
         });
+    }
+
+    private static boolean hasBarcode(Article article, String barcode) {
+        if (article.mhdEntries == null) return false;
+        for (MhdEntry entry : article.mhdEntries) {
+            if (barcodeMatches(entry.barcode, barcode)) return true;
+        }
+        return false;
+    }
+
+    private static boolean barcodeMatches(String first, String second) {
+        if (first == null || second == null) return false;
+        String a = first.trim().replaceAll("[\\s-]", "");
+        String b = second.trim().replaceAll("[\\s-]", "");
+        return a.equalsIgnoreCase(b) ||
+            (a.length() == 13 && a.charAt(0) == '0' && a.substring(1).equals(b)) ||
+            (b.length() == 13 && b.charAt(0) == '0' && b.substring(1).equals(a));
+    }
+
+    private static String normalizeProductName(String name) {
+        if (name == null) return "";
+        return name.toLowerCase(Locale.ROOT)
+            .replaceAll("(?i)\\b\\d+(?:[.,]\\d+)?\\s*(?:kg|g|mg|ml|l|cl)\\b", " ")
+            .replaceAll("[^\\p{L}\\p{N}]+", " ").trim().replaceAll("\\s+", " ");
     }
 }
 

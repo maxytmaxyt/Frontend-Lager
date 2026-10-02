@@ -8,6 +8,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ArrayAdapter;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.inputmethod.EditorInfo;
@@ -40,6 +41,7 @@ public class ScanDialogManager {
     private AlertDialog dialog;
     private EditText etBuffer;
     private EditText etQuantity;
+    private com.google.android.material.textfield.MaterialAutoCompleteTextView etStockLocation;
     private TextView tvStatus, tvCount, tvDialogArticleName, tvDialogCurrentStock;
     private ImageView ivDialogImage;
     private android.widget.ImageButton btnToggleKeyboard;
@@ -56,11 +58,12 @@ public class ScanDialogManager {
     }
 
     public void startMode(ActionMode mode) {
-        this.mode = mode; activeBarcode = null; activeQty = 0; activeCurrentStock = 0; isJustCreated = false; massScanMap.clear();
+        this.mode = mode; activeBarcode = null; activeQty = 0; activeCurrentStock = 0; activeLagerort = null; isJustCreated = false; massScanMap.clear();
         View v = activity.getLayoutInflater().inflate(R.layout.dialog_scan, null);
         tvStatus = v.findViewById(R.id.tvScanStatus);
         etBuffer = v.findViewById(R.id.etScanBuffer);
         etQuantity = v.findViewById(R.id.etQuantity);
+        etStockLocation = v.findViewById(R.id.etStockLocation);
         tvDialogArticleName = v.findViewById(R.id.tvDialogArticleName);
         tvDialogCurrentStock = v.findViewById(R.id.tvDialogCurrentStock);
         ivDialogImage = v.findViewById(R.id.ivDialogImage);
@@ -112,6 +115,20 @@ public class ScanDialogManager {
             }
             @Override public void afterTextChanged(Editable s) {}
         });
+        etStockLocation.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                activeLagerort = s.toString().trim();
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+        etStockLocation.setOnClickListener(view -> etStockLocation.showDropDown());
+        PostgresRepository.fetchLagerortNames(new PostgresRepository.Callback<List<String>>() {
+            @Override public void onResult(List<String> names) {
+                etStockLocation.setAdapter(new ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, names));
+            }
+            @Override public void onError(String message) {}
+        });
         v.findViewById(R.id.btnDecrement).setOnClickListener(view -> setQuantity(activeQty - 1));
         v.findViewById(R.id.btnIncrement).setOnClickListener(view -> setQuantity(activeQty + 1));
         dialog.show();
@@ -147,6 +164,7 @@ public class ScanDialogManager {
             @Override public void onResult(String lagerortName) {
                 if (lagerortName != null) {
                     activeLagerort = lagerortName;
+                    if (etStockLocation != null) etStockLocation.setText(lagerortName, false);
                     Toast.makeText(activity, "Lagerort gesetzt: " + activeLagerort, Toast.LENGTH_SHORT).show();
                     updateBatchUI();
                 } else {
@@ -247,6 +265,7 @@ public class ScanDialogManager {
             } else if (!activeInternal) {
                 showCreateFlow();
             } else {
+                activeLagerort = etStockLocation.getText().toString().trim();
                 startOcr(); dialog.dismiss();
             }
         });
@@ -317,7 +336,7 @@ public class ScanDialogManager {
 
         BackendApi.executeMovement(activity,
             mode == ActionMode.REMOVE ? ActionMode.REMOVE : ActionMode.ADD,
-            activeBarcode, activeQty, mhd, activeLagerort,
+            activeBarcode, activeQty, mhd, activeLagerort, activeVar,
             new BackendApi.ApiCallback() {
                 @Override public void onSuccess(String r) { activity.runOnUiThread(() -> Toast.makeText(activity, "Erfolg!", Toast.LENGTH_SHORT).show()); }
                 @Override public void onError(String m)   { activity.runOnUiThread(() -> Toast.makeText(activity, "Buchungsfehler: " + m, Toast.LENGTH_LONG).show()); }

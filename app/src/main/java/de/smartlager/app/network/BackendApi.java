@@ -24,10 +24,14 @@ public class BackendApi {
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     public static void executeMovement(final Context context, final ActionMode mode, final String barcode, final int qty, final String mhd, final String lagerort, final ApiCallback callback) {
+        executeMovement(context, mode, barcode, qty, mhd, lagerort, "Standard", callback);
+    }
+
+    public static void executeMovement(final Context context, final ActionMode mode, final String barcode, final int qty, final String mhd, final String lagerort, final String variant, final ApiCallback callback) {
         if (mode == ActionMode.REMOVE) {
             removeStock(context, barcode, qty, callback);
         } else {
-            addStock(context, barcode, qty, mhd, lagerort, callback);
+            addStock(context, barcode, qty, mhd, lagerort, variant, callback);
         }
     }
 
@@ -41,12 +45,24 @@ public class BackendApi {
         }
         if (a.mhdEntries != null) {
             for (MhdEntry m : a.mhdEntries) {
+                if (barcodeMatches(m.barcode, barcode)) {
+                    return true;
+                }
                 if (m.variant != null && m.variant.equalsIgnoreCase(barcode)) {
                     return true;
                 }
             }
         }
         return false;
+    }
+
+    private static boolean barcodeMatches(String first, String second) {
+        if (first == null || second == null) return false;
+        String a = first.trim().replaceAll("[\\s-]", "");
+        String b = second.trim().replaceAll("[\\s-]", "");
+        return a.equalsIgnoreCase(b) ||
+            (a.length() == 13 && a.charAt(0) == '0' && a.substring(1).equals(b)) ||
+            (b.length() == 13 && b.charAt(0) == '0' && b.substring(1).equals(a));
     }
 
     public static void updateLatestMhd(final Context context, final String barcode, final String mhd, final ApiCallback callback) {
@@ -74,7 +90,7 @@ public class BackendApi {
         });
     }
 
-    private static void addStock(Context context, String barcode, int qty, String mhd, String lagerort, ApiCallback callback) {
+    private static void addStock(Context context, String barcode, int qty, String mhd, String lagerort, String variant, ApiCallback callback) {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
@@ -88,7 +104,7 @@ public class BackendApi {
                         }
                         a.menge += qty;
                         if (a.mhdEntries == null) a.mhdEntries = new ArrayList<>();
-                        a.mhdEntries.add(new MhdEntry(a.mhdEntries.size() + 1, "Standard", mhd != null ? mhd : "2025-12-31", qty, lagerort));
+                        a.mhdEntries.add(new MhdEntry(a.mhdEntries.size() + 1, variant != null && !variant.trim().isEmpty() ? variant : "Standard", mhd != null ? mhd : "2025-12-31", qty, lagerort, barcode));
                         found = true;
                         LagerFileManager.logAction(ctx, "Bestand zugefügt", a.name + " (+" + qty + ")");
                         break;
@@ -97,7 +113,7 @@ public class BackendApi {
 
                 if (!found) {
                     List<MhdEntry> mhdList = new ArrayList<>();
-                    mhdList.add(new MhdEntry(1, "Standard", mhd != null ? mhd : "2025-12-31", qty, lagerort));
+                    mhdList.add(new MhdEntry(1, variant != null && !variant.trim().isEmpty() ? variant : "Standard", mhd != null ? mhd : "2025-12-31", qty, lagerort, barcode));
                     Article newArt = new Article(System.currentTimeMillis(), "Artikel " + barcode, "Unsortiert", "", qty, null, false, new ArrayList<>());
                     newArt.barcode = barcode;
                     newArt.mhdEntries = mhdList;
