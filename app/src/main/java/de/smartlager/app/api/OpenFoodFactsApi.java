@@ -3,6 +3,7 @@ package de.smartlager.app.api;
 import android.content.Context;
 import android.util.Log;
 import de.smartlager.app.config.LagerConfig;
+import de.smartlager.app.data.LagerFileManager;
 import de.smartlager.app.network.NetworkClient;
 import de.smartlager.app.utils.ImageStorageUtils;
 import de.smartlager.app.utils.ProductCategory;
@@ -94,7 +95,9 @@ public class OpenFoodFactsApi {
                 categoryTags[index] = hierarchy.optString(index, "");
             }
         }
-        final String category = ProductCategory.normalize(catTemp, name, categoryTags);
+        LagerFileManager.LagerData localData = LagerFileManager.loadData(context.getApplicationContext());
+        final String category = ProductCategory.suggest(catTemp, name, java.util.Arrays.asList(categoryTags),
+            localData.articles, localData.categories);
         Log.d(TAG, "Final parsed Category: " + category);
 
         final String remoteImg = p.optString("image_front_url", p.optString("image_small_url", ""));

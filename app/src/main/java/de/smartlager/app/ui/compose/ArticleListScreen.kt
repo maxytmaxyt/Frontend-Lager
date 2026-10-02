@@ -96,7 +96,7 @@ fun ArticleListScreen(
                 val filtered = articles.filter { 
                     (it.name?.contains(searchQuery, ignoreCase = true) ?: false) || 
                     (it.category?.contains(searchQuery, ignoreCase = true) ?: false) ||
-                    ProductCategory.normalize(it.category, it.name).contains(searchQuery, ignoreCase = true)
+                    ProductCategory.display(it.category).contains(searchQuery, ignoreCase = true)
                 }
 
                 if (filtered.isEmpty()) {
@@ -114,7 +114,7 @@ fun ArticleListScreen(
                         )
                     }
                 } else {
-                    val grouped = filtered.groupBy { ProductCategory.normalize(it.category, it.name) }
+                    val grouped = filtered.groupBy { ProductCategory.display(it.category) }
 
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),

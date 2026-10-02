@@ -50,7 +50,10 @@ public class ArticleManager {
             try {
                 Context ctx = context.getApplicationContext();
                 LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
-                String normalizedCategory = ProductCategory.normalize(category, name);
+                boolean categoryMissing = category == null || category.trim().isEmpty() || category.equalsIgnoreCase("Unsortiert");
+                String normalizedCategory = categoryMissing
+                    ? ProductCategory.suggest(category, name, java.util.Collections.emptyList(), data.articles, data.categories)
+                    : ProductCategory.display(category);
 
                 Article existingArt = null;
                 for (Article a : data.articles) {
@@ -64,7 +67,7 @@ public class ArticleManager {
                 int addQty = qty > 0 ? qty : 1;
 
                 if (existingArt != null) {
-                    existingArt.category = ProductCategory.normalize(existingArt.category, existingArt.name);
+                    existingArt.category = ProductCategory.display(existingArt.category);
                     if (existingArt.barcode == null || existingArt.barcode.isEmpty()) {
                         existingArt.barcode = barcode;
                     }

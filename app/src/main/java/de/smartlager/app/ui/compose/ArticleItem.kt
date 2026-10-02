@@ -71,7 +71,7 @@ fun ArticleItem(article: Article) {
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = ProductCategory.normalize(article.category, article.name),
+                        text = ProductCategory.display(article.category),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

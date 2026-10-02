@@ -1,6 +1,11 @@
 package de.smartlager.app.utils;
 
+import de.smartlager.app.ui.models.Article;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 public final class ProductCategory {
     private ProductCategory() {}
@@ -24,7 +29,7 @@ public final class ProductCategory {
             combined.contains("fusilli") || combined.contains("rigatoni") || combined.contains("penne")) {
             return "Nudeln";
         }
-        if (containsAny(combined, "sweet snack", "snack", "chocolate", "candy", "confectionery", "sweets", "chips", "crisps")) {
+        if (containsAny(combined, "sweet snack", "snack", "chocolate", "candy", "confectionery", "sweets", "süßigkeit", "suessigkeit", "süßware", "suessware", "chips", "crisps")) {
             return "Süßigkeiten & Snacks";
         }
         if (containsAny(combined, "beverage", "drink", "juice", "soda", "water", "getränk")) return "Getränke";
@@ -35,6 +40,86 @@ public final class ProductCategory {
         if (containsAny(combined, "clothing", "apparel", "textile", "kleidung")) return "Kleidung & Textilien";
         if (containsAny(combined, "food", "foods", "lebensmittel")) return "Lebensmittel (Grundnahrungsmittel)";
         return category == null || category.trim().isEmpty() ? "Unsortiert" : category.trim();
+    }
+
+    public static String suggest(String category, String productName, List<String> taxonomyTags,
+                                 List<Article> existingArticles, List<String> existingCategories) {
+        String normalizedName = normalizeProductName(productName);
+        String normalizedCategory = normalize(category, "", taxonomyTags == null
+            ? new String[0] : taxonomyTags.toArray(new String[0]));
+
+        if (existingArticles != null && !normalizedName.isEmpty()) {
+            for (Article article : existingArticles) {
+                if (normalizeProductName(article.name).equals(normalizedName) && isUsable(article.category)) {
+                    return article.category.trim();
+                }
+            }
+        }
+
+        Set<String> candidates = new LinkedHashSet<>();
+        if (existingCategories != null) {
+            for (String existing : existingCategories) {
+                if (isUsable(existing)) candidates.add(existing.trim());
+            }
+        }
+        if (existingArticles != null) {
+            for (Article article : existingArticles) {
+                if (article != null && isUsable(article.category)) candidates.add(article.category.trim());
+            }
+        }
+
+        for (String candidate : candidates) {
+            if (normalize(candidate, "").equalsIgnoreCase(normalizedCategory)) return candidate;
+        }
+
+        String bestCategory = null;
+        double bestScore = 0.55;
+        double secondBestScore = 0;
+        if (existingArticles != null && !normalizedName.isEmpty()) {
+            for (Article article : existingArticles) {
+                if (article == null || !isUsable(article.category)) continue;
+                double score = tokenSimilarity(normalizedName, normalizeProductName(article.name));
+                if (score > bestScore) {
+                    secondBestScore = bestScore;
+                    bestScore = score;
+                    bestCategory = article.category.trim();
+                } else if (score > secondBestScore) {
+                    secondBestScore = score;
+                }
+            }
+        }
+        if (bestCategory != null && (secondBestScore == 0 || bestScore - secondBestScore >= 0.15)) {
+            return bestCategory;
+        }
+
+        return normalize(category, productName, taxonomyTags == null
+            ? new String[0] : taxonomyTags.toArray(new String[0]));
+    }
+
+    public static String display(String category) {
+        return normalize(category, "");
+    }
+
+    private static boolean isUsable(String category) {
+        return category != null && !category.trim().isEmpty() && !category.equalsIgnoreCase("Unsortiert");
+    }
+
+    private static String normalizeProductName(String name) {
+        if (name == null) return "";
+        return name.toLowerCase(Locale.ROOT)
+            .replaceAll("\\b\\d+(?:[.,]\\d+)?\\s*(?:kg|g|mg|ml|l|cl)\\b", " ")
+            .replaceAll("[^\\p{L}\\p{N}]+", " ").trim().replaceAll("\\s+", " ");
+    }
+
+    private static double tokenSimilarity(String first, String second) {
+        if (first.isEmpty() || second.isEmpty()) return 0;
+        Set<String> firstTokens = new LinkedHashSet<>(Arrays.asList(first.split(" ")));
+        Set<String> secondTokens = new LinkedHashSet<>(Arrays.asList(second.split(" ")));
+        Set<String> intersection = new LinkedHashSet<>(firstTokens);
+        intersection.retainAll(secondTokens);
+        Set<String> union = new LinkedHashSet<>(firstTokens);
+        union.addAll(secondTokens);
+        return union.isEmpty() ? 0 : (double) intersection.size() / union.size();
     }
 
     private static boolean containsAny(String value, String... terms) {
