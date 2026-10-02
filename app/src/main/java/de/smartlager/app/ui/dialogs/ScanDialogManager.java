@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -13,7 +14,9 @@ import android.view.inputmethod.EditorInfo;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import com.bumptech.glide.Glide;
 import de.smartlager.app.R;
+import de.smartlager.app.config.LagerConfig;
 import de.smartlager.app.api.ProductLookup;
 import de.smartlager.app.core.ActionMode;
 import de.smartlager.app.data.PostgresRepository;
@@ -37,7 +40,8 @@ public class ScanDialogManager {
     private AlertDialog dialog;
     private EditText etBuffer;
     private EditText etQuantity;
-    private TextView tvStatus, tvCount;
+    private TextView tvStatus, tvCount, tvDialogArticleName, tvDialogCurrentStock;
+    private ImageView ivDialogImage;
     private android.widget.ImageButton btnToggleKeyboard;
     private String activeBarcode, activeName, activeVar, activeCat, activeImg, activeLagerort;
     private int activeQty, activeCurrentStock;
@@ -57,6 +61,9 @@ public class ScanDialogManager {
         tvStatus = v.findViewById(R.id.tvScanStatus);
         etBuffer = v.findViewById(R.id.etScanBuffer);
         etQuantity = v.findViewById(R.id.etQuantity);
+        tvDialogArticleName = v.findViewById(R.id.tvDialogArticleName);
+        tvDialogCurrentStock = v.findViewById(R.id.tvDialogCurrentStock);
+        ivDialogImage = v.findViewById(R.id.ivDialogImage);
         tvCount  = v.findViewById(R.id.tvScanCount);
         btnToggleKeyboard = v.findViewById(R.id.btnToggleKeyboard);
 
@@ -157,6 +164,8 @@ public class ScanDialogManager {
         }
         if (activeBarcode == null || !activeBarcode.equals(barcode)) {
             activeBarcode = barcode; activeQty = 1; isJustCreated = false;
+            activeName = null; activeVar = ""; activeCat = "Unsortiert"; activeImg = "";
+            activeCurrentStock = 0; activeInternal = false;
             setQuantity(activeQty);
             lookupAndRefresh(barcode);
         } else {
@@ -168,15 +177,17 @@ public class ScanDialogManager {
         if (tvStatus != null) tvStatus.setText("Suche läuft: " + barcode + "...");
         ProductLookup.lookup(activity, barcode, new ProductLookup.LookupCallback() {
             @Override public void onSuccess(String n, String v, String c, String i, int s, boolean in) {
-                activeName = n; activeVar = v; activeCat = c; activeImg = i;
-                activeCurrentStock = s; activeInternal = in;
                 activity.runOnUiThread(() -> {
+                    if (!barcode.equals(activeBarcode) || dialog == null) return;
+                    activeName = n; activeVar = v; activeCat = c; activeImg = i;
+                    activeCurrentStock = s; activeInternal = in;
                     updateBatchUI();
                     if (!in && mode != ActionMode.MASS_CREATE) showCreateFlow();
                 });
             }
             @Override public void onNotFound() {
                 activity.runOnUiThread(() -> {
+                    if (!barcode.equals(activeBarcode) || dialog == null) return;
                     activeName = "Unbekannter Artikel"; activeVar = ""; activeCat = "Unsortiert";
                     activeImg = ""; activeCurrentStock = 0; activeInternal = false;
                     if (tvStatus != null) tvStatus.setText("Nicht gefunden: " + barcode + "\n(Klicke Bestätigen zum manuellen Anlegen)");
@@ -185,6 +196,7 @@ public class ScanDialogManager {
             }
             @Override public void onError(String m) {
                 activity.runOnUiThread(() -> {
+                    if (!barcode.equals(activeBarcode) || dialog == null) return;
                     activeName = "Unbekannter Artikel"; activeVar = ""; activeCat = "Unsortiert";
                     activeImg = ""; activeCurrentStock = 0; activeInternal = false;
                     if (tvStatus != null) tvStatus.setText("Offline / Nicht gefunden: " + barcode + "\n(Klicke Bestätigen zum manuellen Anlegen)");
@@ -206,7 +218,23 @@ public class ScanDialogManager {
             else sb.append("\nAktueller Bestand: ").append(activeCurrentStock).append("\nNeue Buchung: ").append(activeQty);
         }
         tvStatus.setText(sb.toString());
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText(activity.getString(R.string.btn_confirm) + " (" + activeQty + ")");
+        tvDialogArticleName.setText(activeBarcode == null ? "—" : activeName == null ? "Artikel wird gesucht..." : activeName);
+        tvDialogCurrentStock.setText(activeBarcode == null ? "Aktueller Bestand: —" : activeInternal
+            ? "Aktueller Bestand: " + activeCurrentStock : "Noch nicht im Bestand");
+        ivDialogImage.clearColorFilter();
+        if (activeImg != null && !activeImg.isEmpty()) {
+            Object image = activeImg;
+            if (activeImg.startsWith("/")) {
+                java.io.File imageFile = new java.io.File(activeImg);
+                image = imageFile.exists() ? imageFile : LagerConfig.BASE_URL.replaceAll("/$", "") + activeImg;
+            }
+            Glide.with(activity).load(image).placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_report_image).centerInside().into(ivDialogImage);
+        } else {
+            Glide.with(activity).clear(ivDialogImage);
+            ivDialogImage.setImageResource(android.R.drawable.ic_menu_gallery);
+        }
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("Buchen (" + activeQty + ")");
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (activeBarcode == null) return;
             if (activeQty < 1) {

@@ -253,32 +253,4 @@
             android:inputType="date" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Action-Buttons -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDialogCancel"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:text="Abbrechen"
-            app:cornerRadius="12dp"
-            app:strokeColor="@color/divider" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDialogConfirm"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_weight="2"
-            android:text="Buchen"
-            android:textStyle="bold"
-            app:backgroundTint="@color/primary"
-            app:cornerRadius="12dp" />
-    </LinearLayout>
-
 </LinearLayout>
