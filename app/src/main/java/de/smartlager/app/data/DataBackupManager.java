@@ -1,7 +1,6 @@
 package de.smartlager.app.data;
 
 import android.content.Context;
-import android.os.Build;
 import android.os.Environment;
 import android.util.Log;
 
@@ -15,13 +14,10 @@ import java.io.OutputStream;
 /**
  * Sichert die .lager-Datei automatisch auf den externen Speicher.
  *
- * Speicherort:
- *  - API <= 29: /sdcard/Documents/SmartLager/app_data_backup.lager  (braucht WRITE_EXTERNAL_STORAGE)
- *  - API >= 30: /sdcard/Android/data/de.smartlager.app/files/SmartLager/app_data_backup.lager
- *               (kein Permission nötig, überlebt Neuinstallation da außerhalb von filesDir)
- *
- * Die Datei überlebt eine Neuinstallation – "Uninstall + Install" aus Android Studio löscht nur
- * context.getFilesDir() (interner Speicher), NICHT getExternalFilesDir().
+ * Speicherort: /sdcard/Android/data/de.smartlager.app/files/SmartLager/app_data_backup.lager
+ * → getExternalFilesDir() braucht KEINE extra Permission (auf allen API-Levels ab 19).
+ * → Wird bei Neuinstallation NICHT gelöscht (nur "Uninstall + Daten löschen" würde es entfernen).
+ * → Android Studio deployt mit "pm install -r" = kein Datenlöschen, aber sicherheitshalber trotzdem.
  *
  * Ablauf:
  *  1. App-Start → tryRestore(): interner Speicher leer & Backup vorhanden → wiederherstellen.
@@ -74,25 +70,16 @@ public class DataBackupManager {
 
     /**
      * Gibt den Backup-Pfad zurück.
-     * API >= 30: getExternalFilesDir – kein Permission nötig, überlebt aber Neuinstallation.
-     * API <  30: öffentliches Documents-Verzeichnis (braucht WRITE_EXTERNAL_STORAGE, ist im Manifest).
+     * Nutzt getExternalFilesDir() – kein Permission nötig, funktioniert auf Android 9+ (API 28+).
+     * Pfad: /sdcard/Android/data/de.smartlager.app/files/SmartLager/app_data_backup.lager
      */
     private static File getBackupFile(Context context) {
         if (!Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState())) {
             Log.w(TAG, "Externer Speicher nicht verfügbar");
             return null;
         }
-
-        File baseDir;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // API 30+: App-spezifischer externer Ordner, kein Permission nötig
-            // Pfad: /sdcard/Android/data/<package>/files/SmartLager/
-            baseDir = context.getExternalFilesDir(null);
-        } else {
-            // API < 30: Öffentliche Documents-Mappe
-            baseDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS);
-        }
-
+        // Kein Permission nötig auf allen API-Levels
+        File baseDir = context.getExternalFilesDir(null);
         if (baseDir == null) return null;
         return new File(new File(baseDir, BACKUP_DIR), BACKUP_FILE);
     }
