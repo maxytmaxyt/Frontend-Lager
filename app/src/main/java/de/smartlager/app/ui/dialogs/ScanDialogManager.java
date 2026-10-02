@@ -21,6 +21,7 @@ import de.smartlager.app.config.LagerConfig;
 import de.smartlager.app.api.ProductLookup;
 import de.smartlager.app.core.ActionMode;
 import de.smartlager.app.data.repository.LagerRepository;
+import de.smartlager.app.data.storage.ScanSettingsStore;
 import de.smartlager.app.data.repository.InventoryRepository;
 import de.smartlager.app.ui.ScannerActivity;
 import de.smartlager.app.data.repository.ArticleCreator;
@@ -133,6 +134,19 @@ public class ScanDialogManager {
         v.findViewById(R.id.btnIncrement).setOnClickListener(view -> setQuantity(activeQty + 1));
         dialog.show();
         etBuffer.requestFocus();
+        if (mode != ActionMode.MASS_CREATE) {
+            ScanSettingsStore.load(activity, new ScanSettingsStore.LoadCallback() {
+                @Override public void onLoaded(int defaultQuantity, String defaultLocation) {
+                    if (dialog == null || !dialog.isShowing() || activeBarcode != null) return;
+                    if ("1".contentEquals(etQuantity.getText()) && defaultQuantity != 1) {
+                        setQuantity(defaultQuantity);
+                    }
+                    if (etStockLocation.getText().toString().trim().isEmpty() && !defaultLocation.isEmpty()) {
+                        etStockLocation.setText(defaultLocation, false);
+                    }
+                }
+            });
+        }
     }
 
     private void submitScanBuffer() {
@@ -258,6 +272,10 @@ public class ScanDialogManager {
             if (activeQty < 1) {
                 Toast.makeText(activity, "Menge muss mindestens 1 sein", Toast.LENGTH_SHORT).show();
                 return;
+            }
+            if (mode != ActionMode.REMOVE) {
+                activeLagerort = etStockLocation.getText().toString().trim();
+                ScanSettingsStore.save(activity, activeQty, activeLagerort);
             }
             if (mode == ActionMode.REMOVE) {
                 if (activeInternal) { executeFinalRequest(null); dialog.dismiss(); }
@@ -394,6 +412,7 @@ public class ScanDialogManager {
                 activeLagerort = etOrt.getText().toString().trim();
                 if (activeName.isEmpty()) { Toast.makeText(activity, "Name erforderlich", Toast.LENGTH_SHORT).show(); return; }
                 int qtyToCreate = activeQty > 0 ? activeQty : 1;
+                ScanSettingsStore.save(activity, qtyToCreate, activeLagerort);
                 ArticleCreator.createComplete(activity, activeBarcode, activeName, activeVar, activeCat, activeImg, activeLagerort, qtyToCreate,
                     new ArticleCreator.ArticleCallback() {
                         @Override public void onSuccess(String m) {
