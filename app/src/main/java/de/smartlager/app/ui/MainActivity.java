@@ -13,8 +13,10 @@ import android.widget.TextView;
 import de.smartlager.app.R;
 import de.smartlager.app.core.ActionMode;
 import de.smartlager.app.data.storage.LagerFileStore;
+import de.smartlager.app.model.LagerData;
 import de.smartlager.app.service.LagerService;
 import de.smartlager.app.model.Article;
+import de.smartlager.app.ui.dialogs.ArticleDialogHelper;
 import de.smartlager.app.utils.KioskManager;
 import de.smartlager.app.ui.dialogs.ScanDialogManager;
 import java.util.concurrent.Executors;
@@ -57,6 +59,12 @@ public class MainActivity extends AppCompatActivity {
         setupCardButton(R.id.btnRemoveStock, ActionMode.REMOVE);
         setupCardButton(R.id.btnCreateArticle, ActionMode.CREATE);
 
+        View btnAddManual = findViewById(R.id.btnAddManual);
+        if (btnAddManual != null) {
+            btnAddManual.setOnClickListener(v ->
+                ArticleDialogHelper.showAddManualArticleDialog(this, this::updateStats));
+        }
+
         findViewById(R.id.btnViewArticles).setOnClickListener(v ->
             startActivity(new Intent(this, ArticleListActivity.class)));
 
@@ -89,7 +97,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void updateStats() {
         Executors.newSingleThreadExecutor().execute(() -> {
-            LagerFileStore.LagerData data = LagerFileStore.loadData(this);
+            LagerData data = LagerFileStore.loadData(this);
             int artikelCount = data.articles.size();
             int bestandCount = 0;
             for (Article a : data.articles) bestandCount += a.menge;

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "de.smartlager.app-mergeDebugResources-64:/values-be/values-be.xml",
+            "outputFile": "de.smartlager.app-mergeDebugResources-81:/values-be/values-be.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\1f45c3a5399665cdd861638411c6f5e6\\transformed\\jetified-ui-release\\res\\values-be\\values-be.xml",
@@ -125,7 +125,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\9370e0982505be73337ce3f4beec3c8a\\transformed\\core-1.13.1\\res\\values-be\\values-be.xml",
+                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\46e87b15dab8a7c9834b24209ff55dbd\\transformed\\core-1.15.0\\res\\values-be\\values-be.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",

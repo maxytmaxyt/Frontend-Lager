@@ -5,8 +5,15 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import de.smartlager.app.data.storage.LagerFileStore;
+import de.smartlager.app.data.storage.OpenFoodFactsDbHelper;
 import de.smartlager.app.model.Article;
+import de.smartlager.app.model.LagerData;
 import de.smartlager.app.model.MhdEntry;
+import de.smartlager.app.model.OffProduct;
+import de.smartlager.app.utils.ProductCategory;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class ProductLookup {
     private static final String TAG = "ProductLookup";
@@ -18,100 +25,102 @@ public class ProductLookup {
     }
 
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private static final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     public static void lookup(final Context context, final String barcode, final LookupCallback callback) {
         Log.d(TAG, "Starting lookup for barcode: " + barcode);
-        try {
-            Context ctx = context.getApplicationContext();
-            LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
+        executor.execute(() -> {
+            try {
+                Context ctx = context.getApplicationContext();
+                LagerData data = LagerFileStore.loadData(ctx);
 
-            // Search local .lager data for matching article or barcode
-            Article matchedArticle = null;
-            String matchedVariant = "";
-            int matchedStock = 0;
+                // Search local .lager data for matching article or barcode
+                Article matchedArticle = null;
+                String matchedVariant = "";
+                int matchedStock = 0;
 
-            for (Article a : data.articles) {
-                if (a.mhdEntries != null) {
-                    for (MhdEntry m : a.mhdEntries) {
-                        if (barcodeMatches(m.barcode, barcode)) {
-                            matchedArticle = a;
-                            matchedVariant = m.variant;
-                            matchedStock = a.menge;
-                            break;
+                for (Article a : data.articles) {
+                    if (a.mhdEntries != null) {
+                        for (MhdEntry m : a.mhdEntries) {
+                            if (barcodeMatches(m.barcode, barcode)) {
+                                matchedArticle = a;
+                                matchedVariant = m.variant;
+                                matchedStock = a.menge;
+                                break;
+                            }
+                        }
+                        if (matchedArticle != null) break;
+                    }
+
+                    // Check if barcode matches article barcode, name, ID, or variant
+                    if (barcodeMatches(a.barcode, barcode) ||
+                        (a.name != null && (a.name.equalsIgnoreCase(barcode) || String.valueOf(a.id).equals(barcode)))) {
+                        matchedArticle = a;
+                        matchedStock = a.menge;
+                        if (a.mhdEntries != null) {
+                            for (MhdEntry entry : a.mhdEntries) {
+                                String variant = entry.variant;
+                                if (variant != null && !variant.trim().isEmpty() && !variant.equalsIgnoreCase("Standard")) {
+                                    matchedVariant = variant;
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                    }
+                    if (a.mhdEntries != null) {
+                        for (MhdEntry m : a.mhdEntries) {
+                            if (m.variant != null && m.variant.equalsIgnoreCase(barcode)) {
+                                matchedArticle = a;
+                                matchedVariant = m.variant;
+                                matchedStock = a.menge;
+                                break;
+                            }
                         }
                     }
                     if (matchedArticle != null) break;
                 }
 
-                // Check if barcode matches article barcode, name, ID, or variant
-                if (barcodeMatches(a.barcode, barcode) ||
-                    (a.name != null && (a.name.equalsIgnoreCase(barcode) || String.valueOf(a.id).equals(barcode)))) {
-                    matchedArticle = a;
-                    matchedStock = a.menge;
-                    if (a.mhdEntries != null) {
-                        for (MhdEntry entry : a.mhdEntries) {
-                            String variant = entry.variant;
-                            if (variant != null && !variant.trim().isEmpty() && !variant.equalsIgnoreCase("Standard")) {
-                                matchedVariant = variant;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                }
-                if (a.mhdEntries != null) {
-                    for (MhdEntry m : a.mhdEntries) {
-                        if (m.variant != null && m.variant.equalsIgnoreCase(barcode)) {
-                            matchedArticle = a;
-                            matchedVariant = m.variant;
-                            matchedStock = a.menge;
-                            break;
-                        }
-                    }
-                }
-                if (matchedArticle != null) break;
-            }
+                if (matchedArticle != null) {
+                    Log.d(TAG, "Internal match found for barcode " + barcode + ": " + matchedArticle.name);
+                    final String name = matchedArticle.name;
+                    final String cat = matchedArticle.category;
+                    final String img = matchedArticle.imageUrl;
+                    final int stock = matchedStock;
+                    final String var = matchedVariant;
 
-            if (matchedArticle != null) {
-                Log.d(TAG, "Internal match found for barcode " + barcode + ": " + matchedArticle.name);
-                final String name = matchedArticle.name;
-                final String cat = matchedArticle.category;
-                final String img = matchedArticle.imageUrl;
-                final int stock = matchedStock;
-                final String var = matchedVariant;
-                if (var == null || var.trim().isEmpty() || var.equalsIgnoreCase("Standard")) {
-                    OpenFoodFactsApi.fetchProduct(context, barcode, new OpenFoodFactsApi.OffCallback() {
-                        @Override public void onSuccess(String remoteName, String remoteVariant, String remoteCategory, String remoteImage) {
-                            String resolvedVariant = remoteVariant == null || remoteVariant.trim().isEmpty() ? var : remoteVariant;
-                            String resolvedImage = img == null || img.isEmpty() ? remoteImage : img;
-                            mainHandler.post(() -> callback.onSuccess(name, resolvedVariant, cat, resolvedImage, stock, true));
-                        }
-                        @Override public void onError() {
-                            mainHandler.post(() -> callback.onSuccess(name, var, cat, img, stock, true));
-                        }
-                    });
-                    return;
+                    if (var == null || var.trim().isEmpty() || var.equalsIgnoreCase("Standard")) {
+                        OffProduct offProduct = OpenFoodFactsDbHelper.findProductByBarcode(ctx, barcode);
+                        String resolvedVariant = (offProduct != null && !offProduct.weight.isEmpty()) ? offProduct.weight : var;
+                        mainHandler.post(() -> callback.onSuccess(name, resolvedVariant, cat, img, stock, true));
+                        return;
+                    }
+                    mainHandler.post(() -> callback.onSuccess(name, var, cat, img, stock, true));
+                } else {
+                    Log.d(TAG, "No internal match for barcode " + barcode + ". Searching local SQLite database openfoodfacts.db.");
+                    OffProduct offProduct = OpenFoodFactsDbHelper.findProductByBarcode(ctx, barcode);
+                    if (offProduct != null) {
+                        String name = offProduct.getDisplayName();
+                        String variant = offProduct.weight;
+                        String category = ProductCategory.suggest(
+                                offProduct.category,
+                                name,
+                                null,
+                                data.articles,
+                                data.categories
+                        );
+                        Log.d(TAG, "SQLite OFF match found for barcode " + barcode + ": " + name);
+                        mainHandler.post(() -> callback.onSuccess(name, variant, category, "", 0, false));
+                    } else {
+                        Log.w(TAG, "Barcode " + barcode + " not found in local SQLite database.");
+                        mainHandler.post(callback::onNotFound);
+                    }
                 }
-                mainHandler.post(() -> callback.onSuccess(name, var, cat, img, stock, true));
-            } else {
-                Log.d(TAG, "No internal match for barcode " + barcode + ". Falling back to OpenFoodFacts.");
-                OpenFoodFactsApi.fetchProduct(context, barcode, new OpenFoodFactsApi.OffCallback() {
-                    @Override
-                    public void onSuccess(String name, String variant, String category, String imageUrl) {
-                        Log.d(TAG, "OpenFoodFacts success for barcode " + barcode + ": " + name);
-                        callback.onSuccess(name, variant, category, imageUrl, 0, false);
-                    }
-                    @Override
-                    public void onError() {
-                        Log.w(TAG, "OpenFoodFacts failure for barcode " + barcode);
-                        callback.onNotFound();
-                    }
-                });
+            } catch (Exception e) {
+                Log.e(TAG, "Error during local lookup for barcode " + barcode, e);
+                mainHandler.post(() -> callback.onError("Lokaler Suchfehler: " + e.getMessage()));
             }
-        } catch (Exception e) {
-            Log.e(TAG, "Error during local lookup for barcode " + barcode, e);
-            mainHandler.post(() -> callback.onError("Lokaler Suchfehler: " + e.getMessage()));
-        }
+        });
     }
 
     private static boolean barcodeMatches(String storedBarcode, String scannedBarcode) {
@@ -123,4 +132,3 @@ public class ProductLookup {
             scanned.length() == 13 && scanned.charAt(0) == '0' && scanned.substring(1).equals(stored);
     }
 }
-

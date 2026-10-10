@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "de.smartlager.app-mergeDebugResources-64:/values-v24/values-v24.xml",
+            "outputFile": "de.smartlager.app-mergeDebugResources-81:/values-v24/values-v24.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\f5d801c5e631ed565a9e4c44cf4363d6\\transformed\\material-1.11.0\\res\\values-v24\\values-v24.xml",

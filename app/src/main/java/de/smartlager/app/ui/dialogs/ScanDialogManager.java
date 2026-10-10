@@ -17,7 +17,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import com.bumptech.glide.Glide;
 import de.smartlager.app.R;
-import de.smartlager.app.config.LagerConfig;
 import de.smartlager.app.api.ProductLookup;
 import de.smartlager.app.core.ActionMode;
 import de.smartlager.app.data.repository.LagerRepository;
@@ -70,6 +69,19 @@ public class ScanDialogManager {
         ivDialogImage = v.findViewById(R.id.ivDialogImage);
         tvCount  = v.findViewById(R.id.tvScanCount);
         btnToggleKeyboard = v.findViewById(R.id.btnToggleKeyboard);
+
+        View btnManualNoBarcode = v.findViewById(R.id.btnManualNoBarcode);
+        if (btnManualNoBarcode != null) {
+            btnManualNoBarcode.setOnClickListener(view -> {
+                if (dialog != null) {
+                    dialog.dismiss();
+                    dialog = null;
+                }
+                ArticleDialogHelper.showAddManualArticleDialog(activity, () ->
+                    Toast.makeText(activity, "Artikel ohne Barcode angelegt", Toast.LENGTH_SHORT).show()
+                );
+            });
+        }
 
         etBuffer.setShowSoftInputOnFocus(isSoftInputEnabled);
         if (btnToggleKeyboard != null) {
@@ -149,49 +161,39 @@ public class ScanDialogManager {
         }
     }
 
-    private void submitScanBuffer() {
-        String barcode = etBuffer.getText().toString().trim();
-        etBuffer.setText("");
-        etBuffer.requestFocus();
-        if (!barcode.isEmpty()) handleScanResult(barcode);
-    }
-
-    private void setQuantity(int quantity) {
-        if (etQuantity == null) return;
-        etQuantity.setText(String.valueOf(Math.max(1, quantity)));
-        etQuantity.setSelection(etQuantity.length());
-    }
-
-    private String getModeTitle() {
-        if (mode == ActionMode.ADD) return activity.getString(R.string.mode_add);
-        if (mode == ActionMode.REMOVE) return activity.getString(R.string.mode_remove);
-        return activity.getString(R.string.mode_create);
-    }
-
     public void handleScanResult(String barcode) {
-        if (barcode == null || barcode.isEmpty()) return;
-        View root = activity.findViewById(android.R.id.content);
-        if (root != null) root.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
-
-        // Erst prüfen ob Barcode ein Lagerort ist
-        LagerRepository.findLagerortByBarcode(barcode, new LagerRepository.Callback<String>() {
-            @Override public void onResult(String lagerortName) {
-                if (lagerortName != null) {
-                    activeLagerort = lagerortName;
-                    if (etStockLocation != null) etStockLocation.setText(lagerortName, false);
-                    Toast.makeText(activity, "Lagerort gesetzt: " + activeLagerort, Toast.LENGTH_SHORT).show();
-                    updateBatchUI();
-                } else {
-                    handleProductBarcode(barcode);
-                }
-            }
-            @Override public void onError(String msg) { handleProductBarcode(barcode); }
-        });
+        if (dialog == null || !dialog.isShowing()) startMode(ActionMode.ADD);
+        etBuffer.setText(barcode); submitScanBuffer();
     }
 
-    private void handleProductBarcode(String barcode) {
+    public boolean onKeyEvent(KeyEvent event) {
+        if (dialog == null || !dialog.isShowing()) return false;
+        if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            int keyCode = event.getKeyCode();
+            if (keyCode == KeyEvent.KEYCODE_ENTER) { submitScanBuffer(); return true; }
+            char c = (char) event.getUnicodeChar();
+            if (c >= '0' && c <= '9' || Character.isLetter(c)) keyBuffer.append(c);
+        }
+        return false;
+    }
+
+    public void dismiss() {
+        if (dialog != null && dialog.isShowing()) dialog.dismiss();
+    }
+
+    private void submitScanBuffer() {
+        String input = etBuffer.getText().toString().trim();
+        if (input.isEmpty() && keyBuffer.length() > 0) { input = keyBuffer.toString(); keyBuffer.setLength(0); }
+        if (!input.isEmpty()) processScannedBarcode(input);
+        etBuffer.setText("");
+    }
+
+    private void processScannedBarcode(String barcode) {
         if (mode == ActionMode.MASS_CREATE) {
-            massScanMap.put(barcode, massScanMap.getOrDefault(barcode, 0) + 1);
+            int current = massScanMap.getOrDefault(barcode, 0);
+            massScanMap.put(barcode, current + 1);
+            activeBarcode = barcode;
+            tvStatus.setText("Erfasst: " + barcode + " (" + (current + 1) + "x)");
             updateMassUI(); return;
         }
         if (activeBarcode == null || !activeBarcode.equals(barcode)) {
@@ -229,223 +231,117 @@ public class ScanDialogManager {
             @Override public void onError(String m) {
                 activity.runOnUiThread(() -> {
                     if (!barcode.equals(activeBarcode) || dialog == null) return;
-                    activeName = "Unbekannter Artikel"; activeVar = ""; activeCat = "Unsortiert";
-                    activeImg = ""; activeCurrentStock = 0; activeInternal = false;
-                    if (tvStatus != null) tvStatus.setText("Offline / Nicht gefunden: " + barcode + "\n(Klicke Bestätigen zum manuellen Anlegen)");
-                    updateBatchUI();
+                    if (tvStatus != null) tvStatus.setText("Suchfehler: " + m);
                 });
             }
         });
-    }
-
-    private void updateBatchUI() {
-        if (dialog == null) return;
-        StringBuilder sb = new StringBuilder();
-        if (activeLagerort != null && !activeLagerort.isEmpty()) sb.append("Lagerort: ").append(activeLagerort).append("\n");
-        if (activeBarcode == null) {
-            sb.append("Warten auf Barcode...");
-        } else {
-            sb.append("Artikel: ").append(activeName).append("\nBarcode: ").append(activeBarcode);
-            if (!activeInternal) sb.append("\n(Wird neu angelegt)");
-            else sb.append("\nAktueller Bestand: ").append(activeCurrentStock).append("\nNeue Buchung: ").append(activeQty);
-        }
-        tvStatus.setText(sb.toString());
-        tvDialogArticleName.setText(activeBarcode == null ? "—" : activeName == null ? "Artikel wird gesucht..." : activeName);
-        tvDialogCurrentStock.setText(activeBarcode == null ? "Aktueller Bestand: —" : activeInternal
-            ? "Aktueller Bestand: " + activeCurrentStock : "Noch nicht im Bestand");
-        ivDialogImage.clearColorFilter();
-        if (activeImg != null && !activeImg.isEmpty()) {
-            Object image = activeImg;
-            if (activeImg.startsWith("/")) {
-                java.io.File imageFile = new java.io.File(activeImg);
-                image = imageFile.exists() ? imageFile : LagerConfig.BASE_URL.replaceAll("/$", "") + activeImg;
-            }
-            Glide.with(activity).load(image).placeholder(android.R.drawable.ic_menu_gallery)
-                .error(android.R.drawable.ic_menu_report_image).centerInside().into(ivDialogImage);
-        } else {
-            Glide.with(activity).clear(ivDialogImage);
-            ivDialogImage.setImageResource(android.R.drawable.ic_menu_gallery);
-        }
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("Buchen (" + activeQty + ")");
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            if (activeBarcode == null) return;
-            if (activeQty < 1) {
-                Toast.makeText(activity, "Menge muss mindestens 1 sein", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            if (mode != ActionMode.REMOVE) {
-                activeLagerort = etStockLocation.getText().toString().trim();
-                ScanSettingsStore.save(activity, activeQty, activeLagerort);
-            }
-            if (mode == ActionMode.REMOVE) {
-                if (activeInternal) { executeFinalRequest(null); dialog.dismiss(); }
-                else Toast.makeText(activity, "Artikel nicht im Bestand!", Toast.LENGTH_SHORT).show();
-            } else if (!activeInternal) {
-                showCreateFlow();
-            } else {
-                activeLagerort = etStockLocation.getText().toString().trim();
-                startOcr(); dialog.dismiss();
-            }
-        });
-    }
-
-    private void updateMassUI() {
-        int total = massScanMap.values().stream().mapToInt(i -> i).sum();
-        tvStatus.setText("Gescannt: " + massScanMap.size() + " Typen");
-        tvCount.setText("Gesamtmenge: " + total);
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setText("Verarbeiten (" + total + ")");
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> { dialog.dismiss(); startMassProcess(); });
-    }
-
-    private void startMassProcess() {
-        List<String> list = new ArrayList<>(massScanMap.keySet());
-        MassCreator.processNext(activity, list, 0, massScanMap, new MassCreator.MassCallback() {
-            @Override public void onProgress(String b, String n, String v, String c, String i, int q, List<String> l, int idx) {
-                activity.runOnUiThread(() -> showManualCreateForMass(b, n, v, c, i, q, l, idx));
-            }
-            @Override public void onExecuteRequest(String b, int q) { executeFinalRequestForMass(b, q); }
-            @Override public void onFinished() { activity.runOnUiThread(() -> Toast.makeText(activity, R.string.success_all_processed, Toast.LENGTH_LONG).show()); }
-        });
-    }
-
-    private void showManualCreateForMass(String b, String n, String v, String c, String i, int q, List<String> l, int idx) {
-        String name = (n == null || n.isEmpty() || n.equals("Unbekannter Artikel")) ? null : n;
-        if (name == null) {
-            LinearLayout layout = new LinearLayout(activity);
-            layout.setOrientation(LinearLayout.VERTICAL); layout.setPadding(60, 20, 60, 0);
-            final EditText et = new EditText(activity); et.setHint("Name für Barcode " + b); layout.addView(et);
-            new MaterialAlertDialogBuilder(activity).setTitle("Unbekannter Artikel").setView(layout).setCancelable(false)
-                .setPositiveButton("OK", (d, w) -> {
-                    String entered = et.getText().toString().trim();
-                    if (entered.isEmpty()) entered = "Unbekannt_" + b;
-                    final String fn = entered;
-                    MassCreator.createArticleVariantAndStock(activity, b, fn, v, c, i, activeLagerort, q, l, idx, massScanMap, massCallback());
-                }).show();
-        } else {
-            MassCreator.createArticleVariantAndStock(activity, b, n, v, c, i, activeLagerort, q, l, idx, massScanMap, massCallback());
-        }
-    }
-
-    private MassCreator.MassCallback massCallback() {
-        return new MassCreator.MassCallback() {
-            @Override public void onProgress(String b, String n, String v, String c, String i, int q, List<String> l, int idx) { activity.runOnUiThread(() -> showManualCreateForMass(b, n, v, c, i, q, l, idx)); }
-            @Override public void onExecuteRequest(String b, int q) { executeFinalRequestForMass(b, q); }
-            @Override public void onFinished() { activity.runOnUiThread(() -> Toast.makeText(activity, R.string.success_all_processed, Toast.LENGTH_LONG).show()); }
-        };
-    }
-
-    private void startOcr() {
-        Intent i = new Intent(activity, ScannerActivity.class); i.putExtra("OCR_MODE", true); ocrLauncher.launch(i);
-    }
-
-    public void executeFinalRequest(String mhd) {
-        if (isJustCreated) {
-            isJustCreated = false;
-            if (mhd != null && !mhd.isEmpty()) {
-                InventoryRepository.updateLatestMhd(activity, activeBarcode, mhd, new InventoryRepository.ApiCallback() {
-                    @Override public void onSuccess(String r) { activity.runOnUiThread(() -> Toast.makeText(activity, "Erfolgreich angelegt!", Toast.LENGTH_SHORT).show()); }
-                    @Override public void onError(String m)   { activity.runOnUiThread(() -> Toast.makeText(activity, "Fehler: " + m, Toast.LENGTH_LONG).show()); }
-                });
-            } else {
-                Toast.makeText(activity, "Erfolgreich angelegt!", Toast.LENGTH_SHORT).show();
-            }
-            return;
-        }
-
-        InventoryRepository.executeMovement(activity,
-            mode == ActionMode.REMOVE ? ActionMode.REMOVE : ActionMode.ADD,
-            activeBarcode, activeQty, mhd, activeLagerort, activeVar,
-            new InventoryRepository.ApiCallback() {
-                @Override public void onSuccess(String r) { activity.runOnUiThread(() -> Toast.makeText(activity, "Erfolg!", Toast.LENGTH_SHORT).show()); }
-                @Override public void onError(String m)   { activity.runOnUiThread(() -> Toast.makeText(activity, "Buchungsfehler: " + m, Toast.LENGTH_LONG).show()); }
-            });
-    }
-
-    private void executeFinalRequestForMass(String b, int q) {
-        InventoryRepository.executeMovement(activity, ActionMode.ADD, b, q, null, activeLagerort,
-            new InventoryRepository.ApiCallback() {
-                @Override public void onSuccess(String r) {}
-                @Override public void onError(String m) {}
-            });
     }
 
     private void showCreateFlow() {
-        LinearLayout layout = new LinearLayout(activity);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        int p = (int)(16 * activity.getResources().getDisplayMetrics().density);
-        layout.setPadding(p, p, p, 0);
+        EditText nameInput = new EditText(activity); nameInput.setHint("Artikelname"); nameInput.setText(activeName);
+        EditText catInput = new EditText(activity); catInput.setHint("Kategorie"); catInput.setText(activeCat);
+        EditText varInput = new EditText(activity); varInput.setHint("Variante / Packungsgröße"); varInput.setText(activeVar);
 
-        final EditText etName = new EditText(activity); etName.setHint("Produktname"); etName.setText(activeName); layout.addView(etName);
-        final EditText etVar  = new EditText(activity); etVar.setHint("Variante (z.B. 500g)"); etVar.setText(activeVar); layout.addView(etVar);
-        final com.google.android.material.textfield.MaterialAutoCompleteTextView etCat =
-            new com.google.android.material.textfield.MaterialAutoCompleteTextView(activity);
-        etCat.setHint("Warengruppe"); etCat.setText(activeCat); etCat.setThreshold(1);
-        etCat.setOnClickListener(v -> etCat.showDropDown());
-        etCat.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etCat.showDropDown(); });
-        layout.addView(etCat);
+        LinearLayout layout = new LinearLayout(activity); layout.setOrientation(LinearLayout.VERTICAL); layout.setPadding(50, 20, 50, 0);
+        layout.addView(nameInput); layout.addView(catInput); layout.addView(varInput);
 
-        final com.google.android.material.textfield.MaterialAutoCompleteTextView etOrt =
-            new com.google.android.material.textfield.MaterialAutoCompleteTextView(activity);
-        etOrt.setHint("Lagerort"); if (activeLagerort != null) etOrt.setText(activeLagerort); etOrt.setThreshold(1);
-        etOrt.setOnClickListener(v -> etOrt.showDropDown());
-        etOrt.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etOrt.showDropDown(); });
-        layout.addView(etOrt);
-
-        LagerRepository.fetchCategories(new LagerRepository.Callback<List<String>>() {
-            @Override public void onResult(List<String> cats) {
-                etCat.setAdapter(new android.widget.ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, cats));
-            }
-            @Override public void onError(String m) {}
-        });
-        LagerRepository.fetchLagerortNames(new LagerRepository.Callback<List<String>>() {
-            @Override public void onResult(List<String> names) {
-                etOrt.setAdapter(new android.widget.ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, names));
-            }
-            @Override public void onError(String m) {}
-        });
-
-        new MaterialAlertDialogBuilder(activity).setTitle("Neuen Artikel anlegen").setView(layout)
-            .setPositiveButton("Speichern", (d, w) -> {
-                activeName    = etName.getText().toString().trim();
-                activeVar     = etVar.getText().toString().trim();
-                activeCat     = etCat.getText().toString().trim();
-                activeLagerort = etOrt.getText().toString().trim();
-                if (activeName.isEmpty()) { Toast.makeText(activity, "Name erforderlich", Toast.LENGTH_SHORT).show(); return; }
-                int qtyToCreate = activeQty > 0 ? activeQty : 1;
-                ScanSettingsStore.save(activity, qtyToCreate, activeLagerort);
-                ArticleCreator.createComplete(activity, activeBarcode, activeName, activeVar, activeCat, activeImg, activeLagerort, qtyToCreate,
-                    new ArticleCreator.ArticleCallback() {
-                        @Override public void onSuccess(String m) {
+        new MaterialAlertDialogBuilder(activity).setTitle("Artikel neu anlegen")
+            .setView(layout)
+            .setPositiveButton("Speichern & Buchen", (d, w) -> {
+                String n = nameInput.getText().toString().trim();
+                String c = catInput.getText().toString().trim();
+                String v = varInput.getText().toString().trim();
+                if (!n.isEmpty()) {
+                    ArticleCreator.createComplete(activity, activeBarcode, n, v, c, activeImg, activeLagerort, activeQty, new ArticleCreator.ArticleCallback() {
+                        @Override public void onSuccess(String msg) {
                             activity.runOnUiThread(() -> {
-                                activeInternal = true;
                                 isJustCreated = true;
-                                startOcr();
-                                if (dialog != null) dialog.dismiss();
+                                activeName = n; activeCat = c; activeVar = v; activeInternal = true;
+                                Toast.makeText(activity, "Artikel angelegt & gebucht!", Toast.LENGTH_SHORT).show();
+                                updateBatchUI();
                             });
                         }
-                        @Override public void onError(String m) {
-                            activity.runOnUiThread(() -> Toast.makeText(activity, "Fehler: " + m, Toast.LENGTH_SHORT).show());
+                        @Override public void onError(String msg) {
+                            activity.runOnUiThread(() -> Toast.makeText(activity, "Fehler: " + msg, Toast.LENGTH_LONG).show());
                         }
                     });
-            })
-            .setNegativeButton("Abbrechen", null).show();
+                }
+            }).setNegativeButton("Abbrechen", null).show();
     }
 
-    public void dismiss() { if (dialog != null && dialog.isShowing()) dialog.dismiss(); dialog = null; }
+    private void updateBatchUI() {
+        if (tvStatus != null) tvStatus.setText(activeBarcode != null ? "Aktiv: " + activeBarcode : "Warten...");
+        if (tvDialogArticleName != null) tvDialogArticleName.setText(activeName != null ? activeName : "—");
+        if (tvDialogCurrentStock != null) tvDialogCurrentStock.setText("Aktueller Bestand: " + activeCurrentStock);
+        if (ivDialogImage != null && activeImg != null && !activeImg.isEmpty()) {
+            Glide.with(activity).load(activeImg).placeholder(android.R.drawable.ic_menu_gallery).into(ivDialogImage);
+        } else if (ivDialogImage != null) {
+            Glide.with(activity).clear(ivDialogImage);
+        }
+        if (dialog != null) {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> executeFinalRequest(activeBarcode));
+        }
+    }
 
-    public boolean onKeyEvent(KeyEvent event) {
-        if (dialog != null && dialog.isShowing()) return false;
-        if (event.getKeyCode() == KeyEvent.KEYCODE_ENTER) {
-            if (event.getAction() == KeyEvent.ACTION_DOWN) {
-                String b = keyBuffer.toString().trim(); keyBuffer.setLength(0);
-                if (!b.isEmpty()) handleScanResult(b);
+    private void updateMassUI() {
+        if (tvCount != null) tvCount.setText("Erfasst: " + massScanMap.size() + " verschiedene Barcodes");
+        if (dialog != null) {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
+                if (massScanMap.isEmpty()) { dialog.dismiss(); return; }
+                List<String> list = new ArrayList<>(massScanMap.keySet());
+                dialog.dismiss();
+                MassCreator.processNext(activity, list, 0, massScanMap, new MassCreator.MassCallback() {
+                    @Override public void onProgress(String b, String pn, String pv, String c, String img, int q, List<String> l, int idx) {
+                        // handled inside MassCreator
+                    }
+                    @Override public void onExecuteRequest(String b, int q) {
+                        InventoryRepository.executeMovement(activity, ActionMode.ADD, b, q, null, activeLagerort, new InventoryRepository.ApiCallback() {
+                            @Override public void onSuccess(String r) {}
+                            @Override public void onError(String m) {}
+                        });
+                    }
+                    @Override public void onFinished() {
+                        Toast.makeText(activity, "Massen-Erfassung abgeschlossen!", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            });
+        }
+    }
+
+    public void executeFinalRequest(String barcode) {
+        if (barcode == null || barcode.isEmpty()) return;
+        String mhd = null;
+        if (dialog != null) {
+            EditText etMhd = dialog.findViewById(R.id.etMhd);
+            if (etMhd != null) mhd = etMhd.getText().toString().trim();
+        }
+        final String finalMhd = (mhd == null || mhd.isEmpty()) ? null : mhd;
+        InventoryRepository.executeMovement(activity, mode, barcode, activeQty, finalMhd, activeLagerort, activeVar, new InventoryRepository.ApiCallback() {
+            @Override public void onSuccess(String response) {
+                activity.runOnUiThread(() -> {
+                    Toast.makeText(activity, response, Toast.LENGTH_SHORT).show();
+                    if (dialog != null && dialog.isShowing()) dialog.dismiss();
+                });
             }
-            return true;
+            @Override public void onError(String message) {
+                activity.runOnUiThread(() -> Toast.makeText(activity, "Fehler: " + message, Toast.LENGTH_LONG).show());
+            }
+        });
+    }
+
+    private void setQuantity(int q) {
+        activeQty = Math.max(1, q);
+        if (etQuantity != null) etQuantity.setText(String.valueOf(activeQty));
+    }
+
+    private String getModeTitle() {
+        if (mode == null) return "Scan";
+        switch (mode) {
+            case ADD: return "Wareneingang";
+            case REMOVE: return "Bestand entnehmen";
+            case CREATE: return "Artikel anlegen";
+            case MASS_CREATE: return "Massen-Erfassung";
+            default: return "Scan";
         }
-        if (event.getAction() == KeyEvent.ACTION_DOWN) {
-            char c = (char) event.getUnicodeChar();
-            if (c >= 32 && c <= 126) keyBuffer.append(c);
-        }
-        return false;
     }
 }

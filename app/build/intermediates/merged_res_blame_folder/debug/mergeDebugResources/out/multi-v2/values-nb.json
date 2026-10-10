@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "de.smartlager.app-mergeDebugResources-64:/values-nb/values-nb.xml",
+            "outputFile": "de.smartlager.app-mergeDebugResources-81:/values-nb/values-nb.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\cd8ff4af5e84c90a591e3849988f6619\\transformed\\jetified-play-services-basement-18.4.0\\res\\values-nb\\values.xml",
@@ -38,6 +38,23 @@
                     }
                 },
                 {
+                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\46e87b15dab8a7c9834b24209ff55dbd\\transformed\\core-1.15.0\\res\\values-nb\\values-nb.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,149,251,348,447,555,661,781",
+                        "endColumns": "93,101,96,98,107,105,119,100",
+                        "endOffsets": "144,246,343,442,550,656,776,877"
+                    },
+                    "to": {
+                        "startLines": "38,39,40,41,42,43,44,199",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "3348,3442,3544,3641,3740,3848,3954,18664",
+                        "endColumns": "93,101,96,98,107,105,119,100",
+                        "endOffsets": "3437,3539,3636,3735,3843,3949,4069,18760"
+                    }
+                },
+                {
                     "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\e79201987b4ef1cc26ba7ae1bd14fdde\\transformed\\jetified-play-services-base-18.5.0\\res\\values-nb\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
@@ -52,23 +69,6 @@
                         "startOffsets": "4548,4654,4813,4939,5048,5204,5334,5454,5687,5841,5948,6109,6237,6379,6555,6622,6684",
                         "endColumns": "105,158,125,108,155,129,119,102,153,106,160,127,141,175,66,61,77",
                         "endOffsets": "4649,4808,4934,5043,5199,5329,5449,5552,5836,5943,6104,6232,6374,6550,6617,6679,6757"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\9370e0982505be73337ce3f4beec3c8a\\transformed\\core-1.13.1\\res\\values-nb\\values-nb.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,149,251,348,447,555,661,781",
-                        "endColumns": "93,101,96,98,107,105,119,100",
-                        "endOffsets": "144,246,343,442,550,656,776,877"
-                    },
-                    "to": {
-                        "startLines": "38,39,40,41,42,43,44,199",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "3348,3442,3544,3641,3740,3848,3954,18664",
-                        "endColumns": "93,101,96,98,107,105,119,100",
-                        "endOffsets": "3437,3539,3636,3735,3843,3949,4069,18760"
                     }
                 },
                 {

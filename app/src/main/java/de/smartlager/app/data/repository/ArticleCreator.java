@@ -5,6 +5,7 @@ import android.os.Handler;
 import android.os.Looper;
 import de.smartlager.app.data.storage.LagerFileStore;
 import de.smartlager.app.model.Article;
+import de.smartlager.app.model.LagerData;
 import de.smartlager.app.model.MhdEntry;
 import de.smartlager.app.utils.ProductCategory;
 
@@ -47,10 +48,37 @@ public class ArticleCreator {
         final int qty,
         final ArticleCallback callback
     ) {
+        createComplete(context, barcode, name, variant, category, imageUrl, lagerort, qty, "2025-12-31", callback);
+    }
+
+    public static void createManual(
+        final Context context,
+        final String name,
+        final String variant,
+        final String category,
+        final String lagerort,
+        final int qty,
+        final ArticleCallback callback
+    ) {
+        createComplete(context, null, name, variant, category, "", lagerort, qty, "", callback);
+    }
+
+    private static void createComplete(
+        final Context context,
+        final String barcode,
+        final String name,
+        final String variant,
+        final String category,
+        final String imageUrl,
+        final String lagerort,
+        final int qty,
+        final String mhd,
+        final ArticleCallback callback
+    ) {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
-                LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
+                LagerData data = LagerFileStore.loadData(ctx);
                 boolean categoryMissing = category == null || category.trim().isEmpty() || category.equalsIgnoreCase("Unsortiert");
                 String normalizedCategory = categoryMissing
                     ? ProductCategory.suggest(category, name, java.util.Collections.emptyList(), data.articles, data.categories)
@@ -74,10 +102,10 @@ public class ArticleCreator {
                     }
                     existingArt.menge += addQty;
                     if (existingArt.mhdEntries == null) existingArt.mhdEntries = new ArrayList<>();
-                    existingArt.mhdEntries.add(new MhdEntry(existingArt.mhdEntries.size() + 1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", addQty, lagerort, barcode));
+                    existingArt.mhdEntries.add(new MhdEntry(existingArt.mhdEntries.size() + 1, variant != null && !variant.isEmpty() ? variant : "Standard", mhd, addQty, lagerort, barcode));
                 } else {
                     List<MhdEntry> mhdList = new ArrayList<>();
-                    mhdList.add(new MhdEntry(1, variant != null && !variant.isEmpty() ? variant : "Standard", "2025-12-31", addQty, lagerort, barcode));
+                    mhdList.add(new MhdEntry(1, variant != null && !variant.isEmpty() ? variant : "Standard", mhd, addQty, lagerort, barcode));
                     Article newArt = new Article(System.currentTimeMillis(), name, normalizedCategory, imageUrl, addQty, null, false, new ArrayList<>());
                     newArt.barcode = barcode;
                     newArt.mhdEntries = mhdList;
@@ -110,7 +138,7 @@ public class ArticleCreator {
 
                 LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
                 LagerFileStore.logAction(ctx, "Artikel angelegt", name + (variant != null && !variant.isEmpty() ? " (" + variant + ")" : ""));
-                
+
                 mainHandler.post(() -> callback.onSuccess("Artikel erfolgreich in .lager gespeichert"));
             } catch (Exception e) {
                 mainHandler.post(() -> callback.onError("Fehler beim Speichern: " + e.getMessage()));
@@ -130,6 +158,7 @@ public class ArticleCreator {
         if (first == null || second == null) return false;
         String a = first.trim().replaceAll("[\\s-]", "");
         String b = second.trim().replaceAll("[\\s-]", "");
+        if (a.isEmpty() || b.isEmpty()) return false;
         return a.equalsIgnoreCase(b) ||
             (a.length() == 13 && a.charAt(0) == '0' && a.substring(1).equals(b)) ||
             (b.length() == 13 && b.charAt(0) == '0' && b.substring(1).equals(a));
@@ -142,4 +171,3 @@ public class ArticleCreator {
             .replaceAll("[^\\p{L}\\p{N}]+", " ").trim().replaceAll("\\s+", " ");
     }
 }
-

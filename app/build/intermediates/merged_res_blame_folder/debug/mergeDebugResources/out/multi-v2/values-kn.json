@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "de.smartlager.app-mergeDebugResources-64:/values-kn/values-kn.xml",
+            "outputFile": "de.smartlager.app-mergeDebugResources-81:/values-kn/values-kn.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\f5d801c5e631ed565a9e4c44cf4363d6\\transformed\\material-1.11.0\\res\\values-kn\\values-kn.xml",
@@ -57,23 +57,6 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\9370e0982505be73337ce3f4beec3c8a\\transformed\\core-1.13.1\\res\\values-kn\\values-kn.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,153,256,357,463,564,672,800",
-                        "endColumns": "97,102,100,105,100,107,127,100",
-                        "endOffsets": "148,251,352,458,559,667,795,896"
-                    },
-                    "to": {
-                        "startLines": "38,39,40,41,42,43,44,199",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "3529,3627,3730,3831,3937,4038,4146,19426",
-                        "endColumns": "97,102,100,105,100,107,127,100",
-                        "endOffsets": "3622,3725,3826,3932,4033,4141,4269,19522"
-                    }
-                },
-                {
                     "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\cd8ff4af5e84c90a591e3849988f6619\\transformed\\jetified-play-services-basement-18.4.0\\res\\values-kn\\values.xml",
                     "from": {
                         "startLines": "4",
@@ -88,6 +71,23 @@
                         "startOffsets": "5768",
                         "endColumns": "145",
                         "endOffsets": "5909"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\46e87b15dab8a7c9834b24209ff55dbd\\transformed\\core-1.15.0\\res\\values-kn\\values-kn.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,153,256,357,463,564,672,800",
+                        "endColumns": "97,102,100,105,100,107,127,100",
+                        "endOffsets": "148,251,352,458,559,667,795,896"
+                    },
+                    "to": {
+                        "startLines": "38,39,40,41,42,43,44,199",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "3529,3627,3730,3831,3937,4038,4146,19426",
+                        "endColumns": "97,102,100,105,100,107,127,100",
+                        "endOffsets": "3622,3725,3826,3932,4033,4141,4269,19522"
                     }
                 },
                 {

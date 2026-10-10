@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -15,16 +14,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import de.smartlager.app.model.Article
 import de.smartlager.app.model.MhdEntry
+import de.smartlager.app.ui.compose.components.getMhdStatus
 import de.smartlager.app.utils.ProductCategory
-import com.valentinilk.shimmer.shimmer
-import java.util.Calendar
 
 @Composable
 fun ArticleItem(
@@ -118,7 +115,7 @@ fun ArticleItem(
                         modifier = Modifier.padding(bottom = 10.dp),
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                     )
-                    
+
                     Text(
                         text = "BESTAND & MHD DETAILS",
                         style = MaterialTheme.typography.labelSmall,
@@ -152,7 +149,7 @@ fun ArticleItem(
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    if (!badgeText.isEmpty()) {
+                                    if (badgeText.isNotEmpty()) {
                                         Surface(
                                             shape = RoundedCornerShape(6.dp),
                                             color = badgeColor.copy(alpha = 0.15f),
@@ -188,75 +185,6 @@ fun ArticleItem(
                         }
                     }
                 }
-            }
-        }
-    }
-}
-
-fun getMhdStatus(mhdStr: String?): Pair<String, Color> {
-    if (mhdStr.isNullOrEmpty()) return Pair("", Color.Transparent)
-    try {
-        val parts = if (mhdStr.contains(".")) mhdStr.split(".") else if (mhdStr.contains("-")) mhdStr.split("-").reversed() else emptyList()
-        if (parts.size == 3) {
-            val day = parts[0].toInt()
-            val month = parts[1].toInt()
-            val year = parts[2].toInt()
-            val targetCal = Calendar.getInstance().apply { set(year, month - 1, day) }
-            val nowCal = Calendar.getInstance()
-            val diffMillis = targetCal.timeInMillis - nowCal.timeInMillis
-            val diffDays = (diffMillis / (1000 * 60 * 60 * 24)).toInt()
-            
-            return when {
-                diffDays < 0 -> Pair("Abgelaufen!", Color(0xFFD32F2F))
-                diffDays <= 3 -> Pair("Bald ab (${diffDays}T)", Color(0xFFD32F2F))
-                diffDays <= 7 -> Pair("MHD: ${mhdStr} (${diffDays}T)", Color(0xFFF57C00))
-                else -> Pair("MHD: ${mhdStr}", Color.Gray)
-            }
-        }
-    } catch (e: Exception) {
-        // ignored
-    }
-    return Pair("MHD: $mhdStr", Color.Gray)
-}
-
-@Composable
-fun ArticleShimmerItem() {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp)
-            .shimmer(),
-        shape = RoundedCornerShape(16.dp),
-    ) {
-        Row(
-            modifier = Modifier
-                .padding(14.dp)
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(54.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Color.LightGray)
-            )
-            Spacer(modifier = Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(0.6f)
-                        .height(18.dp)
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(Color.LightGray)
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(0.3f)
-                        .height(14.dp)
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(Color.LightGray)
-                )
             }
         }
     }

@@ -6,6 +6,7 @@ import android.os.Looper;
 import de.smartlager.app.LagerApp;
 import de.smartlager.app.data.storage.LagerFileStore;
 import de.smartlager.app.model.Article;
+import de.smartlager.app.model.LagerData;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,92 +27,114 @@ public class LagerRepository {
         return LagerApp.getContext();
     }
 
-    public static void fetchAllArticles(Callback<List<Article>> cb) {
-        Context ctx = getContext();
-        if (ctx == null) {
-            cb.onResult(new ArrayList<>());
-            return;
-        }
-        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
-        mainHandler.post(() -> cb.onResult(data.articles));
+    public static void fetchAllArticles(Callback<List<Article>> callback) {
+        new Thread(() -> {
+            try {
+                Context ctx = getContext();
+                LagerData data = LagerFileStore.loadData(ctx);
+                List<Article> articles = data.articles != null ? data.articles : new ArrayList<>();
+                mainHandler.post(() -> callback.onResult(articles));
+            } catch (Exception e) {
+                mainHandler.post(() -> callback.onError("Fehler beim Laden: " + e.getMessage()));
+            }
+        }).start();
     }
 
-    public static void fetchAllLagerorte(Callback<List<String[]>> cb) {
-        Context ctx = getContext();
-        if (ctx == null) {
-            cb.onResult(new ArrayList<>());
-            return;
-        }
-        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
-        List<String[]> result = new ArrayList<>();
-        int id = 1;
-        for (String[] l : data.lagerorte) {
-            result.add(new String[]{String.valueOf(id++), l[0], l[1]});
-        }
-        mainHandler.post(() -> cb.onResult(result));
+    public static void fetchCategories(Callback<List<String>> callback) {
+        new Thread(() -> {
+            try {
+                Context ctx = getContext();
+                LagerData data = LagerFileStore.loadData(ctx);
+                List<String> categories = data.categories != null ? data.categories : new ArrayList<>();
+                mainHandler.post(() -> callback.onResult(categories));
+            } catch (Exception e) {
+                mainHandler.post(() -> callback.onError("Fehler beim Laden: " + e.getMessage()));
+            }
+        }).start();
+    }
+
+    public static void fetchAllLagerorte(Callback<List<String[]>> callback) {
+        new Thread(() -> {
+            try {
+                Context ctx = getContext();
+                LagerData data = LagerFileStore.loadData(ctx);
+                List<String[]> result = new ArrayList<>();
+                if (data.lagerorte != null) {
+                    for (int i = 0; i < data.lagerorte.size(); i++) {
+                        String[] l = data.lagerorte.get(i);
+                        result.add(new String[]{String.valueOf(i), l[0], l.length > 1 ? l[1] : ""});
+                    }
+                }
+                mainHandler.post(() -> callback.onResult(result));
+            } catch (Exception e) {
+                mainHandler.post(() -> callback.onError("Fehler: " + e.getMessage()));
+            }
+        }).start();
     }
 
     public static void upsertLagerort(String name, String barcode, long existingId, Callback<Void> cb) {
-        Context ctx = getContext();
-        if (ctx == null) {
-            cb.onError("Context null");
-            return;
-        }
-        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
-        boolean found = false;
-        for (String[] l : data.lagerorte) {
-            if (l[0].equalsIgnoreCase(name)) {
-                l[1] = barcode;
-                found = true;
-                break;
+        new Thread(() -> {
+            try {
+                Context ctx = getContext();
+                LagerData data = LagerFileStore.loadData(ctx);
+                if (data.lagerorte == null) data.lagerorte = new ArrayList<>();
+
+                if (existingId >= 0 && existingId < data.lagerorte.size()) {
+                    String[] l = data.lagerorte.get((int) existingId);
+                    l[0] = name;
+                    l[1] = barcode;
+                } else {
+                    data.lagerorte.add(new String[]{name, barcode});
+                }
+
+                LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                LagerFileStore.logAction(ctx, "Lagerort gespeichert", name);
+                mainHandler.post(() -> cb.onResult(null));
+            } catch (Exception e) {
+                mainHandler.post(() -> cb.onError(e.getMessage()));
             }
-        }
-        if (!found) {
-            data.lagerorte.add(new String[]{name, barcode});
-        }
-        LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
-        mainHandler.post(() -> cb.onResult(null));
+        }).start();
     }
 
-    public static void fetchCategories(Callback<List<String>> cb) {
-        Context ctx = getContext();
-        if (ctx == null) {
-            cb.onResult(new ArrayList<>());
-            return;
-        }
-        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
-        mainHandler.post(() -> cb.onResult(data.categories));
-    }
-
-    public static void fetchLagerortNames(Callback<List<String>> cb) {
-        Context ctx = getContext();
-        if (ctx == null) {
-            cb.onResult(new ArrayList<>());
-            return;
-        }
-        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
-        List<String> names = new ArrayList<>();
-        for (String[] l : data.lagerorte) {
-            names.add(l[0]);
-        }
-        mainHandler.post(() -> cb.onResult(names));
+    public static void fetchLagerortNames(Callback<List<String>> callback) {
+        new Thread(() -> {
+            try {
+                Context ctx = getContext();
+                LagerData data = LagerFileStore.loadData(ctx);
+                List<String> names = new ArrayList<>();
+                if (data.lagerorte != null) {
+                    for (String[] l : data.lagerorte) {
+                        if (l != null && l.length > 0 && !l[0].isEmpty()) {
+                            names.add(l[0]);
+                        }
+                    }
+                }
+                mainHandler.post(() -> callback.onResult(names));
+            } catch (Exception e) {
+                mainHandler.post(() -> callback.onError(e.getMessage()));
+            }
+        }).start();
     }
 
     public static void findLagerortByBarcode(String barcode, Callback<String> cb) {
-        Context ctx = getContext();
-        if (ctx == null) {
-            cb.onResult(null);
-            return;
-        }
-        LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
-        String foundName = null;
-        for (String[] l : data.lagerorte) {
-            if (l[1] != null && l[1].equals(barcode)) {
-                foundName = l[0];
-                break;
+        new Thread(() -> {
+            try {
+                Context ctx = getContext();
+                LagerData data = LagerFileStore.loadData(ctx);
+                String foundName = null;
+                if (data.lagerorte != null) {
+                    for (String[] l : data.lagerorte) {
+                        if (l.length > 1 && l[1] != null && l[1].equals(barcode)) {
+                            foundName = l[0];
+                            break;
+                        }
+                    }
+                }
+                final String res = foundName;
+                mainHandler.post(() -> cb.onResult(res));
+            } catch (Exception e) {
+                mainHandler.post(() -> cb.onError(e.getMessage()));
             }
-        }
-        final String res = foundName;
-        mainHandler.post(() -> cb.onResult(res));
+        }).start();
     }
 }

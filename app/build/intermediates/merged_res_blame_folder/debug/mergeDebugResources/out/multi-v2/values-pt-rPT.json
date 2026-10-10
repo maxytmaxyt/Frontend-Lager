@@ -1,25 +1,8 @@
 {
     "logs": [
         {
-            "outputFile": "de.smartlager.app-mergeDebugResources-64:/values-pt-rPT/values-pt-rPT.xml",
+            "outputFile": "de.smartlager.app-mergeDebugResources-81:/values-pt-rPT/values-pt-rPT.xml",
             "map": [
-                {
-                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\9370e0982505be73337ce3f4beec3c8a\\transformed\\core-1.13.1\\res\\values-pt-rPT\\values-pt-rPT.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,152,254,353,453,560,666,787",
-                        "endColumns": "96,101,98,99,106,105,120,100",
-                        "endOffsets": "147,249,348,448,555,661,782,883"
-                    },
-                    "to": {
-                        "startLines": "38,39,40,41,42,43,44,199",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "3492,3589,3691,3790,3890,3997,4103,19497",
-                        "endColumns": "96,101,98,99,106,105,120,100",
-                        "endOffsets": "3584,3686,3785,3885,3992,4098,4219,19593"
-                    }
-                },
                 {
                     "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\1f45c3a5399665cdd861638411c6f5e6\\transformed\\jetified-ui-release\\res\\values-pt-rPT\\values-pt-rPT.xml",
                     "from": {
@@ -69,6 +52,23 @@
                         "startOffsets": "4706,4811,4974,5102,5210,5378,5506,5628,5882,6070,6178,6348,6479,6638,6816,6884,6953",
                         "endColumns": "104,162,127,107,167,127,121,108,187,107,169,130,158,177,67,68,86",
                         "endOffsets": "4806,4969,5097,5205,5373,5501,5623,5732,6065,6173,6343,6474,6633,6811,6879,6948,7035"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\46e87b15dab8a7c9834b24209ff55dbd\\transformed\\core-1.15.0\\res\\values-pt-rPT\\values-pt-rPT.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,152,254,353,453,560,666,787",
+                        "endColumns": "96,101,98,99,106,105,120,100",
+                        "endOffsets": "147,249,348,448,555,661,782,883"
+                    },
+                    "to": {
+                        "startLines": "38,39,40,41,42,43,44,199",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "3492,3589,3691,3790,3890,3997,4103,19497",
+                        "endColumns": "96,101,98,99,106,105,120,100",
+                        "endOffsets": "3584,3686,3785,3885,3992,4098,4219,19593"
                     }
                 },
                 {

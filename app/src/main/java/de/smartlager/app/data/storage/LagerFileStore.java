@@ -4,6 +4,8 @@ import android.content.Context;
 import android.util.AtomicFile;
 import android.util.Log;
 import de.smartlager.app.model.Article;
+import de.smartlager.app.model.HistoryEntry;
+import de.smartlager.app.model.LagerData;
 import de.smartlager.app.model.MhdEntry;
 
 import java.io.*;
@@ -25,9 +27,9 @@ public class LagerFileStore {
 
     public static synchronized void logAction(Context context, String action, String details) {
         try {
-            LagerData data = loadData(context);
+            de.smartlager.app.model.LagerData data = loadData(context);
             String time = new SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
-            data.history.add(0, new HistoryEntry(time, action, details));
+            data.history.add(0, new de.smartlager.app.model.HistoryEntry(time, action, details));
             if (data.history.size() > 100) {
                 data.history = data.history.subList(0, 100);
             }
@@ -38,11 +40,11 @@ public class LagerFileStore {
     }
 
     public static synchronized void saveData(Context context, List<Article> articlesList, List<String[]> lagerorteList, List<String> categoriesList) {
-        LagerData existing = loadData(context);
+        de.smartlager.app.model.LagerData existing = loadData(context);
         saveData(context, articlesList, lagerorteList, categoriesList, existing.history);
     }
 
-    public static synchronized void saveData(Context context, List<Article> articlesList, List<String[]> lagerorteList, List<String> categoriesList, List<HistoryEntry> historyList) {
+    public static synchronized void saveData(Context context, List<Article> articlesList, List<String[]> lagerorteList, List<String> categoriesList, List<de.smartlager.app.model.HistoryEntry> historyList) {
         File file = getFile(context);
         AtomicFile atomicFile = new AtomicFile(file);
         FileOutputStream fos = null;
@@ -78,29 +80,25 @@ public class LagerFileStore {
                 dos.writeUTF(a.name != null ? a.name : "");
                 dos.writeUTF(a.category != null ? a.category : "");
                 dos.writeUTF(a.imageUrl != null ? a.imageUrl : "");
-                dos.writeUTF(a.barcode != null ? a.barcode : "");
-                dos.writeBoolean(a.parentId != null);
-                if (a.parentId != null) dos.writeLong(a.parentId);
-                dos.writeBoolean(a.isGroup);
                 dos.writeInt(a.menge);
-                dos.writeInt(a.minStock);
+                dos.writeUTF(a.barcode != null ? a.barcode : "");
 
-                List<MhdEntry> entries = a.mhdEntries != null ? a.mhdEntries : new ArrayList<>();
-                dos.writeInt(entries.size());
-                for (MhdEntry m : entries) {
+                List<MhdEntry> mhds = a.mhdEntries != null ? a.mhdEntries : new ArrayList<>();
+                dos.writeInt(mhds.size());
+                for (MhdEntry m : mhds) {
                     dos.writeLong(m.id);
                     dos.writeUTF(m.variant != null ? m.variant : "");
-                    dos.writeInt(m.menge);
                     dos.writeUTF(m.mhd != null ? m.mhd : "");
+                    dos.writeInt(m.menge);
                     dos.writeUTF(m.lagerort != null ? m.lagerort : "");
                     dos.writeUTF(m.barcode != null ? m.barcode : "");
                 }
             }
 
-            // 4. History Log
-            List<HistoryEntry> history = historyList != null ? historyList : new ArrayList<>();
-            dos.writeInt(history.size());
-            for (HistoryEntry h : history) {
+            // 4. Audit History
+            List<de.smartlager.app.model.HistoryEntry> hist = historyList != null ? historyList : new ArrayList<>();
+            dos.writeInt(hist.size());
+            for (de.smartlager.app.model.HistoryEntry h : hist) {
                 dos.writeUTF(h.timestamp != null ? h.timestamp : "");
                 dos.writeUTF(h.action != null ? h.action : "");
                 dos.writeUTF(h.details != null ? h.details : "");
@@ -108,145 +106,95 @@ public class LagerFileStore {
 
             dos.flush();
             atomicFile.finishWrite(fos);
-            // Externes Backup aktualisieren – schützt Daten vor Neuinstallation
-            LagerBackupManager.backup(context);
+            Log.d(TAG, "Successfully saved .lager file (Version " + FORMAT_VERSION + ")");
         } catch (Exception e) {
+            Log.e(TAG, "Error saving .lager file", e);
             if (fos != null) {
                 atomicFile.failWrite(fos);
             }
-            Log.e(TAG, "Error saving .lager file", e);
         }
     }
 
-    public static final List<String> DEFAULT_CATEGORIES = Arrays.asList(
-        "Lebensmittel (Grundnahrungsmittel)",
-        "Süßigkeiten & Snacks",
-        "Getränke",
-        "Tiefkühlkost",
-        "Drogerie & Kosmetik",
-        "Haushalt & Reinigung",
-        "Elektronik & Technik",
-        "Kleidung & Textilien"
-    );
-
-    public static final List<String[]> DEFAULT_LAGERORTE = Arrays.asList(
-        new String[]{"Vorratsschrank", ""},
-        new String[]{"Kühlschrank", ""},
-        new String[]{"Gefrierschrank", ""},
-        new String[]{"Keller / Lager", ""},
-        new String[]{"Regal A", ""},
-        new String[]{"Box 1", ""}
-    );
-
-    private static boolean ensureDefaults(LagerData data) {
-        boolean modified = false;
-
-        for (String defaultCat : DEFAULT_CATEGORIES) {
-            boolean found = false;
-            for (String cat : data.categories) {
-                if (cat != null && cat.equalsIgnoreCase(defaultCat)) {
-                    found = true;
-                    break;
-                }
-            }
-            if (!found) {
-                data.categories.add(defaultCat);
-                modified = true;
-            }
-        }
-
-        for (String[] defaultOrt : DEFAULT_LAGERORTE) {
-            boolean found = false;
-            for (String[] ort : data.lagerorte) {
-                if (ort != null && ort.length > 0 && ort[0] != null && ort[0].equalsIgnoreCase(defaultOrt[0])) {
-                    found = true;
-                    break;
-                }
-            }
-            if (!found) {
-                data.lagerorte.add(new String[]{defaultOrt[0], defaultOrt[1]});
-                modified = true;
-            }
-        }
-
-        return modified;
-    }
-
-    public static synchronized LagerData loadData(Context context) {
+    public static synchronized de.smartlager.app.model.LagerData loadData(Context context) {
+        de.smartlager.app.model.LagerData data = new de.smartlager.app.model.LagerData();
         File file = getFile(context);
-        LagerData data = new LagerData();
+
         if (!file.exists()) {
             ensureDefaults(data);
-            if (context != null) {
-                saveData(context, data.articles, data.lagerorte, data.categories, data.history);
-            }
+            saveData(context, data.articles, data.lagerorte, data.categories, data.history);
             return data;
         }
 
-        AtomicFile atomicFile = new AtomicFile(file);
-        try (DataInputStream dis = new DataInputStream(new BufferedInputStream(atomicFile.openRead()))) {
-            int magic = dis.readInt();
-            if (magic != MAGIC_HEADER) {
+        try (DataInputStream dis = new DataInputStream(new BufferedInputStream(new FileInputStream(file)))) {
+            int header = dis.readInt();
+            if (header != MAGIC_HEADER) {
+                Log.e(TAG, "Invalid magic header in .lager file: " + Integer.toHexString(header));
                 ensureDefaults(data);
                 return data;
             }
+
             int version = dis.readInt();
+            if (version > FORMAT_VERSION) {
+                Log.w(TAG, "File format version " + version + " is newer than supported " + FORMAT_VERSION);
+            }
 
             // 1. Lagerorte
-            int lagerCount = dis.readInt();
-            for (int i = 0; i < lagerCount; i++) {
-                data.lagerorte.add(new String[]{dis.readUTF(), dis.readUTF()});
+            int lSize = dis.readInt();
+            for (int i = 0; i < lSize; i++) {
+                String name = dis.readUTF();
+                String barcode = version >= 2 ? dis.readUTF() : "";
+                data.lagerorte.add(new String[]{name, barcode});
             }
 
             // 2. Categories
-            int catCount = dis.readInt();
-            for (int i = 0; i < catCount; i++) {
+            int cSize = dis.readInt();
+            for (int i = 0; i < cSize; i++) {
                 data.categories.add(dis.readUTF());
             }
 
-            // 3. Articles
-            int artCount = dis.readInt();
-            for (int i = 0; i < artCount; i++) {
+            // 3. Articles & Stock
+            int aSize = dis.readInt();
+            for (int i = 0; i < aSize; i++) {
                 long id = dis.readLong();
                 String name = dis.readUTF();
-                String category = dis.readUTF();
-                String imageUrl = dis.readUTF();
-                String barcode = version >= 3 ? dis.readUTF() : "";
-                boolean hasParent = dis.readBoolean();
-                Long parentId = hasParent ? dis.readLong() : null;
-                boolean isGroup = dis.readBoolean();
+                String cat = dis.readUTF();
+                String img = dis.readUTF();
                 int menge = dis.readInt();
-                int minStock = (version >= 5) ? dis.readInt() : 1;
+                String barcode = version >= 3 ? dis.readUTF() : "";
 
                 List<MhdEntry> mhdEntries = new ArrayList<>();
-                int mhdCount = dis.readInt();
-                for (int j = 0; j < mhdCount; j++) {
+                int mSize = dis.readInt();
+                for (int j = 0; j < mSize; j++) {
                     long mId = dis.readLong();
                     String variant = dis.readUTF();
-                    int mMenge = dis.readInt();
                     String mhd = dis.readUTF();
+                    int mMenge = dis.readInt();
                     String lagerort = dis.readUTF();
                     String entryBarcode = version >= 4 ? dis.readUTF() : "";
-                    mhdEntries.add(new MhdEntry((int)mId, variant, mhd, mMenge, lagerort, entryBarcode));
+                    mhdEntries.add(new MhdEntry((int) mId, variant, mhd, mMenge, lagerort, entryBarcode));
                 }
 
-                Article a = new Article(id, name, category, imageUrl, menge, parentId, isGroup, new ArrayList<>());
+                Article a = new Article(id, name, cat, img, menge);
                 a.barcode = barcode;
-                a.minStock = minStock;
                 a.mhdEntries = mhdEntries;
                 data.articles.add(a);
             }
 
-            // 4. History Log (if version >= 2)
-            if (version >= 2) {
-                int histCount = dis.readInt();
-                for (int i = 0; i < histCount; i++) {
-                    data.history.add(new HistoryEntry(dis.readUTF(), dis.readUTF(), dis.readUTF()));
+            // 4. Audit History
+            if (version >= 5) {
+                int hSize = dis.readInt();
+                for (int i = 0; i < hSize; i++) {
+                    String time = dis.readUTF();
+                    String action = dis.readUTF();
+                    String details = dis.readUTF();
+                    data.history.add(new de.smartlager.app.model.HistoryEntry(time, action, details));
                 }
             }
 
             cleanupDuplicateArticles(data);
-            if (ensureDefaults(data) && context != null) {
+
+            if (data.categories.isEmpty() || data.lagerorte.isEmpty()) {
+                ensureDefaults(data);
                 saveData(context, data.articles, data.lagerorte, data.categories, data.history);
             }
         } catch (Exception e) {
@@ -256,7 +204,22 @@ public class LagerFileStore {
         return data;
     }
 
-    private static void cleanupDuplicateArticles(LagerData data) {
+    private static void ensureDefaults(de.smartlager.app.model.LagerData data) {
+        if (data.categories.isEmpty()) {
+            data.categories.addAll(Arrays.asList(
+                "Nudeln", "Süßigkeiten & Snacks", "Getränke", "Tiefkühlkost",
+                "Drogerie & Kosmetik", "Haushalt & Reinigung", "Elektronik & Technik",
+                "Kleidung & Textilien", "Lebensmittel (Grundnahrungsmittel)", "Unsortiert"
+            ));
+        }
+        if (data.lagerorte.isEmpty()) {
+            data.lagerorte.add(new String[]{"Standardlager", ""});
+            data.lagerorte.add(new String[]{"Kühlschrank", ""});
+            data.lagerorte.add(new String[]{"Vorratskammer", ""});
+        }
+    }
+
+    private static void cleanupDuplicateArticles(de.smartlager.app.model.LagerData data) {
         if (data == null || data.articles == null || data.articles.size() <= 1) return;
         List<Article> toRemove = new ArrayList<>();
         for (Article fallback : data.articles) {
@@ -279,21 +242,11 @@ public class LagerFileStore {
         }
     }
 
-    public static class HistoryEntry {
-        public String timestamp;
-        public String action;
-        public String details;
-
+    public static class HistoryEntry extends de.smartlager.app.model.HistoryEntry {
         public HistoryEntry(String t, String a, String d) {
-            timestamp = t; action = a; details = d;
+            super(t, a, d);
         }
     }
 
-    public static class LagerData {
-        public List<Article> articles = new ArrayList<>();
-        public List<String[]> lagerorte = new ArrayList<>();
-        public List<String> categories = new ArrayList<>();
-        public List<HistoryEntry> history = new ArrayList<>();
-    }
+    public static class LagerData extends de.smartlager.app.model.LagerData {}
 }
-

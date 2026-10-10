@@ -4,8 +4,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.KeyEvent;
-import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
@@ -20,6 +18,7 @@ import de.smartlager.app.R;
 import de.smartlager.app.core.ActionMode;
 import de.smartlager.app.data.repository.LagerRepository;
 import de.smartlager.app.ui.adapter.AdminArticleAdapter;
+import de.smartlager.app.ui.dialogs.LagerortDialogHelper;
 import de.smartlager.app.ui.dialogs.ScanDialogManager;
 import de.smartlager.app.model.Article;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -101,71 +100,23 @@ public class AdminActivity extends AppCompatActivity {
                 new MaterialAlertDialogBuilder(AdminActivity.this)
                     .setTitle("Lagerorte")
                     .setItems(items, (d, i) -> {
-                        if (i == locations.size()) showAddLagerortDialog();
-                        else showEditLagerortDialog(
-                            Long.parseLong(locations.get(i)[0]),
-                            locations.get(i)[1],
-                            locations.get(i)[2]);
+                        if (i == locations.size()) {
+                            LagerortDialogHelper.showAddLagerortDialog(AdminActivity.this, AdminActivity.this::fetchArticles);
+                        } else {
+                            LagerortDialogHelper.showEditLagerortDialog(
+                                AdminActivity.this,
+                                Long.parseLong(locations.get(i)[0]),
+                                locations.get(i)[1],
+                                locations.get(i)[2],
+                                AdminActivity.this::fetchArticles
+                            );
+                        }
                     }).show();
             }
             @Override public void onError(String msg) {
                 Toast.makeText(AdminActivity.this, "Fehler: " + msg, Toast.LENGTH_SHORT).show();
             }
         });
-    }
-
-    private void showAddLagerortDialog() {
-        LinearLayout l = new LinearLayout(this);
-        l.setOrientation(LinearLayout.VERTICAL); l.setPadding(60,20,60,0);
-        final com.google.android.material.textfield.MaterialAutoCompleteTextView etName =
-            new com.google.android.material.textfield.MaterialAutoCompleteTextView(this);
-        etName.setHint("Name (z.B. Keller / Lager)"); etName.setThreshold(1);
-        etName.setOnClickListener(v -> etName.showDropDown());
-        etName.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etName.showDropDown(); });
-        l.addView(etName);
-
-        LagerRepository.fetchLagerortNames(new LagerRepository.Callback<List<String>>() {
-            @Override public void onResult(List<String> names) {
-                etName.setAdapter(new android.widget.ArrayAdapter<>(AdminActivity.this, android.R.layout.simple_dropdown_item_1line, names));
-            }
-            @Override public void onError(String msg) {}
-        });
-
-        final EditText etBarcode = new EditText(this);
-        etBarcode.setHint("Barcode (optional)"); l.addView(etBarcode);
-
-        new MaterialAlertDialogBuilder(this)
-            .setTitle("Neuer Lagerort").setView(l)
-            .setPositiveButton("Speichern", (d, w) -> {
-                String name = etName.getText().toString().trim();
-                String bc   = etBarcode.getText().toString().trim();
-                if (!name.isEmpty()) {
-                    LagerRepository.upsertLagerort(name, bc, -1, new LagerRepository.Callback<Void>() {
-                        @Override public void onResult(Void r) { Toast.makeText(AdminActivity.this, "Gespeichert", Toast.LENGTH_SHORT).show(); }
-                        @Override public void onError(String msg) { Toast.makeText(AdminActivity.this, "Fehler: " + msg, Toast.LENGTH_SHORT).show(); }
-                    });
-                }
-            }).setNegativeButton("Abbrechen", null).show();
-    }
-
-    private void showEditLagerortDialog(long id, String currentName, String currentBarcode) {
-        LinearLayout l = new LinearLayout(this);
-        l.setOrientation(LinearLayout.VERTICAL); l.setPadding(60,20,60,0);
-        final EditText etName = new EditText(this);
-        etName.setHint("Name"); etName.setText(currentName); l.addView(etName);
-        final EditText etBarcode = new EditText(this);
-        etBarcode.setHint("Barcode"); etBarcode.setText(currentBarcode); l.addView(etBarcode);
-
-        new MaterialAlertDialogBuilder(this)
-            .setTitle("Lagerort bearbeiten").setView(l)
-            .setPositiveButton("Speichern", (d, w) -> {
-                String name = etName.getText().toString().trim();
-                String bc   = etBarcode.getText().toString().trim();
-                LagerRepository.upsertLagerort(name, bc, id, new LagerRepository.Callback<Void>() {
-                    @Override public void onResult(Void r) { Toast.makeText(AdminActivity.this, "Aktualisiert", Toast.LENGTH_SHORT).show(); }
-                    @Override public void onError(String msg) { Toast.makeText(AdminActivity.this, "Fehler: " + msg, Toast.LENGTH_SHORT).show(); }
-                });
-            }).setNegativeButton("Abbrechen", null).show();
     }
 
     private void showBackupDialog() {

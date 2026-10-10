@@ -72,7 +72,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginBottom="12dp">
+        android:layout_marginBottom="8dp">
 
         <EditText
             android:id="@+id/etScanBuffer"
@@ -81,6 +81,7 @@
             android:layout_weight="1"
             android:hint="Barcode eingeben"
             android:inputType="text"
+            android:imeOptions="actionSearch"
             android:singleLine="true" />
 
         <ImageButton
@@ -91,6 +92,22 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Tastatur" />
     </LinearLayout>
+
+    <!-- Direkt-Option für Artikel ohne Barcode (z.B. Selbstgemachtes & Boxen) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnManualNoBarcode"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ohne Barcode anlegen (Gefriergut / Boxen)"
+        android:textColor="@color/primary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:strokeColor="@color/primary"
+        app:cornerRadius="10dp"
+        app:icon="@android:drawable/ic_input_add"
+        app:iconTint="@color/primary"
+        android:layout_marginBottom="12dp" />
 
     <TextView
         android:id="@+id/tvScanCount"
@@ -135,7 +152,8 @@
                     android:scaleType="centerInside"
                     android:padding="6dp"
                     android:src="@android:drawable/ic_menu_gallery"
-                    app:tint="@color/text_hint" />
+                    app:tint="@color/text_hint"
+                    android:importantForAccessibility="no" />
             </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
@@ -205,7 +223,7 @@
                 android:id="@+id/etQuantity"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="numberDecimal"
+                android:inputType="number"
                 android:gravity="center"
                 android:textSize="18sp"
                 android:textStyle="bold"
@@ -222,6 +240,27 @@
             app:cornerRadius="12dp"
             app:strokeColor="@color/divider" />
     </LinearLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilStockLocation"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Lagerort (optional)"
+        app:startIconDrawable="@android:drawable/ic_menu_myplaces"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp"
+        android:layout_marginBottom="16dp">
+
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+            android:id="@+id/etStockLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapWords"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <!-- MHD-Eingabe -->
     <TextView
@@ -251,33 +290,5 @@
             android:layout_height="wrap_content"
             android:inputType="date" />
     </com.google.android.material.textfield.TextInputLayout>
-
-    <!-- Action-Buttons -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDialogCancel"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:text="Abbrechen"
-            app:cornerRadius="12dp"
-            app:strokeColor="@color/divider" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDialogConfirm"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_weight="2"
-            android:text="Buchen"
-            android:textStyle="bold"
-            app:backgroundTint="@color/primary"
-            app:cornerRadius="12dp" />
-    </LinearLayout>
 
 </LinearLayout>

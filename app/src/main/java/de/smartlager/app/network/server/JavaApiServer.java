@@ -3,6 +3,7 @@ package de.smartlager.app.network.server;
 import android.content.Context;
 import de.smartlager.app.data.storage.LagerFileStore;
 import de.smartlager.app.model.Article;
+import de.smartlager.app.model.LagerData;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.BufferedReader;
@@ -24,15 +25,19 @@ public class JavaApiServer {
         executor = Executors.newCachedThreadPool();
         new Thread(() -> {
             try {
-                serverSocket = new ServerSocket(5000);
+                serverSocket = new ServerSocket(8080);
                 while (running) {
-                    Socket client = serverSocket.accept();
+                    final Socket client = serverSocket.accept();
                     executor.execute(() -> handleClient(context, client));
                 }
-            } catch (Exception e) {
-                if (running) e.printStackTrace();
-            }
+            } catch (Exception ignored) {}
         }).start();
+    }
+
+    public static void stop() {
+        running = false;
+        try { if (serverSocket != null) serverSocket.close(); } catch (Exception ignored) {}
+        if (executor != null) executor.shutdownNow();
     }
 
     private static void handleClient(Context context, Socket client) {
@@ -43,9 +48,8 @@ public class JavaApiServer {
             if (line == null) return;
             
             String[] parts = line.split(" ");
-            if (parts.length < 2) return;
+            String path = parts.length > 1 ? parts[1] : "/";
             
-            String path = parts[1];
             String responseBody = "{}";
             
             if (path.equals("/health")) {
@@ -56,7 +60,7 @@ public class JavaApiServer {
             } else if (path.equals("/artikel")) {
                 JSONArray array = new JSONArray();
                 try {
-                    LagerFileStore.LagerData data = LagerFileStore.loadData(context);
+                    LagerData data = LagerFileStore.loadData(context);
                     for (Article a : data.articles) {
                         JSONObject obj = new JSONObject();
                         obj.put("id", a.id);
@@ -68,33 +72,20 @@ public class JavaApiServer {
                     e.printStackTrace();
                 }
                 JSONObject json = new JSONObject();
-                json.put("data", array);
+                json.put("artikel", array);
                 responseBody = json.toString();
             }
             
             String response = "HTTP/1.1 200 OK\r\n" +
-                              "Content-Type: application/json\r\n" +
-                              "Content-Length: " + responseBody.length() + "\r\n" +
-                              "\r\n" +
-                              responseBody;
-            out.write(response.getBytes());
+                    "Content-Type: application/json; charset=utf-8\r\n" +
+                    "Content-Length: " + responseBody.getBytes().length + "\r\n" +
+                    "\r\n" +
+                    responseBody;
+            out.write(response.getBytes("UTF-8"));
             out.flush();
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (Exception ignored) {
         } finally {
             try { client.close(); } catch (Exception ignored) {}
         }
-    }
-
-    public static void stop() {
-        running = false;
-        try {
-            if (serverSocket != null) serverSocket.close();
-            if (executor != null) executor.shutdownNow();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        serverSocket = null;
-        executor = null;
     }
 }

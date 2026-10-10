@@ -1,8 +1,25 @@
 {
     "logs": [
         {
-            "outputFile": "de.smartlager.app-mergeDebugResources-64:/values-ar/values-ar.xml",
+            "outputFile": "de.smartlager.app-mergeDebugResources-81:/values-ar/values-ar.xml",
             "map": [
+                {
+                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\46e87b15dab8a7c9834b24209ff55dbd\\transformed\\core-1.15.0\\res\\values-ar\\values-ar.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,148,250,345,448,551,653,767",
+                        "endColumns": "92,101,94,102,102,101,113,100",
+                        "endOffsets": "143,245,340,443,546,648,762,863"
+                    },
+                    "to": {
+                        "startLines": "42,43,44,45,46,47,48,203",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "3582,3675,3777,3872,3975,4078,4180,19049",
+                        "endColumns": "92,101,94,102,102,101,113,100",
+                        "endOffsets": "3670,3772,3867,3970,4073,4175,4289,19145"
+                    }
+                },
                 {
                     "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\4114e70699a0d04bace46e61241d7d4d\\transformed\\appcompat-1.7.1\\res\\values-ar\\values-ar.xml",
                     "from": {
@@ -35,23 +52,6 @@
                         "startOffsets": "5717",
                         "endColumns": "129",
                         "endOffsets": "5842"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\9370e0982505be73337ce3f4beec3c8a\\transformed\\core-1.13.1\\res\\values-ar\\values-ar.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,148,250,345,448,551,653,767",
-                        "endColumns": "92,101,94,102,102,101,113,100",
-                        "endOffsets": "143,245,340,443,546,648,762,863"
-                    },
-                    "to": {
-                        "startLines": "42,43,44,45,46,47,48,203",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "3582,3675,3777,3872,3975,4078,4180,19049",
-                        "endColumns": "92,101,94,102,102,101,113,100",
-                        "endOffsets": "3670,3772,3867,3970,4073,4175,4289,19145"
                     }
                 },
                 {

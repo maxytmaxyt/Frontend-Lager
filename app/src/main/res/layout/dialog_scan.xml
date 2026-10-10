@@ -72,7 +72,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginBottom="12dp">
+        android:layout_marginBottom="8dp">
 
         <EditText
             android:id="@+id/etScanBuffer"
@@ -92,6 +92,22 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Tastatur" />
     </LinearLayout>
+
+    <!-- Direkt-Option für Artikel ohne Barcode (z.B. Selbstgemachtes & Boxen) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnManualNoBarcode"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ohne Barcode anlegen (Gefriergut / Boxen)"
+        android:textColor="@color/primary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:strokeColor="@color/primary"
+        app:cornerRadius="10dp"
+        app:icon="@android:drawable/ic_input_add"
+        app:iconTint="@color/primary"
+        android:layout_marginBottom="12dp" />
 
     <TextView
         android:id="@+id/tvScanCount"
@@ -136,7 +152,8 @@
                     android:scaleType="centerInside"
                     android:padding="6dp"
                     android:src="@android:drawable/ic_menu_gallery"
-                    app:tint="@color/text_hint" />
+                    app:tint="@color/text_hint"
+                    android:importantForAccessibility="no" />
             </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout

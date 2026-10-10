@@ -1,17 +1,17 @@
 package de.smartlager.app.ui.compose
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,6 +20,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import de.smartlager.app.model.Article
 import de.smartlager.app.model.MhdEntry
+import de.smartlager.app.ui.compose.components.ArticleShimmerItem
+import de.smartlager.app.ui.compose.components.CategoryHeader
 import de.smartlager.app.utils.ProductCategory
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -31,17 +33,26 @@ fun ArticleListScreen(
     onSearchQueryChange: (String) -> Unit,
     onBackClick: () -> Unit,
     onEditArticle: (Article) -> Unit,
-    onEditStock: (Article, MhdEntry) -> Unit
+    onEditStock: (Article, MhdEntry) -> Unit,
+    onAddManualArticle: () -> Unit = {}
 ) {
     var collapsedCategories by remember { mutableStateOf(setOf<String>()) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { 
-                    Column {
-                        Text("Lagerbestand", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                        Text("${articles.size} Artikel gesamt", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            Icons.Default.Inventory2,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.padding(end = 12.dp)
+                        )
+                        Column {
+                            Text("Lagerbestand", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                            Text("${articles.size} Artikel gesamt", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
+                        }
                     }
                 },
                 navigationIcon = {
@@ -54,6 +65,15 @@ fun ArticleListScreen(
                     titleContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             )
+        },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = onAddManualArticle,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
+            ) {
+                Icon(Icons.Default.Add, contentDescription = "Manuell hinzufügen")
+            }
         }
     ) { paddingValues ->
         Column(
@@ -109,12 +129,21 @@ fun ArticleListScreen(
                             .padding(32.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = "Keine Artikel gefunden",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontWeight = FontWeight.Medium
-                        )
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(
+                                Icons.Default.SearchOff,
+                                contentDescription = null,
+                                modifier = Modifier.size(64.dp),
+                                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Text(
+                                text = "Keine Artikel gefunden",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
                 } else {
                     val grouped = filtered.groupBy { ProductCategory.display(it.category) }
@@ -152,47 +181,6 @@ fun ArticleListScreen(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun CategoryHeader(category: String, locations: List<String>, count: Int, isCollapsed: Boolean, onToggle: () -> Unit) {
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp)
-            .clickable { onToggle() },
-        shape = RoundedCornerShape(10.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f)
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = buildString {
-                    append(category.uppercase())
-                    if (locations.isNotEmpty()) append(" · ${locations.joinToString(", ")}")
-                },
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                maxLines = 2
-            )
-            Badge(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            ) {
-                Text(text = count.toString(), modifier = Modifier.padding(horizontal = 6.dp))
-            }
-            Spacer(modifier = Modifier.width(8.dp))
-            Icon(
-                imageVector = if (isCollapsed) Icons.Default.ArrowDropDown else Icons.Default.KeyboardArrowUp,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSecondaryContainer
-            )
         }
     }
 }
