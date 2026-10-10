@@ -1,10 +1,10 @@
-package de.smartlager.app.data;
+package de.smartlager.app.data.storage;
 
 import android.content.Context;
 import android.util.AtomicFile;
 import android.util.Log;
-import de.smartlager.app.ui.models.Article;
-import de.smartlager.app.ui.models.MhdEntry;
+import de.smartlager.app.model.Article;
+import de.smartlager.app.model.MhdEntry;
 
 import java.io.*;
 import java.text.SimpleDateFormat;
@@ -13,11 +13,11 @@ import java.util.*;
 /**
  * Custom .lager binary file storage manager with audit history log and atomic file operations.
  */
-public class LagerFileManager {
-    private static final String TAG = "LagerFileManager";
+public class LagerFileStore {
+    private static final String TAG = "LagerFileStore";
     private static final String FILE_NAME = "app_data.lager";
     private static final int MAGIC_HEADER = 0x4C475245; // "LGRE"
-    private static final int FORMAT_VERSION = 4;
+    private static final int FORMAT_VERSION = 5;
 
     public static synchronized File getFile(Context context) {
         return new File(context.getFilesDir(), FILE_NAME);
@@ -83,6 +83,7 @@ public class LagerFileManager {
                 if (a.parentId != null) dos.writeLong(a.parentId);
                 dos.writeBoolean(a.isGroup);
                 dos.writeInt(a.menge);
+                dos.writeInt(a.minStock);
 
                 List<MhdEntry> entries = a.mhdEntries != null ? a.mhdEntries : new ArrayList<>();
                 dos.writeInt(entries.size());
@@ -108,7 +109,7 @@ public class LagerFileManager {
             dos.flush();
             atomicFile.finishWrite(fos);
             // Externes Backup aktualisieren – schützt Daten vor Neuinstallation
-            DataBackupManager.backup(context);
+            LagerBackupManager.backup(context);
         } catch (Exception e) {
             if (fos != null) {
                 atomicFile.failWrite(fos);
@@ -215,6 +216,7 @@ public class LagerFileManager {
                 Long parentId = hasParent ? dis.readLong() : null;
                 boolean isGroup = dis.readBoolean();
                 int menge = dis.readInt();
+                int minStock = (version >= 5) ? dis.readInt() : 1;
 
                 List<MhdEntry> mhdEntries = new ArrayList<>();
                 int mhdCount = dis.readInt();
@@ -230,6 +232,7 @@ public class LagerFileManager {
 
                 Article a = new Article(id, name, category, imageUrl, menge, parentId, isGroup, new ArrayList<>());
                 a.barcode = barcode;
+                a.minStock = minStock;
                 a.mhdEntries = mhdEntries;
                 data.articles.add(a);
             }

@@ -4,9 +4,9 @@ import android.os.Bundle;
 import androidx.activity.ComponentActivity;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.snapshots.SnapshotStateList;
-import de.smartlager.app.data.PostgresRepository;
+import de.smartlager.app.data.repository.LagerRepository;
 import de.smartlager.app.ui.compose.ScreenBridgeKt;
-import de.smartlager.app.ui.models.Article;
+import de.smartlager.app.model.Article;
 import kotlin.Unit;
 import java.util.List;
 
@@ -21,11 +21,11 @@ public class ShoppingListActivity extends ComponentActivity {
             return Unit.INSTANCE;
         });
 
-        PostgresRepository.fetchAllArticles(new PostgresRepository.Callback<List<Article>>() {
+        LagerRepository.fetchAllArticles(new LagerRepository.Callback<List<Article>>() {
             @Override public void onResult(List<Article> result) {
                 shoppingItems.clear();
                 for (Article a : result) {
-                    if (a.menge <= 1) {
+                    if (a.menge <= a.minStock) {
                         shoppingItems.add(a);
                     }
                 }

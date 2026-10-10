@@ -4,12 +4,12 @@ import android.os.Bundle;
 import androidx.activity.ComponentActivity;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.snapshots.SnapshotStateList;
-import de.smartlager.app.data.LagerFileManager;
+import de.smartlager.app.data.storage.LagerFileStore;
 import de.smartlager.app.ui.compose.ScreenBridgeKt;
 import kotlin.Unit;
 
 public class HistoryActivity extends ComponentActivity {
-    private final SnapshotStateList<LagerFileManager.HistoryEntry> historyList = SnapshotStateKt.mutableStateListOf();
+    private final SnapshotStateList<LagerFileStore.HistoryEntry> historyList = SnapshotStateKt.mutableStateListOf();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,7 +19,7 @@ public class HistoryActivity extends ComponentActivity {
             return Unit.INSTANCE;
         });
 
-        LagerFileManager.LagerData data = LagerFileManager.loadData(this);
+        LagerFileStore.LagerData data = LagerFileStore.loadData(this);
         historyList.addAll(data.history);
     }
 }

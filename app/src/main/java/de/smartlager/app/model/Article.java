@@ -1,4 +1,4 @@
-package de.smartlager.app.ui.models;
+package de.smartlager.app.model;
 
 import java.util.List;
 
@@ -6,6 +6,7 @@ public class Article {
     public long id;
     public String name, category, imageUrl, barcode;
     public int menge;
+    public int minStock = 1; // Mindestbestand – erscheint auf Einkaufsliste wenn menge <= minStock
     public List<MhdEntry> mhdEntries;
     public boolean expanded = false;
     public Long parentId;

@@ -14,14 +14,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import de.smartlager.app.data.LagerFileManager;
+import de.smartlager.app.data.storage.LagerFileStore;
 import com.google.android.material.appbar.MaterialToolbar;
 import de.smartlager.app.R;
 import de.smartlager.app.core.ActionMode;
-import de.smartlager.app.data.PostgresRepository;
+import de.smartlager.app.data.repository.LagerRepository;
 import de.smartlager.app.ui.adapter.AdminArticleAdapter;
 import de.smartlager.app.ui.dialogs.ScanDialogManager;
-import de.smartlager.app.ui.models.Article;
+import de.smartlager.app.model.Article;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.io.File;
@@ -76,7 +76,7 @@ public class AdminActivity extends AppCompatActivity {
     }
 
     private void fetchArticles() {
-        PostgresRepository.fetchAllArticles(new PostgresRepository.Callback<List<Article>>() {
+        LagerRepository.fetchAllArticles(new LagerRepository.Callback<List<Article>>() {
             @Override public void onResult(List<Article> result) {
                 articles.clear();
                 articles.addAll(result);
@@ -91,7 +91,7 @@ public class AdminActivity extends AppCompatActivity {
     }
 
     private void showLagerorteDialog() {
-        PostgresRepository.fetchAllLagerorte(new PostgresRepository.Callback<List<String[]>>() {
+        LagerRepository.fetchAllLagerorte(new LagerRepository.Callback<List<String[]>>() {
             @Override public void onResult(List<String[]> locations) {
                 String[] items = new String[locations.size() + 1];
                 for (int i = 0; i < locations.size(); i++)
@@ -124,7 +124,7 @@ public class AdminActivity extends AppCompatActivity {
         etName.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etName.showDropDown(); });
         l.addView(etName);
 
-        PostgresRepository.fetchLagerortNames(new PostgresRepository.Callback<List<String>>() {
+        LagerRepository.fetchLagerortNames(new LagerRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> names) {
                 etName.setAdapter(new android.widget.ArrayAdapter<>(AdminActivity.this, android.R.layout.simple_dropdown_item_1line, names));
             }
@@ -140,7 +140,7 @@ public class AdminActivity extends AppCompatActivity {
                 String name = etName.getText().toString().trim();
                 String bc   = etBarcode.getText().toString().trim();
                 if (!name.isEmpty()) {
-                    PostgresRepository.upsertLagerort(name, bc, -1, new PostgresRepository.Callback<Void>() {
+                    LagerRepository.upsertLagerort(name, bc, -1, new LagerRepository.Callback<Void>() {
                         @Override public void onResult(Void r) { Toast.makeText(AdminActivity.this, "Gespeichert", Toast.LENGTH_SHORT).show(); }
                         @Override public void onError(String msg) { Toast.makeText(AdminActivity.this, "Fehler: " + msg, Toast.LENGTH_SHORT).show(); }
                     });
@@ -161,7 +161,7 @@ public class AdminActivity extends AppCompatActivity {
             .setPositiveButton("Speichern", (d, w) -> {
                 String name = etName.getText().toString().trim();
                 String bc   = etBarcode.getText().toString().trim();
-                PostgresRepository.upsertLagerort(name, bc, id, new PostgresRepository.Callback<Void>() {
+                LagerRepository.upsertLagerort(name, bc, id, new LagerRepository.Callback<Void>() {
                     @Override public void onResult(Void r) { Toast.makeText(AdminActivity.this, "Aktualisiert", Toast.LENGTH_SHORT).show(); }
                     @Override public void onError(String msg) { Toast.makeText(AdminActivity.this, "Fehler: " + msg, Toast.LENGTH_SHORT).show(); }
                 });
@@ -185,7 +185,7 @@ public class AdminActivity extends AppCompatActivity {
     private void handleDump(Uri uri) {
         Executors.newSingleThreadExecutor().execute(() -> {
             try {
-                File sourceFile = LagerFileManager.getFile(this);
+                File sourceFile = LagerFileStore.getFile(this);
                 if (!sourceFile.exists()) {
                     runOnUiThread(() -> Toast.makeText(this, "Keine Daten zum Sichern vorhanden", Toast.LENGTH_SHORT).show());
                     return;

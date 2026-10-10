@@ -12,10 +12,9 @@ import android.view.View;
 import android.widget.TextView;
 import de.smartlager.app.R;
 import de.smartlager.app.core.ActionMode;
-import de.smartlager.app.data.LagerFileManager;
-import de.smartlager.app.data.PostgresManager;
+import de.smartlager.app.data.storage.LagerFileStore;
 import de.smartlager.app.service.LagerService;
-import de.smartlager.app.ui.models.Article;
+import de.smartlager.app.model.Article;
 import de.smartlager.app.utils.KioskManager;
 import de.smartlager.app.ui.dialogs.ScanDialogManager;
 import java.util.concurrent.Executors;
@@ -39,9 +38,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        // Lokalen .lager Speicher initialisieren
-        PostgresManager.getInstance().initDatabase(this);
 
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setContentView(R.layout.activity_main);
@@ -93,7 +89,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void updateStats() {
         Executors.newSingleThreadExecutor().execute(() -> {
-            LagerFileManager.LagerData data = LagerFileManager.loadData(this);
+            LagerFileStore.LagerData data = LagerFileStore.loadData(this);
             int artikelCount = data.articles.size();
             int bestandCount = 0;
             for (Article a : data.articles) bestandCount += a.menge;

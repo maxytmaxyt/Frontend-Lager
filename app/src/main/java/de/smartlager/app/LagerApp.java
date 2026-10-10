@@ -2,7 +2,7 @@ package de.smartlager.app;
 
 import android.app.Application;
 import android.content.Context;
-import de.smartlager.app.data.DataBackupManager;
+import de.smartlager.app.data.storage.LagerBackupManager;
 
 public class LagerApp extends Application {
     private static Context instance;
@@ -12,7 +12,7 @@ public class LagerApp extends Application {
         super.onCreate();
         instance = getApplicationContext();
         // Daten nach Neuinstallation aus externem Backup wiederherstellen
-        DataBackupManager.tryRestore(instance);
+        LagerBackupManager.tryRestore(instance);
     }
 
     public static Context getContext() {

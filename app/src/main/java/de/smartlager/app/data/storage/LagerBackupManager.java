@@ -1,4 +1,4 @@
-package de.smartlager.app.data;
+package de.smartlager.app.data.storage;
 
 import android.content.Context;
 import android.os.Environment;
@@ -23,9 +23,9 @@ import java.io.OutputStream;
  *  1. App-Start → tryRestore(): interner Speicher leer & Backup vorhanden → wiederherstellen.
  *  2. Nach jedem Speichern → backup(): Backup aktualisieren.
  */
-public class DataBackupManager {
+public class LagerBackupManager {
 
-    private static final String TAG         = "DataBackupManager";
+    private static final String TAG         = "LagerBackupManager";
     private static final String BACKUP_DIR  = "SmartLager";
     private static final String BACKUP_FILE = "app_data_backup.lager";
 
@@ -34,7 +34,7 @@ public class DataBackupManager {
      * Stellt Daten wieder her wenn interner Speicher leer aber Backup vorhanden.
      */
     public static void tryRestore(Context context) {
-        File internalFile = LagerFileManager.getFile(context);
+        File internalFile = LagerFileStore.getFile(context);
         File backupFile   = getBackupFile(context);
         if (backupFile == null) return;
 
@@ -52,7 +52,7 @@ public class DataBackupManager {
      * Kopiert die aktuelle .lager-Datei als Backup.
      */
     public static void backup(Context context) {
-        File internalFile = LagerFileManager.getFile(context);
+        File internalFile = LagerFileStore.getFile(context);
         if (!internalFile.exists()) return;
 
         File backupFile = getBackupFile(context);

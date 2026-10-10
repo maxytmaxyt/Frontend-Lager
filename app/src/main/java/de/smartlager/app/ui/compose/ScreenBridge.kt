@@ -4,9 +4,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import de.smartlager.app.data.LagerFileManager
-import de.smartlager.app.ui.models.Article
-import de.smartlager.app.ui.models.MhdEntry
+import de.smartlager.app.data.storage.LagerFileStore
+import de.smartlager.app.model.Article
+import de.smartlager.app.model.MhdEntry
 
 fun ComponentActivity.setArticleListContent(
     articles: SnapshotStateList<Article>,
@@ -43,7 +43,7 @@ fun ComponentActivity.setShoppingListContent(
 }
 
 fun ComponentActivity.setHistoryContent(
-    historyList: SnapshotStateList<LagerFileManager.HistoryEntry>,
+    historyList: SnapshotStateList<LagerFileStore.HistoryEntry>,
     onBackClick: () -> Unit
 ) {
     setContent {

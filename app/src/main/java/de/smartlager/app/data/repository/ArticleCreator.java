@@ -1,11 +1,12 @@
-package de.smartlager.app.utils;
+package de.smartlager.app.data.repository;
 
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
-import de.smartlager.app.data.LagerFileManager;
-import de.smartlager.app.ui.models.Article;
-import de.smartlager.app.ui.models.MhdEntry;
+import de.smartlager.app.data.storage.LagerFileStore;
+import de.smartlager.app.model.Article;
+import de.smartlager.app.model.MhdEntry;
+import de.smartlager.app.utils.ProductCategory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +14,7 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class ArticleManager {
+public class ArticleCreator {
     public interface ArticleCallback {
         void onSuccess(String message);
         void onError(String message);
@@ -49,7 +50,7 @@ public class ArticleManager {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
-                LagerFileManager.LagerData data = LagerFileManager.loadData(ctx);
+                LagerFileStore.LagerData data = LagerFileStore.loadData(ctx);
                 boolean categoryMissing = category == null || category.trim().isEmpty() || category.equalsIgnoreCase("Unsortiert");
                 String normalizedCategory = categoryMissing
                     ? ProductCategory.suggest(category, name, java.util.Collections.emptyList(), data.articles, data.categories)
@@ -107,8 +108,8 @@ public class ArticleManager {
                     }
                 }
 
-                LagerFileManager.saveData(ctx, data.articles, data.lagerorte, data.categories);
-                LagerFileManager.logAction(ctx, "Artikel angelegt", name + (variant != null && !variant.isEmpty() ? " (" + variant + ")" : ""));
+                LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
+                LagerFileStore.logAction(ctx, "Artikel angelegt", name + (variant != null && !variant.isEmpty() ? " (" + variant + ")" : ""));
                 
                 mainHandler.post(() -> callback.onSuccess("Artikel erfolgreich in .lager gespeichert"));
             } catch (Exception e) {
