@@ -19,20 +19,56 @@ public class LagerFileStore {
     private static final String TAG = "LagerFileStore";
     private static final String FILE_NAME = "app_data.lager";
     private static final int MAGIC_HEADER = 0x4C475245; // "LGRE"
-    private static final int FORMAT_VERSION = 5;
+    private static final int FORMAT_VERSION = 6;
 
     public static synchronized File getFile(Context context) {
         return new File(context.getFilesDir(), FILE_NAME);
     }
 
+    public static synchronized long nextArticleId(de.smartlager.app.model.LagerData data) {
+        long maxId = System.currentTimeMillis();
+        if (data != null && data.articles != null) {
+            for (Article a : data.articles) {
+                if (a != null && a.id >= maxId) {
+                    maxId = a.id + 1;
+                }
+            }
+        }
+        return maxId;
+    }
+
+    public static synchronized int nextMhdEntryId(Article article) {
+        int maxId = 0;
+        if (article != null && article.mhdEntries != null) {
+            for (MhdEntry m : article.mhdEntries) {
+                if (m != null && m.id > maxId) {
+                    maxId = m.id;
+                }
+            }
+        }
+        return maxId + 1;
+    }
+
+    public static synchronized void appendHistory(de.smartlager.app.model.LagerData data, String action, String details) {
+        if (data == null) return;
+        if (data.history == null) data.history = new ArrayList<>();
+        String time = new SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
+        data.history.add(0, new de.smartlager.app.model.HistoryEntry(time, action, details));
+        if (data.history.size() > 100) {
+            data.history = new ArrayList<>(data.history.subList(0, 100));
+        }
+    }
+
+    public static synchronized void saveDataWithLog(Context context, de.smartlager.app.model.LagerData data, String action, String details) {
+        if (data == null) return;
+        appendHistory(data, action, details);
+        saveData(context, data.articles, data.lagerorte, data.categories, data.history);
+    }
+
     public static synchronized void logAction(Context context, String action, String details) {
         try {
             de.smartlager.app.model.LagerData data = loadData(context);
-            String time = new SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.getDefault()).format(new Date());
-            data.history.add(0, new de.smartlager.app.model.HistoryEntry(time, action, details));
-            if (data.history.size() > 100) {
-                data.history = data.history.subList(0, 100);
-            }
+            appendHistory(data, action, details);
             saveData(context, data.articles, data.lagerorte, data.categories, data.history);
         } catch (Exception e) {
             Log.e(TAG, "Error logging action", e);
@@ -61,8 +97,8 @@ public class LagerFileStore {
             List<String[]> lOrte = lagerorteList != null ? lagerorteList : new ArrayList<>();
             dos.writeInt(lOrte.size());
             for (String[] l : lOrte) {
-                dos.writeUTF(l[0] != null ? l[0] : "");
-                dos.writeUTF(l[1] != null ? l[1] : "");
+                dos.writeUTF(l != null && l.length > 0 && l[0] != null ? l[0] : "");
+                dos.writeUTF(l != null && l.length > 1 && l[1] != null ? l[1] : "");
             }
 
             // 2. Categories
@@ -80,8 +116,9 @@ public class LagerFileStore {
                 dos.writeUTF(a.name != null ? a.name : "");
                 dos.writeUTF(a.category != null ? a.category : "");
                 dos.writeUTF(a.imageUrl != null ? a.imageUrl : "");
-                dos.writeInt(a.menge);
+                dos.writeInt(Math.max(0, a.menge));
                 dos.writeUTF(a.barcode != null ? a.barcode : "");
+                dos.writeInt(Math.max(0, a.minStock));
 
                 List<MhdEntry> mhds = a.mhdEntries != null ? a.mhdEntries : new ArrayList<>();
                 dos.writeInt(mhds.size());
@@ -89,7 +126,7 @@ public class LagerFileStore {
                     dos.writeLong(m.id);
                     dos.writeUTF(m.variant != null ? m.variant : "");
                     dos.writeUTF(m.mhd != null ? m.mhd : "");
-                    dos.writeInt(m.menge);
+                    dos.writeInt(Math.max(0, m.menge));
                     dos.writeUTF(m.lagerort != null ? m.lagerort : "");
                     dos.writeUTF(m.barcode != null ? m.barcode : "");
                 }
@@ -106,6 +143,7 @@ public class LagerFileStore {
 
             dos.flush();
             atomicFile.finishWrite(fos);
+            LagerBackupManager.backup(context);
             Log.d(TAG, "Successfully saved .lager file (Version " + FORMAT_VERSION + ")");
         } catch (Exception e) {
             Log.e(TAG, "Error saving .lager file", e);
@@ -161,6 +199,7 @@ public class LagerFileStore {
                 String img = dis.readUTF();
                 int menge = dis.readInt();
                 String barcode = version >= 3 ? dis.readUTF() : "";
+                int minStock = version >= 6 ? dis.readInt() : 1;
 
                 List<MhdEntry> mhdEntries = new ArrayList<>();
                 int mSize = dis.readInt();
@@ -176,6 +215,7 @@ public class LagerFileStore {
 
                 Article a = new Article(id, name, cat, img, menge);
                 a.barcode = barcode;
+                a.minStock = Math.max(0, minStock);
                 a.mhdEntries = mhdEntries;
                 data.articles.add(a);
             }
@@ -228,7 +268,18 @@ public class LagerFileStore {
                 if (!bc.isEmpty()) {
                     for (Article real : data.articles) {
                         if (real != fallback && real.name != null && !real.name.startsWith("Artikel ")) {
-                            if ((real.barcode != null && real.barcode.equals(bc)) || bc.equals(String.valueOf(real.id))) {
+                            if ((real.barcode != null && de.smartlager.app.utils.BarcodeUtils.matches(real.barcode, bc))
+                                    || bc.equals(String.valueOf(real.id))) {
+                                if (fallback.menge > 0) {
+                                    real.menge += fallback.menge;
+                                }
+                                if (fallback.mhdEntries != null && !fallback.mhdEntries.isEmpty()) {
+                                    if (real.mhdEntries == null) real.mhdEntries = new ArrayList<>();
+                                    for (MhdEntry entry : fallback.mhdEntries) {
+                                        entry.id = nextMhdEntryId(real);
+                                        real.mhdEntries.add(entry);
+                                    }
+                                }
                                 toRemove.add(fallback);
                                 break;
                             }

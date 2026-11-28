@@ -1,12 +1,15 @@
 package de.smartlager.app.ui.dialogs;
 
 import android.content.Context;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
-import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import de.smartlager.app.data.repository.LagerRepository;
 
 import java.util.List;
@@ -18,16 +21,19 @@ public class LagerortDialogHelper {
     }
 
     public static void showAddLagerortDialog(Context context, OnLagerortChangedListener listener) {
+        int pad = (int) (20 * context.getResources().getDisplayMetrics().density);
         LinearLayout layout = new LinearLayout(context);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(60, 20, 60, 0);
+        layout.setPadding(pad, pad / 2, pad, 0);
 
-        final MaterialAutoCompleteTextView etName = new MaterialAutoCompleteTextView(context);
-        etName.setHint("Name (z.B. Keller / Lager)");
+        TextInputLayout tilName = new TextInputLayout(context, null, com.google.android.material.R.style.Widget_MaterialComponents_TextInputLayout_OutlinedBox_ExposedDropdownMenu);
+        tilName.setHint("Name (z. B. Keller / Gefrierschrank)");
+        MaterialAutoCompleteTextView etName = new MaterialAutoCompleteTextView(tilName.getContext());
         etName.setThreshold(1);
         etName.setOnClickListener(v -> etName.showDropDown());
         etName.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) etName.showDropDown(); });
-        layout.addView(etName);
+        tilName.addView(etName);
+        layout.addView(tilName, fieldParams(context));
 
         LagerRepository.fetchLagerortNames(new LagerRepository.Callback<List<String>>() {
             @Override public void onResult(List<String> names) {
@@ -36,64 +42,103 @@ public class LagerortDialogHelper {
             @Override public void onError(String msg) {}
         });
 
-        final EditText etBarcode = new EditText(context);
-        etBarcode.setHint("Barcode (optional)");
-        layout.addView(etBarcode);
+        TextInputLayout tilBarcode = new TextInputLayout(context, null, com.google.android.material.R.style.Widget_MaterialComponents_TextInputLayout_OutlinedBox);
+        tilBarcode.setHint("Barcode / Etikett (optional)");
+        TextInputEditText etBarcode = new TextInputEditText(tilBarcode.getContext());
+        tilBarcode.addView(etBarcode);
+        layout.addView(tilBarcode, fieldParams(context));
 
-        new MaterialAlertDialogBuilder(context)
+        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
             .setTitle("Neuer Lagerort")
             .setView(layout)
-            .setPositiveButton("Speichern", (d, w) -> {
-                String name = etName.getText().toString().trim();
-                String bc = etBarcode.getText().toString().trim();
-                if (!name.isEmpty()) {
-                    LagerRepository.upsertLagerort(name, bc, -1, new LagerRepository.Callback<Void>() {
-                        @Override public void onResult(Void r) {
-                            Toast.makeText(context, "Gespeichert", Toast.LENGTH_SHORT).show();
-                            if (listener != null) listener.onChanged();
-                        }
-                        @Override public void onError(String msg) {
-                            Toast.makeText(context, "Fehler: " + msg, Toast.LENGTH_SHORT).show();
-                        }
-                    });
-                }
-            })
+            .setPositiveButton("Speichern", null)
             .setNegativeButton("Abbrechen", null)
-            .show();
+            .create();
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String name = etName.getText() != null ? etName.getText().toString().trim() : "";
+            String bc = etBarcode.getText() != null ? etBarcode.getText().toString().trim() : "";
+            if (name.isEmpty()) {
+                tilName.setError("Name erforderlich");
+                return;
+            }
+            tilName.setError(null);
+            LagerRepository.upsertLagerort(name, bc, -1, new LagerRepository.Callback<Void>() {
+                @Override public void onResult(Void r) {
+                    dialog.dismiss();
+                    Toast.makeText(context, "Lagerort gespeichert", Toast.LENGTH_SHORT).show();
+                    if (listener != null) listener.onChanged();
+                }
+                @Override public void onError(String msg) {
+                    Toast.makeText(context, "Fehler: " + msg, Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 
     public static void showEditLagerortDialog(Context context, long id, String currentName, String currentBarcode, OnLagerortChangedListener listener) {
+        int pad = (int) (20 * context.getResources().getDisplayMetrics().density);
         LinearLayout layout = new LinearLayout(context);
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(60, 20, 60, 0);
+        layout.setPadding(pad, pad / 2, pad, 0);
 
-        final EditText etName = new EditText(context);
-        etName.setHint("Name");
+        TextInputLayout tilName = new TextInputLayout(context, null, com.google.android.material.R.style.Widget_MaterialComponents_TextInputLayout_OutlinedBox);
+        tilName.setHint("Name");
+        TextInputEditText etName = new TextInputEditText(tilName.getContext());
         etName.setText(currentName);
-        layout.addView(etName);
+        tilName.addView(etName);
+        layout.addView(tilName, fieldParams(context));
 
-        final EditText etBarcode = new EditText(context);
-        etBarcode.setHint("Barcode");
+        TextInputLayout tilBarcode = new TextInputLayout(context, null, com.google.android.material.R.style.Widget_MaterialComponents_TextInputLayout_OutlinedBox);
+        tilBarcode.setHint("Barcode / Etikett (optional)");
+        TextInputEditText etBarcode = new TextInputEditText(tilBarcode.getContext());
         etBarcode.setText(currentBarcode);
-        layout.addView(etBarcode);
+        tilBarcode.addView(etBarcode);
+        layout.addView(tilBarcode, fieldParams(context));
 
-        new MaterialAlertDialogBuilder(context)
+        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
             .setTitle("Lagerort bearbeiten")
             .setView(layout)
-            .setPositiveButton("Speichern", (d, w) -> {
-                String name = etName.getText().toString().trim();
-                String bc = etBarcode.getText().toString().trim();
-                LagerRepository.upsertLagerort(name, bc, id, new LagerRepository.Callback<Void>() {
+            .setNeutralButton("Löschen", (d, w) ->
+                LagerRepository.deleteLagerort(id, new LagerRepository.Callback<Void>() {
                     @Override public void onResult(Void r) {
-                        Toast.makeText(context, "Aktualisiert", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Lagerort gelöscht", Toast.LENGTH_SHORT).show();
                         if (listener != null) listener.onChanged();
                     }
                     @Override public void onError(String msg) {
                         Toast.makeText(context, "Fehler: " + msg, Toast.LENGTH_SHORT).show();
                     }
-                });
-            })
+                })
+            )
+            .setPositiveButton("Speichern", null)
             .setNegativeButton("Abbrechen", null)
-            .show();
+            .create();
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String name = etName.getText() != null ? etName.getText().toString().trim() : "";
+            String bc = etBarcode.getText() != null ? etBarcode.getText().toString().trim() : "";
+            if (name.isEmpty()) {
+                tilName.setError("Name erforderlich");
+                return;
+            }
+            tilName.setError(null);
+            LagerRepository.upsertLagerort(name, bc, id, new LagerRepository.Callback<Void>() {
+                @Override public void onResult(Void r) {
+                    dialog.dismiss();
+                    Toast.makeText(context, "Aktualisiert", Toast.LENGTH_SHORT).show();
+                    if (listener != null) listener.onChanged();
+                }
+                @Override public void onError(String msg) {
+                    Toast.makeText(context, "Fehler: " + msg, Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
+    }
+
+    private static LinearLayout.LayoutParams fieldParams(Context context) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = (int) (10 * context.getResources().getDisplayMetrics().density);
+        return params;
     }
 }

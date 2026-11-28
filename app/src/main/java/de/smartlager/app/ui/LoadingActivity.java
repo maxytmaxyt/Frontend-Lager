@@ -2,6 +2,8 @@ package de.smartlager.app.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,11 +12,13 @@ import de.smartlager.app.R;
 import de.smartlager.app.data.storage.OpenFoodFactsDbHelper;
 import de.smartlager.app.utils.PermissionUtils;
 
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class LoadingActivity extends AppCompatActivity {
 
     private static final int PERM_CODE = 123;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,12 +30,11 @@ public class LoadingActivity extends AppCompatActivity {
         tvStatus.setText("Berechtigungen werden geprüft...");
 
         // Open Food Facts Datenbank beim App-Start im Hintergrund sicherstellen
-        Executors.newSingleThreadExecutor().execute(() ->
-            OpenFoodFactsDbHelper.ensureDatabaseExists(getApplicationContext())
-        );
+        executor.execute(() -> OpenFoodFactsDbHelper.ensureDatabaseExists(getApplicationContext()));
 
         if (PermissionUtils.hasAllPermissions(this)) {
-            new android.os.Handler().postDelayed(this::startMainActivity, 500);
+            tvStatus.setText("SmartLager wird gestartet...");
+            new Handler(Looper.getMainLooper()).postDelayed(this::startMainActivity, 350);
         } else {
             PermissionUtils.requestAll(this, PERM_CODE);
         }
@@ -45,8 +48,14 @@ public class LoadingActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onDestroy() {
+        executor.shutdownNow();
+        super.onDestroy();
+    }
+
     private void startMainActivity() {
-        if (isFinishing()) return;
+        if (isFinishing() || isDestroyed()) return;
         Intent intent = new Intent(this, MainActivity.class);
         startActivity(intent);
         finish();

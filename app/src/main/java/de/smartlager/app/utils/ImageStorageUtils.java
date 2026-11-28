@@ -47,9 +47,11 @@ public class ImageStorageUtils {
                         return;
                     }
 
-                    String fileName = "prod_" + barcode + ".jpg";
+                    String safeBarcode = BarcodeUtils.normalize(barcode).replaceAll("[^a-zA-Z0-9_-]", "_");
+                    if (safeBarcode.isEmpty()) safeBarcode = String.valueOf(System.currentTimeMillis());
+                    String fileName = "prod_" + safeBarcode + ".jpg";
                     File file = new File(context.getFilesDir(), fileName);
-                    
+
                     try (FileOutputStream fos = new FileOutputStream(file)) {
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 90, fos);
                         callback.onSaved(file.getAbsolutePath());

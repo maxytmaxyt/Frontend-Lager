@@ -17,7 +17,8 @@ class RoomRepository(context: Context) {
                 category = a.category ?: "",
                 imageUrl = a.imageUrl ?: "",
                 barcode = a.barcode ?: "",
-                menge = a.menge
+                menge = a.menge,
+                minStock = a.minStock
             )
         }
         articleDao.deleteAll()
@@ -28,6 +29,7 @@ class RoomRepository(context: Context) {
         articleDao.getAllArticles().map { e ->
             val a = Article(e.id, e.name, e.category, e.imageUrl, e.menge)
             a.barcode = e.barcode
+            a.minStock = e.minStock
             a
         }
     }
@@ -40,7 +42,8 @@ class RoomRepository(context: Context) {
                 category = article.category ?: "",
                 imageUrl = article.imageUrl ?: "",
                 barcode = article.barcode ?: "",
-                menge = article.menge
+                menge = article.menge,
+                minStock = article.minStock
             )
         )
     }

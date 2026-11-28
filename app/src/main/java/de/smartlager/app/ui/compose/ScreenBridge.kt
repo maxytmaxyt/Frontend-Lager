@@ -15,7 +15,8 @@ fun ComponentActivity.setArticleListContent(
     onBackClick: () -> Unit,
     onEditArticle: (Article) -> Unit,
     onEditStock: (Article, MhdEntry) -> Unit,
-    onAddManualArticle: () -> Unit
+    onAddManualArticle: () -> Unit,
+    onQuickStockDelta: (Article, Int) -> Unit
 ) {
     setContent {
         LagerverwaltungTheme {
@@ -27,7 +28,8 @@ fun ComponentActivity.setArticleListContent(
                 onBackClick = onBackClick,
                 onEditArticle = onEditArticle,
                 onEditStock = onEditStock,
-                onAddManualArticle = onAddManualArticle
+                onAddManualArticle = onAddManualArticle,
+                onQuickStockDelta = onQuickStockDelta
             )
         }
     }
@@ -35,11 +37,16 @@ fun ComponentActivity.setArticleListContent(
 
 fun ComponentActivity.setShoppingListContent(
     items: SnapshotStateList<Article>,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onRestockOne: (Article) -> Unit
 ) {
     setContent {
         LagerverwaltungTheme {
-            ShoppingListScreen(items = items, onBackClick = onBackClick)
+            ShoppingListScreen(
+                items = items,
+                onBackClick = onBackClick,
+                onRestockOne = onRestockOne
+            )
         }
     }
 }

@@ -7,11 +7,11 @@ import de.smartlager.app.data.storage.LagerFileStore;
 import de.smartlager.app.model.Article;
 import de.smartlager.app.model.LagerData;
 import de.smartlager.app.model.MhdEntry;
+import de.smartlager.app.utils.BarcodeUtils;
 import de.smartlager.app.utils.ProductCategory;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -34,7 +34,7 @@ public class ArticleCreator {
         final String lagerort,
         final ArticleCallback callback
     ) {
-        createComplete(context, barcode, name, variant, category, imageUrl, lagerort, 1, callback);
+        createComplete(context, barcode, name, variant, category, imageUrl, lagerort, 1, "", callback);
     }
 
     public static void createComplete(
@@ -48,7 +48,7 @@ public class ArticleCreator {
         final int qty,
         final ArticleCallback callback
     ) {
-        createComplete(context, barcode, name, variant, category, imageUrl, lagerort, qty, "2025-12-31", callback);
+        createComplete(context, barcode, name, variant, category, imageUrl, lagerort, qty, "", callback);
     }
 
     public static void createManual(
@@ -63,7 +63,7 @@ public class ArticleCreator {
         createComplete(context, null, name, variant, category, "", lagerort, qty, "", callback);
     }
 
-    private static void createComplete(
+    public static void createComplete(
         final Context context,
         final String barcode,
         final String name,
@@ -77,37 +77,69 @@ public class ArticleCreator {
     ) {
         executor.execute(() -> {
             try {
+                String cleanName = name == null ? "" : name.trim();
+                if (cleanName.isEmpty()) {
+                    mainHandler.post(() -> {
+                        if (callback != null) callback.onError("Artikelname darf nicht leer sein");
+                    });
+                    return;
+                }
+
                 Context ctx = context.getApplicationContext();
                 LagerData data = LagerFileStore.loadData(ctx);
                 boolean categoryMissing = category == null || category.trim().isEmpty() || category.equalsIgnoreCase("Unsortiert");
                 String normalizedCategory = categoryMissing
-                    ? ProductCategory.suggest(category, name, java.util.Collections.emptyList(), data.articles, data.categories)
+                    ? ProductCategory.suggest(category, cleanName, java.util.Collections.emptyList(), data.articles, data.categories)
                     : ProductCategory.display(category);
+
+                String cleanBarcode = BarcodeUtils.normalize(barcode);
+                String cleanVariant = variant != null && !variant.trim().isEmpty() ? variant.trim() : "Standard";
+                String cleanLagerort = lagerort != null ? lagerort.trim() : "";
+                String cleanMhd = MhdEntry.formatMhd(mhd);
 
                 Article existingArt = null;
                 for (Article a : data.articles) {
-                    if (barcodeMatches(a.barcode, barcode) || hasBarcode(a, barcode) ||
-                        normalizeProductName(a.name).equals(normalizeProductName(name))) {
+                    if ((!cleanBarcode.isEmpty() && (BarcodeUtils.matches(a.barcode, cleanBarcode) || hasBarcode(a, cleanBarcode))) ||
+                        BarcodeUtils.normalizeProductName(a.name).equals(BarcodeUtils.normalizeProductName(cleanName))) {
                         existingArt = a;
                         break;
                     }
                 }
 
-                int addQty = qty > 0 ? qty : 1;
+                int addQty = Math.max(1, qty);
 
                 if (existingArt != null) {
                     existingArt.category = ProductCategory.display(existingArt.category);
-                    if (existingArt.barcode == null || existingArt.barcode.isEmpty()) {
-                        existingArt.barcode = barcode;
+                    if ((existingArt.barcode == null || existingArt.barcode.isEmpty()) && !cleanBarcode.isEmpty()) {
+                        existingArt.barcode = cleanBarcode;
+                    }
+                    if ((existingArt.imageUrl == null || existingArt.imageUrl.isEmpty()) && imageUrl != null && !imageUrl.trim().isEmpty()) {
+                        existingArt.imageUrl = imageUrl.trim();
                     }
                     existingArt.menge += addQty;
                     if (existingArt.mhdEntries == null) existingArt.mhdEntries = new ArrayList<>();
-                    existingArt.mhdEntries.add(new MhdEntry(existingArt.mhdEntries.size() + 1, variant != null && !variant.isEmpty() ? variant : "Standard", mhd, addQty, lagerort, barcode));
+                    existingArt.mhdEntries.add(new MhdEntry(
+                        LagerFileStore.nextMhdEntryId(existingArt),
+                        cleanVariant,
+                        cleanMhd,
+                        addQty,
+                        cleanLagerort,
+                        cleanBarcode
+                    ));
                 } else {
                     List<MhdEntry> mhdList = new ArrayList<>();
-                    mhdList.add(new MhdEntry(1, variant != null && !variant.isEmpty() ? variant : "Standard", mhd, addQty, lagerort, barcode));
-                    Article newArt = new Article(System.currentTimeMillis(), name, normalizedCategory, imageUrl, addQty, null, false, new ArrayList<>());
-                    newArt.barcode = barcode;
+                    mhdList.add(new MhdEntry(1, cleanVariant, cleanMhd, addQty, cleanLagerort, cleanBarcode));
+                    Article newArt = new Article(
+                        LagerFileStore.nextArticleId(data),
+                        cleanName,
+                        normalizedCategory,
+                        imageUrl != null ? imageUrl.trim() : "",
+                        addQty,
+                        null,
+                        false,
+                        new ArrayList<>()
+                    );
+                    newArt.barcode = cleanBarcode;
                     newArt.mhdEntries = mhdList;
                     data.articles.add(newArt);
 
@@ -123,51 +155,42 @@ public class ArticleCreator {
                     }
                 }
 
-                if (lagerort != null && !lagerort.isEmpty()) {
+                if (!cleanLagerort.isEmpty()) {
                     boolean loFound = false;
                     for (String[] l : data.lagerorte) {
-                        if (l[0].equalsIgnoreCase(lagerort)) {
+                        if (l != null && l.length > 0 && l[0].equalsIgnoreCase(cleanLagerort)) {
                             loFound = true;
                             break;
                         }
                     }
                     if (!loFound) {
-                        data.lagerorte.add(new String[]{lagerort, barcode});
+                        data.lagerorte.add(new String[]{cleanLagerort, ""});
                     }
                 }
 
-                LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
-                LagerFileStore.logAction(ctx, "Artikel angelegt", name + (variant != null && !variant.isEmpty() ? " (" + variant + ")" : ""));
+                LagerFileStore.saveDataWithLog(
+                    ctx,
+                    data,
+                    "Artikel angelegt",
+                    cleanName + (!cleanVariant.equals("Standard") ? " (" + cleanVariant + ")" : "") + " · " + addQty + "x"
+                );
 
-                mainHandler.post(() -> callback.onSuccess("Artikel erfolgreich in .lager gespeichert"));
+                mainHandler.post(() -> {
+                    if (callback != null) callback.onSuccess("Artikel erfolgreich gespeichert");
+                });
             } catch (Exception e) {
-                mainHandler.post(() -> callback.onError("Fehler beim Speichern: " + e.getMessage()));
+                mainHandler.post(() -> {
+                    if (callback != null) callback.onError("Fehler beim Speichern: " + e.getMessage());
+                });
             }
         });
     }
 
     private static boolean hasBarcode(Article article, String barcode) {
-        if (article.mhdEntries == null) return false;
+        if (article.mhdEntries == null || barcode == null || barcode.isEmpty()) return false;
         for (MhdEntry entry : article.mhdEntries) {
-            if (barcodeMatches(entry.barcode, barcode)) return true;
+            if (BarcodeUtils.matches(entry.barcode, barcode)) return true;
         }
         return false;
-    }
-
-    private static boolean barcodeMatches(String first, String second) {
-        if (first == null || second == null) return false;
-        String a = first.trim().replaceAll("[\\s-]", "");
-        String b = second.trim().replaceAll("[\\s-]", "");
-        if (a.isEmpty() || b.isEmpty()) return false;
-        return a.equalsIgnoreCase(b) ||
-            (a.length() == 13 && a.charAt(0) == '0' && a.substring(1).equals(b)) ||
-            (b.length() == 13 && b.charAt(0) == '0' && b.substring(1).equals(a));
-    }
-
-    private static String normalizeProductName(String name) {
-        if (name == null) return "";
-        return name.toLowerCase(Locale.ROOT)
-            .replaceAll("(?i)\\b\\d+(?:[.,]\\d+)?\\s*(?:kg|g|mg|ml|l|cl)\\b", " ")
-            .replaceAll("[^\\p{L}\\p{N}]+", " ").trim().replaceAll("\\s+", " ");
     }
 }

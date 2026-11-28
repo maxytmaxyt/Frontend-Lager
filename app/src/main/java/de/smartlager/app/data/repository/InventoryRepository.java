@@ -38,6 +38,10 @@ public class InventoryRepository {
         ArticleRepository.updateArticle(context, id, name, category, imageUrl, adaptArticleCallback(callback));
     }
 
+    public static void updateArticle(final Context context, long id, String name, String category, String imageUrl, int minStock, final ApiCallback callback) {
+        ArticleRepository.updateArticle(context, id, name, category, imageUrl, minStock, adaptArticleCallback(callback));
+    }
+
     public static void deleteArticle(final Context context, long id, boolean force, final ApiCallback callback) {
         ArticleRepository.deleteArticle(context, id, force, adaptArticleCallback(callback));
     }

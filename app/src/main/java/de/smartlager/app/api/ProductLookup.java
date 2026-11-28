@@ -10,6 +10,7 @@ import de.smartlager.app.model.Article;
 import de.smartlager.app.model.LagerData;
 import de.smartlager.app.model.MhdEntry;
 import de.smartlager.app.model.OffProduct;
+import de.smartlager.app.utils.BarcodeUtils;
 import de.smartlager.app.utils.ProductCategory;
 
 import java.util.concurrent.ExecutorService;
@@ -28,7 +29,12 @@ public class ProductLookup {
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     public static void lookup(final Context context, final String barcode, final LookupCallback callback) {
-        Log.d(TAG, "Starting lookup for barcode: " + barcode);
+        String cleanBarcode = BarcodeUtils.normalize(barcode);
+        Log.d(TAG, "Starting lookup for barcode: " + cleanBarcode);
+        if (cleanBarcode.isEmpty()) {
+            mainHandler.post(callback::onNotFound);
+            return;
+        }
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
@@ -42,7 +48,7 @@ public class ProductLookup {
                 for (Article a : data.articles) {
                     if (a.mhdEntries != null) {
                         for (MhdEntry m : a.mhdEntries) {
-                            if (barcodeMatches(m.barcode, barcode)) {
+                            if (BarcodeUtils.matches(m.barcode, cleanBarcode)) {
                                 matchedArticle = a;
                                 matchedVariant = m.variant;
                                 matchedStock = a.menge;
@@ -53,8 +59,8 @@ public class ProductLookup {
                     }
 
                     // Check if barcode matches article barcode, name, ID, or variant
-                    if (barcodeMatches(a.barcode, barcode) ||
-                        (a.name != null && (a.name.equalsIgnoreCase(barcode) || String.valueOf(a.id).equals(barcode)))) {
+                    if (BarcodeUtils.matches(a.barcode, cleanBarcode) ||
+                        (a.name != null && (a.name.equalsIgnoreCase(cleanBarcode) || String.valueOf(a.id).equals(cleanBarcode)))) {
                         matchedArticle = a;
                         matchedStock = a.menge;
                         if (a.mhdEntries != null) {
@@ -70,7 +76,7 @@ public class ProductLookup {
                     }
                     if (a.mhdEntries != null) {
                         for (MhdEntry m : a.mhdEntries) {
-                            if (m.variant != null && m.variant.equalsIgnoreCase(barcode)) {
+                            if (m.variant != null && m.variant.equalsIgnoreCase(cleanBarcode)) {
                                 matchedArticle = a;
                                 matchedVariant = m.variant;
                                 matchedStock = a.menge;
@@ -82,7 +88,7 @@ public class ProductLookup {
                 }
 
                 if (matchedArticle != null) {
-                    Log.d(TAG, "Internal match found for barcode " + barcode + ": " + matchedArticle.name);
+                    Log.d(TAG, "Internal match found for barcode " + cleanBarcode + ": " + matchedArticle.name);
                     final String name = matchedArticle.name;
                     final String cat = matchedArticle.category;
                     final String img = matchedArticle.imageUrl;
@@ -90,15 +96,15 @@ public class ProductLookup {
                     final String var = matchedVariant;
 
                     if (var == null || var.trim().isEmpty() || var.equalsIgnoreCase("Standard")) {
-                        OffProduct offProduct = OpenFoodFactsDbHelper.findProductByBarcode(ctx, barcode);
+                        OffProduct offProduct = OpenFoodFactsDbHelper.findProductByBarcode(ctx, cleanBarcode);
                         String resolvedVariant = (offProduct != null && !offProduct.weight.isEmpty()) ? offProduct.weight : var;
                         mainHandler.post(() -> callback.onSuccess(name, resolvedVariant, cat, img, stock, true));
                         return;
                     }
                     mainHandler.post(() -> callback.onSuccess(name, var, cat, img, stock, true));
                 } else {
-                    Log.d(TAG, "No internal match for barcode " + barcode + ". Searching local SQLite database openfoodfacts.db.");
-                    OffProduct offProduct = OpenFoodFactsDbHelper.findProductByBarcode(ctx, barcode);
+                    Log.d(TAG, "No internal match for barcode " + cleanBarcode + ". Searching local SQLite database openfoodfacts.db.");
+                    OffProduct offProduct = OpenFoodFactsDbHelper.findProductByBarcode(ctx, cleanBarcode);
                     if (offProduct != null) {
                         String name = offProduct.getDisplayName();
                         String variant = offProduct.weight;
@@ -109,10 +115,10 @@ public class ProductLookup {
                                 data.articles,
                                 data.categories
                         );
-                        Log.d(TAG, "SQLite OFF match found for barcode " + barcode + ": " + name);
+                        Log.d(TAG, "SQLite OFF match found for barcode " + cleanBarcode + ": " + name);
                         mainHandler.post(() -> callback.onSuccess(name, variant, category, "", 0, false));
                     } else {
-                        Log.w(TAG, "Barcode " + barcode + " not found in local SQLite database.");
+                        Log.w(TAG, "Barcode " + cleanBarcode + " not found in local SQLite database.");
                         mainHandler.post(callback::onNotFound);
                     }
                 }
@@ -121,14 +127,5 @@ public class ProductLookup {
                 mainHandler.post(() -> callback.onError("Lokaler Suchfehler: " + e.getMessage()));
             }
         });
-    }
-
-    private static boolean barcodeMatches(String storedBarcode, String scannedBarcode) {
-        if (storedBarcode == null || scannedBarcode == null) return false;
-        String stored = storedBarcode.trim().replaceAll("[\\s-]", "");
-        String scanned = scannedBarcode.trim().replaceAll("[\\s-]", "");
-        if (stored.equalsIgnoreCase(scanned)) return true;
-        return stored.length() == 13 && stored.charAt(0) == '0' && stored.substring(1).equals(scanned) ||
-            scanned.length() == 13 && scanned.charAt(0) == '0' && scanned.substring(1).equals(stored);
     }
 }

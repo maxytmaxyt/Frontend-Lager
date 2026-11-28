@@ -50,7 +50,7 @@ public final class ProductCategory {
 
         if (existingArticles != null && !normalizedName.isEmpty()) {
             for (Article article : existingArticles) {
-                if (normalizeProductName(article.name).equals(normalizedName) && isUsable(article.category)) {
+                if (article != null && normalizeProductName(article.name).equals(normalizedName) && isUsable(article.category)) {
                     return article.category.trim();
                 }
             }

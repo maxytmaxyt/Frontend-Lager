@@ -6,74 +6,91 @@
     android:layout_height="match_parent"
     android:background="@color/background">
 
-    <!-- AppBar mit modernem Design -->
+    <!-- Moderner Header mit Gradient -->
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/primary"
+        android:background="@drawable/bg_header_gradient"
         app:elevation="0dp">
 
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:titleTextColor="@color/on_primary">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="18dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="16dp">
 
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:paddingEnd="16dp">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="12dp"
+                app:cardBackgroundColor="#26FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp">
 
-                <!-- Logo-Bereich links -->
-                <LinearLayout
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_logo_box"
+                    app:tint="@color/on_primary" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Lager-Terminal"
-                        android:textColor="@color/on_primary"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvServerStatus"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="● Bereit &amp; Synchronisiert"
-                        android:textColor="#90EE90"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-                <!-- Einstellungen Button rechts -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnToolbarSettings"
-                    style="@style/Widget.MaterialComponents.Button.TextButton.Icon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:text="Einstellungen"
+                    android:text="@string/app_name"
                     android:textColor="@color/on_primary"
-                    android:textSize="13sp"
-                    app:icon="@android:drawable/ic_menu_preferences"
-                    app:iconTint="@color/on_primary" />
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
-            </RelativeLayout>
+                <TextView
+                    android:id="@+id/tvServerStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="● Lokal aktiv · API Port 5000"
+                    android:textColor="#CCFBF1"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
-        </com.google.android.material.appbar.MaterialToolbar>
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnToolbarSettings"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="#26FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/admin_title"
+                    android:src="@drawable/ic_settings"
+                    app:tint="@color/on_primary" />
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
 
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -82,110 +99,168 @@
             android:orientation="vertical"
             android:padding="@dimen/page_padding">
 
-            <!-- Sektion: Schnellzugriffe -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="HAUPTFUNKTIONEN"
-                style="@style/SectionTitle" />
-
-            <!-- Wareneingang mit Barcode – großer Highlight-Button -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnAddStock"
+            <!-- Statistik-Übersicht (antippbar) -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="76dp"
-                android:layout_marginBottom="10dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/status_add"
-                app:strokeWidth="0dp">
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:orientation="horizontal">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingHorizontal="20dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@android:drawable/ic_input_add"
-                        app:tint="#FFFFFF"
-                        android:importantForAccessibility="no" />
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardStatArtikel"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="@color/divider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
                         android:orientation="vertical"
-                        android:layout_marginStart="16dp">
+                        android:padding="10dp">
 
                         <TextView
+                            android:id="@+id/tvStatArtikelCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Wareneingang mit Barcode"
-                            android:textColor="#FFFFFF"
-                            android:textSize="16sp"
+                            android:text="—"
+                            android:textColor="@color/primary"
+                            android:textSize="22sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Scannen &amp; Bestand buchen"
-                            android:textColor="#CCFFFFFF"
-                            android:textSize="12sp" />
+                            android:layout_marginTop="2dp"
+                            android:text="Artikel"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
 
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:src="@android:drawable/arrow_down_float"
-                        android:rotation="-90"
-                        app:tint="#80FFFFFF"
-                        android:importantForAccessibility="no" />
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardStatBestand"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_marginHorizontal="5dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="@color/divider"
+                    app:strokeWidth="1dp">
 
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="10dp">
 
-            <!-- Artikel OHNE Barcode anlegen (Super Wichtig für Gefriergut, Gulasch, Boxen etc.) -->
+                        <TextView
+                            android:id="@+id/tvStatBestandCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="—"
+                            android:textColor="@color/success"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Einheiten"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardStatKat"
+                    android:layout_width="0dp"
+                    android:layout_height="84dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="@color/divider"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:id="@+id/tvStatKatCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="—"
+                            android:textColor="@color/secondary"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Kategorien"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <!-- Dynamisches Hinweis-Banner (MHD / Einkaufsliste) -->
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnAddManual"
+                android:id="@+id/cardAlertBanner"
                 android:layout_width="match_parent"
-                android:layout_height="72dp"
-                android:layout_marginBottom="10dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="2dp"
-                app:strokeWidth="1.5dp"
-                app:strokeColor="@color/primary"
-                app:cardBackgroundColor="@color/surface">
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/badge_yellow_bg"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#F59E0B"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal"
+                    android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:paddingHorizontal="16dp">
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="12dp">
 
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        app:cardCornerRadius="10dp"
-                        app:cardBackgroundColor="@color/badge_blue_bg"
-                        app:cardElevation="0dp"
-                        android:layout_marginEnd="14dp">
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:src="@android:drawable/ic_input_add"
-                            app:tint="@color/primary"
-                            android:importantForAccessibility="no" />
-                    </com.google.android.material.card.MaterialCardView>
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginEnd="12dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_calendar"
+                        app:tint="@color/warning" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -194,121 +269,329 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/tvAlertTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="+ Artikel ohne Barcode anlegen"
-                            android:textColor="@color/primary"
-                            android:textSize="15sp"
+                            android:textColor="#92400E"
+                            android:textSize="13sp"
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/tvAlertSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Z.B. Selbstgekochtes, Gulasch-Boxen &amp; Gefriergut"
-                            android:textColor="@color/text_secondary"
+                            android:layout_marginTop="1dp"
+                            android:textColor="#B45309"
                             android:textSize="12sp" />
                     </LinearLayout>
 
                     <ImageView
                         android:layout_width="18dp"
                         android:layout_height="18dp"
-                        android:src="@android:drawable/arrow_down_float"
-                        android:rotation="-90"
-                        app:tint="@color/primary"
-                        android:importantForAccessibility="no" />
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="#92400E" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Zweier-Zeile: Entnahme + Bestandsliste -->
+            <!-- Sektion: Schnellzugriffe -->
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="WARENBEWEGUNG" />
+
+            <!-- Wareneingang mit Barcode – großer Hero-Button -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnAddStock"
+                android:layout_width="match_parent"
+                android:layout_height="84dp"
+                android:layout_marginBottom="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="3dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_hero_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="18dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        app:cardBackgroundColor="#26FFFFFF"
+                        app:cardCornerRadius="13dp"
+                        app:cardElevation="0dp">
+
+                        <ImageView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_barcode_scan"
+                            app:tint="#FFFFFF" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Wareneingang per Barcode"
+                            android:textColor="#FFFFFF"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Scannen, MHD erfassen &amp; einbuchen"
+                            android:textColor="#CCFBF1"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="#CCFFFFFF" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Zweier-Zeile: Ohne Barcode + Entnahme -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="10dp">
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal">
 
                 <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnRemoveStock"
+                    android:id="@+id/btnAddManual"
                     android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
+                    android:layout_height="112dp"
                     android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
                     app:strokeColor="@color/divider"
-                    app:cardBackgroundColor="@color/surface">
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:orientation="vertical"
-                        android:gravity="center"
-                        android:padding="12dp">
+                        android:padding="14dp">
 
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="40dp"
                             android:layout_height="40dp"
-                            app:cardCornerRadius="10dp"
-                            app:cardBackgroundColor="@color/badge_red_bg"
-                            app:cardElevation="0dp"
-                            android:layout_marginBottom="6dp">
+                            android:layout_marginBottom="10dp"
+                            app:cardBackgroundColor="@color/badge_teal_bg"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
+
                             <ImageView
                                 android:layout_width="22dp"
                                 android:layout_height="22dp"
                                 android:layout_gravity="center"
-                                android:src="@android:drawable/ic_delete"
-                                app:tint="@color/status_remove"
-                                android:importantForAccessibility="no" />
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_add_box"
+                                app:tint="@color/primary" />
                         </com.google.android.material.card.MaterialCardView>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Entnahme"
+                            android:text="Ohne Barcode"
                             android:textColor="@color/text_main"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Gefriergut &amp; Boxen"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnRemoveStock"
+                    android:layout_width="0dp"
+                    android:layout_height="112dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="@color/divider"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginBottom="10dp"
+                            app:cardBackgroundColor="@color/badge_red_bg"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_remove_box"
+                                app:tint="@color/status_remove" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Warenausgang"
+                            android:textColor="@color/text_main"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Bestand entnehmen"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <!-- Zweier-Zeile: Neu anlegen (Barcode) + Bestandsliste -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnCreateArticle"
+                    android:layout_width="0dp"
+                    android:layout_height="112dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="@color/divider"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginBottom="10dp"
+                            app:cardBackgroundColor="@color/badge_blue_bg"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_camera"
+                                app:tint="@color/secondary" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Artikel anlegen"
+                            android:textColor="@color/text_main"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Mit Barcode erfassen"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnViewArticles"
                     android:layout_width="0dp"
-                    android:layout_height="100dp"
-                    android:layout_weight="1"
+                    android:layout_height="112dp"
                     android:layout_marginStart="5dp"
+                    android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
                     app:strokeColor="@color/divider"
-                    app:cardBackgroundColor="@color/surface">
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:gravity="center_vertical"
                         android:orientation="vertical"
-                        android:gravity="center"
-                        android:padding="12dp">
+                        android:padding="14dp">
 
                         <com.google.android.material.card.MaterialCardView
                             android:layout_width="40dp"
                             android:layout_height="40dp"
-                            app:cardCornerRadius="10dp"
+                            android:layout_marginBottom="10dp"
                             app:cardBackgroundColor="@color/badge_yellow_bg"
-                            app:cardElevation="0dp"
-                            android:layout_marginBottom="6dp">
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
+
                             <ImageView
                                 android:layout_width="22dp"
                                 android:layout_height="22dp"
                                 android:layout_gravity="center"
-                                android:src="@android:drawable/ic_menu_sort_by_size"
-                                app:tint="@color/status_list"
-                                android:importantForAccessibility="no" />
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_inventory"
+                                app:tint="@color/status_list" />
                         </com.google.android.material.card.MaterialCardView>
 
                         <TextView
@@ -316,144 +599,124 @@
                             android:layout_height="wrap_content"
                             android:text="Bestandsliste"
                             android:textColor="@color/text_main"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Suchen &amp; verwalten"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
 
-            <!-- Artikel neu anlegen (Standard) -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnCreateArticle"
-                android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginBottom="12dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="1dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="@color/divider"
-                app:cardBackgroundColor="@color/surface">
+            <!-- Navigation: Einkaufsliste, Historie & Verwaltung -->
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LISTEN &amp; SYSTEM" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingHorizontal="16dp">
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        app:cardCornerRadius="8dp"
-                        app:cardBackgroundColor="@color/badge_blue_bg"
-                        app:cardElevation="0dp"
-                        android:layout_marginEnd="12dp">
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:src="@android:drawable/ic_input_add"
-                            app:tint="@color/status_create"
-                            android:importantForAccessibility="no" />
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Artikel-Barcode scannen &amp; anlegen"
-                        android:textColor="@color/text_main"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <ImageView
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:src="@android:drawable/arrow_down_float"
-                        android:rotation="-90"
-                        app:tint="@color/text_hint"
-                        android:importantForAccessibility="no" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Navigation: Einkaufsliste, Historie Log & Einstellungen -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="20dp">
+                android:layout_marginBottom="12dp"
+                android:orientation="horizontal">
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnShoppingList"
                     android:layout_width="0dp"
-                    android:layout_height="60dp"
-                    android:layout_weight="1"
+                    android:layout_height="84dp"
                     android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
                     app:strokeColor="@color/divider"
-                    app:cardBackgroundColor="@color/surface">
+                    app:strokeWidth="1dp">
 
-                    <LinearLayout
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="horizontal"
-                        android:gravity="center"
-                        android:paddingHorizontal="6dp">
+                        android:layout_height="match_parent">
 
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@android:drawable/ic_menu_agenda"
-                            app:tint="@color/primary"
-                            android:layout_marginEnd="4dp"
-                            android:importantForAccessibility="no" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="10dp">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_marginBottom="6dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_shopping_cart"
+                                app:tint="@color/primary" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Einkaufsliste"
+                                android:textColor="@color/text_main"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
 
                         <TextView
+                            android:id="@+id/tvShoppingBadge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Einkauf"
-                            android:textColor="@color/text_main"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
+                            android:layout_gravity="top|end"
+                            android:layout_margin="8dp"
+                            android:background="@drawable/circle_green"
+                            android:backgroundTint="@color/error"
+                            android:gravity="center"
+                            android:minWidth="20dp"
+                            android:minHeight="20dp"
+                            android:paddingHorizontal="5dp"
+                            android:text="0"
+                            android:textColor="#FFFFFF"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+                    </FrameLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnHistoryLog"
                     android:layout_width="0dp"
-                    android:layout_height="60dp"
-                    android:layout_weight="1"
+                    android:layout_height="84dp"
                     android:layout_marginHorizontal="4dp"
+                    android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
                     app:strokeColor="@color/divider"
-                    app:cardBackgroundColor="@color/surface">
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:orientation="horizontal"
                         android:gravity="center"
-                        android:paddingHorizontal="6dp">
+                        android:orientation="vertical"
+                        android:padding="10dp">
 
                         <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@android:drawable/ic_menu_recent_history"
-                            app:tint="@color/secondary"
-                            android:layout_marginEnd="4dp"
-                            android:importantForAccessibility="no" />
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginBottom="6dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_history"
+                            app:tint="@color/secondary" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -468,155 +731,39 @@
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnSettings"
                     android:layout_width="0dp"
-                    android:layout_height="60dp"
-                    android:layout_weight="1"
+                    android:layout_height="84dp"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardBackgroundColor="@color/surface"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
                     app:strokeColor="@color/divider"
-                    app:cardBackgroundColor="@color/surface">
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:orientation="horizontal"
                         android:gravity="center"
-                        android:paddingHorizontal="6dp">
+                        android:orientation="vertical"
+                        android:padding="10dp">
 
                         <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:src="@android:drawable/ic_menu_preferences"
-                            app:tint="@color/primary"
-                            android:layout_marginEnd="4dp"
-                            android:importantForAccessibility="no" />
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginBottom="6dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_settings"
+                            app:tint="@color/status_mass" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Einstellungen"
+                            android:text="Verwaltung"
                             android:textColor="@color/text_main"
-                            android:textSize="11sp"
+                            android:textSize="12sp"
                             android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-            </LinearLayout>
-
-            <!-- Sektion: Schnellinfos -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="STATISTIK"
-                style="@style/SectionTitle" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardStatArtikel"
-                    android:layout_width="0dp"
-                    android:layout_height="80dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="5dp"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
-                    app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/divider"
-                    app:cardBackgroundColor="@color/surface">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:gravity="center"
-                        android:padding="12dp">
-                        <TextView
-                            android:id="@+id/tvStatArtikelCount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="—"
-                            android:textColor="@color/primary"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Artikel"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="11sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardStatBestand"
-                    android:layout_width="0dp"
-                    android:layout_height="80dp"
-                    android:layout_weight="1"
-                    android:layout_marginHorizontal="5dp"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
-                    app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/divider"
-                    app:cardBackgroundColor="@color/surface">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:gravity="center"
-                        android:padding="12dp">
-                        <TextView
-                            android:id="@+id/tvStatBestandCount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="—"
-                            android:textColor="@color/status_add"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Einheiten"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="11sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardStatKat"
-                    android:layout_width="0dp"
-                    android:layout_height="80dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="5dp"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
-                    app:cardElevation="1dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/divider"
-                    app:cardBackgroundColor="@color/surface">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:gravity="center"
-                        android:padding="12dp">
-                        <TextView
-                            android:id="@+id/tvStatKatCount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="—"
-                            android:textColor="@color/secondary"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Kategorien"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="11sp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

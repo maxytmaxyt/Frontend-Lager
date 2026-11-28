@@ -8,11 +8,11 @@
     android:layout_marginVertical="5dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="0dp"
-    app:strokeWidth="1dp"
+    app:cardBackgroundColor="@color/surface"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="1dp"
     app:strokeColor="@color/divider"
-    app:cardBackgroundColor="@color/surface">
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -23,24 +23,26 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <!-- Bild -->
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="14dp"
-                app:cardCornerRadius="10dp"
-                app:cardElevation="0dp"
-                app:cardBackgroundColor="@color/surface_variant">
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginEnd="12dp"
+                app:cardBackgroundColor="@color/surface_variant"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp">
+
                 <ImageView
                     android:id="@+id/ivAdminArtImage"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:padding="10dp"
                     android:scaleType="centerInside"
-                    android:padding="8dp"
-                    android:src="@android:drawable/ic_menu_gallery"
+                    android:src="@drawable/ic_inventory"
                     app:tint="@color/text_hint" />
             </com.google.android.material.card.MaterialCardView>
 
@@ -49,64 +51,82 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:layout_marginEnd="8dp"
                 android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tvAdminArtName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:text="Artikelname"
                     android:textColor="@color/text_main"
-                    android:text="Artikelname" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvAdminSku"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
+                    android:text="Barcode: —"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tvAdminCategory"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/primary"
                     android:textSize="11sp"
-                    android:textColor="@color/text_hint"
-                    android:text="SKU: —" />
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Menge + Löschen -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal">
+                android:gravity="end"
+                android:orientation="vertical">
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardCornerRadius="8dp"
-                    app:cardBackgroundColor="@color/badge_blue_bg"
-                    app:cardElevation="0dp"
-                    android:layout_marginBottom="6dp">
+                    android:layout_marginBottom="6dp"
+                    app:cardBackgroundColor="@color/badge_teal_bg"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="0dp">
+
                     <TextView
                         android:id="@+id/tvAdminTotalMenge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="4dp"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
+                        android:text="0"
                         android:textColor="@color/primary"
-                        android:text="0" />
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAdminDeleteArticle"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="32dp"
+                    android:layout_height="34dp"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="10dp"
                     android:text="Löschen"
+                    android:textAllCaps="false"
+                    android:textColor="@color/error"
                     android:textSize="11sp"
-                    android:paddingHorizontal="8dp"
                     app:cornerRadius="8dp"
-                    app:strokeColor="@color/error"
-                    android:textColor="@color/error" />
+                    app:icon="@drawable/ic_delete"
+                    app:iconSize="14dp"
+                    app:iconTint="@color/error"
+                    app:strokeColor="@color/error" />
             </LinearLayout>
 
         </LinearLayout>
@@ -116,8 +136,8 @@
             android:id="@+id/llAdminDetails"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="10dp"
+            android:orientation="vertical" />
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

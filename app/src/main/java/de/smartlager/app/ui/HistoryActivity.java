@@ -10,8 +10,13 @@ import de.smartlager.app.model.LagerData;
 import de.smartlager.app.ui.compose.ScreenBridgeKt;
 import kotlin.Unit;
 
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class HistoryActivity extends ComponentActivity {
     private final SnapshotStateList<HistoryEntry> historyList = SnapshotStateKt.mutableStateListOf();
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,7 +26,32 @@ public class HistoryActivity extends ComponentActivity {
             return Unit.INSTANCE;
         });
 
-        LagerData data = LagerFileStore.loadData(this);
-        historyList.addAll(data.history);
+        loadHistory();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadHistory();
+    }
+
+    @Override
+    protected void onDestroy() {
+        executor.shutdownNow();
+        super.onDestroy();
+    }
+
+    private void loadHistory() {
+        executor.execute(() -> {
+            LagerData data = LagerFileStore.loadData(getApplicationContext());
+            List<HistoryEntry> loaded = data.history;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                historyList.clear();
+                if (loaded != null) {
+                    historyList.addAll(loaded);
+                }
+            });
+        });
     }
 }

@@ -33,16 +33,16 @@ public class LagerService extends Service {
     private void startForegroundIfNeeded() {
         String channelId = "lager_service_channel";
         NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        if (nm != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel chan = new NotificationChannel(channelId, "SmartLager Service", NotificationManager.IMPORTANCE_LOW);
             nm.createNotificationChannel(chan);
         }
         Notification notification = new NotificationCompat.Builder(this, channelId)
             .setContentTitle("SmartLager Backend")
-            .setContentText("API Server läuft im Hintergrund")
-            .setSmallIcon(android.R.drawable.stat_notify_more)
+            .setContentText("Lokaler API-Server aktiv (Port 5000)")
+            .setSmallIcon(de.smartlager.app.R.drawable.ic_logo_box)
             .build();
-            
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
         } else {
@@ -52,6 +52,7 @@ public class LagerService extends Service {
 
     private void acquireWakeLock() {
         PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+        if (pm == null) return;
         wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SmartLager:LagerService");
         if (wakeLock != null) {
             wakeLock.acquire(10 * 60 * 1000L);

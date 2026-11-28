@@ -46,7 +46,7 @@ public class OpenFoodFactsApi {
                             parseAndProcess(context, barcode, product, callback);
                             return;
                         } else {
-                            Log.w(TAG, "Product not found in OFF database for barcode " + barcode + ". Status: " + json.getInt("status"));
+                            Log.w(TAG, "Product not found in OFF database for barcode " + barcode + ". Status: " + json.optString("status"));
                         }
                     } else {
                         Log.e(TAG, "Response unsuccessful for barcode " + barcode + ". Code: " + r.code());

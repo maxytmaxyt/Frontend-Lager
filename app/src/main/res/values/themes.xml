@@ -10,9 +10,22 @@
         <item name="android:statusBarColor">@color/primary</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SmartLager.Dialog</item>
     </style>
 
-    <!-- Dashboard-Karte: kompakt, klar -->
+    <style name="ThemeOverlay.SmartLager.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.SmartLager.Dialog</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorSurface">@color/surface</item>
+    </style>
+
+    <style name="ShapeAppearance.SmartLager.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <!-- Dashboard-Karte -->
     <style name="DashboardCard">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
@@ -20,8 +33,8 @@
         <item name="android:layout_margin">5dp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
-        <item name="cardCornerRadius">14dp</item>
-        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">1dp</item>
         <item name="strokeWidth">1dp</item>
         <item name="strokeColor">@color/divider</item>
         <item name="cardBackgroundColor">@color/surface</item>
@@ -54,12 +67,13 @@
     <style name="SectionTitle">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:layout_marginBottom">8dp</item>
-        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:layout_marginStart">2dp</item>
     </style>
 
     <!-- Primärer Action-Button -->
@@ -68,7 +82,7 @@
         <item name="android:layout_height">56dp</item>
         <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="cornerRadius">12dp</item>
+        <item name="cornerRadius">14dp</item>
     </style>
 
     <!-- Outlined Button -->
@@ -76,7 +90,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">52dp</item>
         <item name="android:textSize">14sp</item>
-        <item name="cornerRadius">12dp</item>
+        <item name="cornerRadius">14dp</item>
         <item name="strokeColor">@color/divider</item>
     </style>
 </resources>

@@ -10,7 +10,7 @@ public class MassCreator {
 
     public interface MassCallback {
         void onProgress(String barcode, String prefilledName, String prefilledVariant, String category, String imageUrl, int qty, List<String> list, int idx);
-        void onExecuteRequest(String barcode, int qty);
+        void onExecuteRequest(String barcode, int qty, Runnable onComplete);
         void onFinished();
     }
 
@@ -21,14 +21,16 @@ public class MassCreator {
         }
 
         String barcode = list.get(idx);
-        int qty = scanMap.getOrDefault(barcode, 0);
+        Integer rawQty = scanMap.get(barcode);
+        int qty = rawQty != null && rawQty > 0 ? rawQty : 1;
 
         ProductLookup.lookup(context, barcode, new ProductLookup.LookupCallback() {
             @Override
             public void onSuccess(String name, String variant, String category, String img, int stock, boolean isInternal) {
                 if (isInternal) {
-                    callback.onExecuteRequest(barcode, qty);
-                    processNext(context, list, idx + 1, scanMap, callback);
+                    callback.onExecuteRequest(barcode, qty, () ->
+                        processNext(context, list, idx + 1, scanMap, callback)
+                    );
                 } else {
                     callback.onProgress(barcode, name, variant, category, img, qty, list, idx);
                 }
@@ -36,12 +38,12 @@ public class MassCreator {
 
             @Override
             public void onNotFound() {
-                callback.onProgress(barcode, "Unbekannt", "", "Unsortiert", "", qty, list, idx);
+                callback.onProgress(barcode, "", "", "Unsortiert", "", qty, list, idx);
             }
 
             @Override
             public void onError(String msg) {
-                callback.onProgress(barcode, "Fehler", "", "Unsortiert", "", qty, list, idx);
+                callback.onProgress(barcode, "", "", "Unsortiert", "", qty, list, idx);
             }
         });
     }

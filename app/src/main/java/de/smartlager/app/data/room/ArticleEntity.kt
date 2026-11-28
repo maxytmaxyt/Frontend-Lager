@@ -11,5 +11,6 @@ data class ArticleEntity(
     val category: String,
     val imageUrl: String,
     val barcode: String,
-    val menge: Int
+    val menge: Int,
+    val minStock: Int = 1
 )

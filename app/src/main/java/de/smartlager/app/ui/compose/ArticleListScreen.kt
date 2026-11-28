@@ -1,9 +1,11 @@
 package de.smartlager.app.ui.compose
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -22,7 +24,14 @@ import de.smartlager.app.model.Article
 import de.smartlager.app.model.MhdEntry
 import de.smartlager.app.ui.compose.components.ArticleShimmerItem
 import de.smartlager.app.ui.compose.components.CategoryHeader
+import de.smartlager.app.ui.compose.components.isMhdUrgent
 import de.smartlager.app.utils.ProductCategory
+
+private enum class ArticleFilter(val label: String) {
+    ALL("Alle"),
+    EXPIRING("Bald / Abgelaufen"),
+    LOW_STOCK("Knapper Bestand")
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,9 +43,14 @@ fun ArticleListScreen(
     onBackClick: () -> Unit,
     onEditArticle: (Article) -> Unit,
     onEditStock: (Article, MhdEntry) -> Unit,
-    onAddManualArticle: () -> Unit = {}
+    onAddManualArticle: () -> Unit = {},
+    onQuickStockDelta: (Article, Int) -> Unit = { _, _ -> }
 ) {
     var collapsedCategories by remember { mutableStateOf(setOf<String>()) }
+    var selectedFilter by remember { mutableStateOf(ArticleFilter.ALL) }
+    val totalUnits = remember(articles.size, articles.sumOf { it.menge }) {
+        articles.sumOf { it.menge.coerceAtLeast(0) }
+    }
 
     Scaffold(
         topBar = {
@@ -51,7 +65,11 @@ fun ArticleListScreen(
                         )
                         Column {
                             Text("Lagerbestand", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                            Text("${articles.size} Artikel gesamt", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
+                            Text(
+                                "${articles.size} Artikel · $totalUnits Einheiten",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+                            )
                         }
                     }
                 },
@@ -67,13 +85,13 @@ fun ArticleListScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
+            ExtendedFloatingActionButton(
                 onClick = onAddManualArticle,
                 containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            ) {
-                Icon(Icons.Default.Add, contentDescription = "Manuell hinzufügen")
-            }
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                text = { Text("Neu anlegen", fontWeight = FontWeight.Bold) }
+            )
         }
     ) { paddingValues ->
         Column(
@@ -82,14 +100,14 @@ fun ArticleListScreen(
                 .padding(paddingValues)
                 .background(MaterialTheme.colorScheme.background)
         ) {
-            // Modern Search Bar
+            // Search Bar
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = onSearchQueryChange,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
-                placeholder = { Text("Artikel oder Kategorie suchen...") },
+                    .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 8.dp),
+                placeholder = { Text("Artikel, Kategorie, Barcode oder Lagerort...") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
@@ -101,12 +119,33 @@ fun ArticleListScreen(
                 shape = RoundedCornerShape(14.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
                     focusedContainerColor = MaterialTheme.colorScheme.surface,
                     unfocusedContainerColor = MaterialTheme.colorScheme.surface
                 ),
                 singleLine = true
             )
+
+            // Filter Chips
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                ArticleFilter.entries.forEach { filter ->
+                    FilterChip(
+                        selected = selectedFilter == filter,
+                        onClick = { selectedFilter = filter },
+                        label = { Text(filter.label, fontWeight = if (selectedFilter == filter) FontWeight.Bold else FontWeight.Medium) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    )
+                }
+            }
 
             if (isLoading) {
                 LazyColumn(
@@ -116,10 +155,24 @@ fun ArticleListScreen(
                     items(6) { ArticleShimmerItem() }
                 }
             } else {
-                val filtered = articles.filter { 
-                    (it.name?.contains(searchQuery, ignoreCase = true) ?: false) || 
-                    (it.category?.contains(searchQuery, ignoreCase = true) ?: false) ||
-                    ProductCategory.display(it.category).contains(searchQuery, ignoreCase = true)
+                val filtered = articles.filter { article ->
+                    val matchesQuery = searchQuery.isBlank() ||
+                        (article.name?.contains(searchQuery, ignoreCase = true) ?: false) ||
+                        (article.category?.contains(searchQuery, ignoreCase = true) ?: false) ||
+                        ProductCategory.display(article.category).contains(searchQuery, ignoreCase = true) ||
+                        (article.barcode?.contains(searchQuery, ignoreCase = true) ?: false) ||
+                        article.mhdEntries.orEmpty().any {
+                            (it.lagerort?.contains(searchQuery, ignoreCase = true) ?: false) ||
+                                (it.variant?.contains(searchQuery, ignoreCase = true) ?: false)
+                        }
+
+                    val matchesFilter = when (selectedFilter) {
+                        ArticleFilter.ALL -> true
+                        ArticleFilter.EXPIRING -> article.mhdEntries.orEmpty().any { it.menge > 0 && isMhdUrgent(it.mhd) }
+                        ArticleFilter.LOW_STOCK -> article.menge <= article.minStock
+                    }
+
+                    matchesQuery && matchesFilter
                 }
 
                 if (filtered.isEmpty()) {
@@ -131,17 +184,27 @@ fun ArticleListScreen(
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(
-                                Icons.Default.SearchOff,
+                                if (articles.isEmpty()) Icons.Default.Inventory2 else Icons.Default.SearchOff,
                                 contentDescription = null,
                                 modifier = Modifier.size(64.dp),
-                                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+                                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
                             )
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
-                                text = "Keine Artikel gefunden",
+                                text = if (articles.isEmpty()) "Noch keine Artikel im Lager" else "Keine Artikel gefunden",
                                 style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = if (articles.isEmpty()) {
+                                    "Tippe unten auf \"Neu anlegen\" oder scanne einen Barcode."
+                                } else {
+                                    "Suchbegriff oder Filter anpassen."
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -150,7 +213,7 @@ fun ArticleListScreen(
 
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+                        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 88.dp)
                     ) {
                         grouped.forEach { (category, categoryArticles) ->
                             val locations = categoryArticles
@@ -174,7 +237,12 @@ fun ArticleListScreen(
 
                             if (!collapsedCategories.contains(category)) {
                                 items(categoryArticles, key = { it.id }) { article ->
-                                    ArticleItem(article = article, onEditArticle = onEditArticle, onEditStock = onEditStock)
+                                    ArticleItem(
+                                        article = article,
+                                        onEditArticle = onEditArticle,
+                                        onEditStock = onEditStock,
+                                        onQuickStockDelta = onQuickStockDelta
+                                    )
                                 }
                             }
                         }

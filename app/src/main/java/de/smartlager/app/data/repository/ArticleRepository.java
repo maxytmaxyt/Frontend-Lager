@@ -20,25 +20,59 @@ public class ArticleRepository {
     }
 
     public static void updateArticle(final Context context, long id, String name, String category, String imageUrl, final Callback callback) {
+        updateArticle(context, id, name, category, imageUrl, -1, callback);
+    }
+
+    public static void updateArticle(final Context context, long id, String name, String category, String imageUrl, int minStock, final Callback callback) {
         executor.execute(() -> {
             try {
                 Context ctx = context.getApplicationContext();
                 LagerData data = LagerFileStore.loadData(ctx);
 
+                boolean found = false;
+                String cleanName = name == null ? "" : name.trim();
+                String cleanCategory = category == null || category.trim().isEmpty() ? "Unsortiert" : category.trim();
+                String cleanImage = imageUrl == null ? "" : imageUrl.trim();
+
                 for (Article a : data.articles) {
                     if (a.id == id) {
-                        a.name = name;
-                        a.category = category;
-                        a.imageUrl = imageUrl;
+                        if (!cleanName.isEmpty()) a.name = cleanName;
+                        a.category = cleanCategory;
+                        a.imageUrl = cleanImage;
+                        if (minStock >= 0) {
+                            a.minStock = minStock;
+                        }
+                        found = true;
                         break;
                     }
                 }
 
-                LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
-                LagerFileStore.logAction(ctx, "Artikel bearbeitet", name);
-                mainHandler.post(() -> callback.onSuccess("Artikel gespeichert"));
+                if (!found) {
+                    mainHandler.post(() -> {
+                        if (callback != null) callback.onError("Artikel nicht gefunden");
+                    });
+                    return;
+                }
+
+                boolean catExists = false;
+                for (String c : data.categories) {
+                    if (c != null && c.equalsIgnoreCase(cleanCategory)) {
+                        catExists = true;
+                        break;
+                    }
+                }
+                if (!catExists) {
+                    data.categories.add(cleanCategory);
+                }
+
+                LagerFileStore.saveDataWithLog(ctx, data, "Artikel bearbeitet", cleanName);
+                mainHandler.post(() -> {
+                    if (callback != null) callback.onSuccess("Artikel gespeichert");
+                });
             } catch (Exception e) {
-                mainHandler.post(() -> callback.onError("Fehler beim Bearbeiten: " + e.getMessage()));
+                mainHandler.post(() -> {
+                    if (callback != null) callback.onError("Fehler beim Bearbeiten: " + e.getMessage());
+                });
             }
         });
     }
@@ -59,14 +93,19 @@ public class ArticleRepository {
 
                 if (target != null) {
                     data.articles.remove(target);
-                    LagerFileStore.saveData(ctx, data.articles, data.lagerorte, data.categories);
-                    LagerFileStore.logAction(ctx, "Artikel gelöscht", target.name);
-                    mainHandler.post(() -> callback.onSuccess("Artikel gelöscht"));
+                    LagerFileStore.saveDataWithLog(ctx, data, "Artikel gelöscht", target.name);
+                    mainHandler.post(() -> {
+                        if (callback != null) callback.onSuccess("Artikel gelöscht");
+                    });
                 } else {
-                    mainHandler.post(() -> callback.onError("Artikel nicht gefunden"));
+                    mainHandler.post(() -> {
+                        if (callback != null) callback.onError("Artikel nicht gefunden");
+                    });
                 }
             } catch (Exception e) {
-                mainHandler.post(() -> callback.onError("Fehler beim Löschen: " + e.getMessage()));
+                mainHandler.post(() -> {
+                    if (callback != null) callback.onError("Fehler beim Löschen: " + e.getMessage());
+                });
             }
         });
     }

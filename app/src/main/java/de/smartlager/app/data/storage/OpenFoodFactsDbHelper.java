@@ -117,7 +117,10 @@ public class OpenFoodFactsDbHelper {
             return null;
         }
 
-        String cleaned = barcode.trim().replaceAll("[\\s-]", "");
+        String cleaned = de.smartlager.app.utils.BarcodeUtils.normalize(barcode);
+        if (cleaned.isEmpty()) {
+            return null;
+        }
 
         // Mögliche Barcode-Formate berücksichtigen (EAN-13 mit führender 0 etc.)
         String[] candidates;

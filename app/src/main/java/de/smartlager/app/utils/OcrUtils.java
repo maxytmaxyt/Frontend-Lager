@@ -2,10 +2,11 @@ package de.smartlager.app.utils;
 
 import android.app.Activity;
 import android.text.InputType;
-import android.widget.EditText;
-import android.widget.Toast;
+import android.widget.LinearLayout;
+import androidx.appcompat.app.AlertDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import java.util.Calendar;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -15,36 +16,97 @@ public class OcrUtils {
     public interface CancelCallback { void onCancel(); }
 
     public static String findDateInText(String text) {
-        String cleanText = text.replace(",", ".").replace(" ", ".");
+        if (text == null || text.trim().isEmpty()) return null;
+        String cleanText = text.replace(",", ".").replace("/", ".").replaceAll("\\s+", ".");
         String[] patterns = { "(\\d{2})\\.(\\d{2})\\.(\\d{4})", "(\\d{2})\\.(\\d{2})\\.(\\d{2})", "(\\d{4})-(\\d{2})-(\\d{2})" };
         for (String p : patterns) {
             Matcher m = Pattern.compile(p).matcher(cleanText);
-            if (m.find()) {
-                if (p.contains("-")) return m.group(0);
-                String d = m.group(1), mo = m.group(2), y = m.group(3);
-                if (y.length() == 2) y = "20" + y;
-                return y + "-" + mo + "-" + d;
+            while (m.find()) {
+                if (p.contains("-")) {
+                    int y = parseIntSafe(m.group(1));
+                    int mo = parseIntSafe(m.group(2));
+                    int d = parseIntSafe(m.group(3));
+                    if (isValidDate(d, mo, y)) {
+                        return String.format(java.util.Locale.ROOT, "%02d.%02d.%04d", d, mo, y);
+                    }
+                } else {
+                    int d = parseIntSafe(m.group(1));
+                    int mo = parseIntSafe(m.group(2));
+                    int y = parseIntSafe(m.group(3));
+                    if (m.group(3).length() == 2) y += 2000;
+                    if (isValidDate(d, mo, y)) {
+                        return String.format(java.util.Locale.ROOT, "%02d.%02d.%04d", d, mo, y);
+                    }
+                }
             }
         }
-        Matcher m2 = Pattern.compile("(\\d{2})[./](\\d{4})").matcher(cleanText);
-        if (m2.find()) return m2.group(2) + "-" + m2.group(1) + "-01";
+        Matcher m2 = Pattern.compile("(\\d{2})\\.(\\d{4})").matcher(cleanText);
+        while (m2.find()) {
+            int mo = parseIntSafe(m2.group(1));
+            int y = parseIntSafe(m2.group(2));
+            if (mo >= 1 && mo <= 12 && y >= 2000 && y <= 2100) {
+                return String.format(java.util.Locale.ROOT, "01.%02d.%04d", mo, y);
+            }
+        }
         return null;
     }
 
-    public static androidx.appcompat.app.AlertDialog showManualDateDialog(Activity activity, DateCallback callback, CancelCallback cancel) {
-        EditText input = new EditText(activity);
-        input.setHint("YYYY-MM-DD");
-        input.setInputType(InputType.TYPE_CLASS_DATETIME);
-        input.setText(Calendar.getInstance().get(Calendar.YEAR) + "-");
-        input.setSelection(input.getText().length());
+    public static String normalizeManualDate(String raw) {
+        if (raw == null) return null;
+        String val = raw.trim();
+        if (val.matches("\\d{2}\\.\\d{2}\\.\\d{4}")) {
+            String[] p = val.split("\\.");
+            int d = parseIntSafe(p[0]), mo = parseIntSafe(p[1]), y = parseIntSafe(p[2]);
+            if (isValidDate(d, mo, y)) return val;
+        } else if (val.matches("\\d{4}-\\d{2}-\\d{2}")) {
+            String[] p = val.split("-");
+            int y = parseIntSafe(p[0]), mo = parseIntSafe(p[1]), d = parseIntSafe(p[2]);
+            if (isValidDate(d, mo, y)) {
+                return String.format(java.util.Locale.ROOT, "%02d.%02d.%04d", d, mo, y);
+            }
+        }
+        return null;
+    }
 
-        return new MaterialAlertDialogBuilder(activity).setTitle("MHD nicht erkannt").setMessage("JJJJ-MM-TT eingeben")
-                .setView(input).setCancelable(false)
-                .setPositiveButton("Übernehmen", (d, w) -> {
-                    String val = input.getText().toString().trim();
-                    if (val.matches("\\d{4}-\\d{2}-\\d{2}")) callback.onDateEntered(val);
-                    else { Toast.makeText(activity, "Format falsch!", Toast.LENGTH_SHORT).show(); cancel.onCancel(); }
-                })
-                .setNegativeButton("Abbrechen", (d, w) -> cancel.onCancel()).show();
+    private static int parseIntSafe(String s) {
+        try { return Integer.parseInt(s); } catch (Exception e) { return -1; }
+    }
+
+    private static boolean isValidDate(int day, int month, int year) {
+        return year >= 2000 && year <= 2100 && month >= 1 && month <= 12 && day >= 1 && day <= 31;
+    }
+
+    public static AlertDialog showManualDateDialog(Activity activity, DateCallback callback, CancelCallback cancel) {
+        int pad = (int) (20 * activity.getResources().getDisplayMetrics().density);
+        LinearLayout container = new LinearLayout(activity);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setPadding(pad, pad / 2, pad, 0);
+
+        TextInputLayout til = new TextInputLayout(activity, null, com.google.android.material.R.style.Widget_MaterialComponents_TextInputLayout_OutlinedBox);
+        til.setHint("TT.MM.JJJJ oder JJJJ-MM-TT");
+        TextInputEditText input = new TextInputEditText(til.getContext());
+        input.setInputType(InputType.TYPE_CLASS_DATETIME);
+        til.addView(input);
+        container.addView(til);
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(activity)
+                .setTitle("MHD nicht erkannt")
+                .setMessage("Bitte Mindesthaltbarkeitsdatum eingeben (z. B. 31.12.2026).")
+                .setView(container)
+                .setCancelable(false)
+                .setPositiveButton("Übernehmen", null)
+                .setNegativeButton("Abbrechen", (d, w) -> cancel.onCancel())
+                .create();
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String normalized = normalizeManualDate(input.getText() != null ? input.getText().toString() : "");
+            if (normalized != null) {
+                dialog.dismiss();
+                callback.onDateEntered(normalized);
+            } else {
+                til.setError("Ungültiges Datum (z. B. 31.12.2026)");
+            }
+        });
+        return dialog;
     }
 }
