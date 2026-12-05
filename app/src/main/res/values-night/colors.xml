@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SmartLager Dark Mode: Deep Teal + Slate Night -->
+    <color name="primary">#2DD4BF</color>
+    <color name="primary_dark">#115E59</color>
+    <color name="primary_variant">#0F766E</color>
+    <color name="primary_container">#115E59</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <color name="secondary">#38BDF8</color>
+    <color name="on_secondary">#082F49</color>
+    <color name="accent">#38BDF8</color>
+
+    <color name="status_add">#2DD4BF</color>
+    <color name="status_remove">#F87171</color>
+    <color name="status_create">#38BDF8</color>
+    <color name="status_list">#FBBF24</color>
+    <color name="status_mass">#94A3B8</color>
+
+    <color name="background">#0B1120</color>
+    <color name="surface">#1E293B</color>
+    <color name="surface_variant">#334155</color>
+
+    <color name="text_main">#F8FAFC</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_hint">#94A3B8</color>
+
+    <color name="success">#4ADE80</color>
+    <color name="error">#F87171</color>
+    <color name="warning">#FBBF24</color>
+    <color name="info">#38BDF8</color>
+    <color name="divider">#334155</color>
+
+    <color name="badge_green">#4ADE80</color>
+    <color name="badge_green_bg">#14532D</color>
+    <color name="badge_red_bg">#7F1D1D</color>
+    <color name="badge_blue_bg">#0C4A6E</color>
+    <color name="badge_teal_bg">#134E4A</color>
+    <color name="badge_yellow_bg">#78350F</color>
+</resources>

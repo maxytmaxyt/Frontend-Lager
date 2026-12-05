@@ -40,4 +40,14 @@
     <string name="admin_wrong_pin">PIN ungültig</string>
     <string name="admin_exit">Beenden</string>
     <string name="admin_stats_format">%d Artikel im Gesamtsystem erfasst</string>
+
+    <!-- Homescreen-Widgets -->
+    <string name="widget_shopping_list_name">SmartLager Einkaufsliste</string>
+    <string name="widget_shopping_list_description">Zeigt knappe Artikel unter Mindestbestand und ermöglicht +1 Nachfüllen direkt vom Startbildschirm.</string>
+    <string name="widget_shopping_list_empty">Alles vorrätig!</string>
+    <string name="widget_shopping_list_open_action">Bestand öffnen</string>
+    <string name="widget_shopping_list_check_cd">Artikel +1 nachfüllen</string>
+    <string name="widget_shopping_list_open_cd">Einkaufsliste öffnen</string>
+    <string name="widget_toolbar_name">SmartLager Schnellzugriff</string>
+    <string name="widget_toolbar_description">Kompakte Werkzeugleiste für Wareneingang, Warenausgang, Bestandsliste und Einkaufsliste.</string>
 </resources>

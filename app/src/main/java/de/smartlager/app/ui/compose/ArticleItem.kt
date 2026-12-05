@@ -7,6 +7,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -42,8 +43,18 @@ fun ArticleItem(
     onQuickStockDelta: (Article, Int) -> Unit = { _, _ -> }
 ) {
     var expanded by remember { mutableStateOf(false) }
+    val isDark = isSystemInDarkTheme()
     val isLowStock = article.menge <= article.minStock
-    val hasUrgentMhd = article.mhdEntries.orEmpty().any { it.menge > 0 && isMhdUrgent(it.mhd) }
+    val hasUrgentMhd = remember(article.mhdEntries) {
+        article.mhdEntries.orEmpty().any { it.menge > 0 && isMhdUrgent(it.mhd) }
+    }
+    val imgModel: Any? = remember(article.imageUrl) {
+        when {
+            article.imageUrl.isNullOrBlank() -> null
+            article.imageUrl.startsWith("/") -> File(article.imageUrl)
+            else -> article.imageUrl
+        }
+    }
 
     Card(
         modifier = Modifier
@@ -55,7 +66,7 @@ fun ArticleItem(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
         border = BorderStroke(
             width = 1.dp,
-            color = if (hasUrgentMhd) Color(0xFFF59E0B).copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant
+            color = if (hasUrgentMhd) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.6f) else MaterialTheme.colorScheme.outlineVariant
         )
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -73,11 +84,6 @@ fun ArticleItem(
                         .background(MaterialTheme.colorScheme.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
-                    val imgModel: Any? = when {
-                        article.imageUrl.isNullOrBlank() -> null
-                        article.imageUrl.startsWith("/") -> File(article.imageUrl)
-                        else -> article.imageUrl
-                    }
                     if (imgModel != null) {
                         AsyncImage(
                             model = imgModel,
@@ -249,7 +255,7 @@ fun ArticleItem(
                         )
                     } else {
                         mhdList.forEach { mhd ->
-                            val (badgeText, badgeColor) = getMhdStatus(mhd.mhd)
+                            val (badgeText, badgeColor) = getMhdStatus(mhd.mhd, isDark = isDark)
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()

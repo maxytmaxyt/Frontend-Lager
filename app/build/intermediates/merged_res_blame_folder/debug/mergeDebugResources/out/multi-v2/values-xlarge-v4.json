@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "de.smartlager.app-mergeDebugResources-81:/values-xlarge-v4/values-xlarge-v4.xml",
+            "outputFile": "de.smartlager.app-mergeDebugResources-85:/values-xlarge-v4/values-xlarge-v4.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\4114e70699a0d04bace46e61241d7d4d\\transformed\\appcompat-1.7.1\\res\\values-xlarge-v4\\values-xlarge-v4.xml",
+                    "source": "C:\\Users\\thiel\\.gradle\\caches\\9.8.0\\transforms\\711f0a0ee4676e4d9f8e920bd218a95a\\transformed\\appcompat-1.7.1\\res\\values-xlarge-v4\\values-xlarge-v4.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7",
                         "startColumns": "4,4,4,4,4,4",

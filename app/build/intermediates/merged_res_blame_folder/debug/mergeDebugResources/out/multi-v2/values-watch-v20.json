@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "de.smartlager.app-mergeDebugResources-81:/values-watch-v20/values-watch-v20.xml",
+            "outputFile": "de.smartlager.app-mergeDebugResources-85:/values-watch-v20/values-watch-v20.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\4114e70699a0d04bace46e61241d7d4d\\transformed\\appcompat-1.7.1\\res\\values-watch-v20\\values-watch-v20.xml",
+                    "source": "C:\\Users\\thiel\\.gradle\\caches\\9.8.0\\transforms\\711f0a0ee4676e4d9f8e920bd218a95a\\transformed\\appcompat-1.7.1\\res\\values-watch-v20\\values-watch-v20.xml",
                     "from": {
                         "startLines": "2,5,8",
                         "startColumns": "4,4,4",
@@ -23,7 +23,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Danie\\.gradle\\caches\\9.8.0\\transforms\\10dacedafcf4ffb5ea751a9569db58db\\transformed\\jetified-core-splashscreen-1.0.1\\res\\values-watch-v20\\values-watch-v20.xml",
+                    "source": "C:\\Users\\thiel\\.gradle\\caches\\9.8.0\\transforms\\f0dd4075912ffeba299fce4dfa784ddd\\transformed\\jetified-core-splashscreen-1.0.1\\res\\values-watch-v20\\values-watch-v20.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",

@@ -1,62 +1,178 @@
 [
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\drawable_ic_launcher_background.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\drawable\\ic_launcher_background.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_add_box.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_add_box.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\drawable_scanner_overlay.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\drawable\\scanner_overlay.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_bg_header_gradient.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/bg_header_gradient.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\mipmap-anydpi-v26\\ic_launcher.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_flash.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_flash.xml"
     },
     {
-        "merged": "de.smartlager.app-debug-83:/layout_dialog_scan.xml.flat",
-        "source": "de.smartlager.app-main-85:/layout/dialog_scan.xml"
+        "merged": "de.smartlager.app-debug-87:/layout_widget_error_fallback.xml.flat",
+        "source": "de.smartlager.app-main-89:/layout/widget_error_fallback.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\layout_activity_main.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\layout\\activity_main.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\xml_device_admin_info.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\xml\\device_admin_info.xml"
+        "merged": "de.smartlager.app-debug-87:/xml_device_admin_info.xml.flat",
+        "source": "de.smartlager.app-main-89:/xml/device_admin_info.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\layout_activity_admin.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\layout\\activity_admin.xml"
+        "merged": "de.smartlager.app-debug-87:/xml_smartlager_shopping_list_widget_info.xml.flat",
+        "source": "de.smartlager.app-main-89:/xml/smartlager_shopping_list_widget_info.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\layout_activity_scanner.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\layout\\activity_scanner.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_settings.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_settings.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\drawable_ic_launcher_foreground.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\drawable\\ic_launcher_foreground.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_scanner_overlay.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/scanner_overlay.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\layout_activity_loading.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\layout\\activity_loading.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_check_circle.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_check_circle.xml"
     },
     {
-        "merged": "de.smartlager.app-debug-83:/layout_activity_main.xml.flat",
-        "source": "de.smartlager.app-main-85:/layout/activity_main.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_chevron_right.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_chevron_right.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_remove_box.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_remove_box.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\layout_dialog_scan.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\layout\\dialog_scan.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_backup.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_backup.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\drawable_circle_green.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\drawable\\circle_green.xml"
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_history.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_history.xml"
     },
     {
-        "merged": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-debug-83:\\layout_item_admin_article.xml.flat",
-        "source": "C:\\Users\\Danie\\.gradle\\daemon\\9.8.0\\de.smartlager.app-main-85:\\layout\\item_admin_article.xml"
+        "merged": "de.smartlager.app-debug-87:/layout_activity_admin.xml.flat",
+        "source": "de.smartlager.app-main-89:/layout/activity_admin.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_circle_green.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/circle_green.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "de.smartlager.app-main-89:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_bg_hero_card.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/bg_hero_card.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_launcher_background.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_refresh.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_refresh.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_logo_box.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_logo_box.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "de.smartlager.app-main-89:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/layout_activity_loading.xml.flat",
+        "source": "de.smartlager.app-main-89:/layout/activity_loading.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_inventory.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_inventory.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/xml_smartlager_toolbar_widget_info.xml.flat",
+        "source": "de.smartlager.app-main-89:/xml/smartlager_toolbar_widget_info.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/layout_dialog_scan.xml.flat",
+        "source": "de.smartlager.app-main-89:/layout/dialog_scan.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_delete.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_delete.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_keyboard.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_keyboard.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_back.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_back.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_no_shopping_data.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_no_shopping_data.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_shopping_cart.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_shopping_cart.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_add_plus.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_add_plus.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/layout_item_admin_article.xml.flat",
+        "source": "de.smartlager.app-main-89:/layout/item_admin_article.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/layout_activity_scanner.xml.flat",
+        "source": "de.smartlager.app-main-89:/layout/activity_scanner.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_camera.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_camera.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_barcode_scan.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_barcode_scan.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_location.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_location.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_batch_scan.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_batch_scan.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_close.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_close.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_circle_outline.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_circle_outline.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_power_off.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_power_off.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_tune.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_tune.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/drawable_ic_calendar.xml.flat",
+        "source": "de.smartlager.app-main-89:/drawable/ic_calendar.xml"
+    },
+    {
+        "merged": "de.smartlager.app-debug-87:/layout_activity_main.xml.flat",
+        "source": "de.smartlager.app-main-89:/layout/activity_main.xml"
     }
 ]

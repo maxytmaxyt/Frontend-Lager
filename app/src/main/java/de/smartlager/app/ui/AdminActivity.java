@@ -1,21 +1,28 @@
 package de.smartlager.app.ui;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.view.KeyEvent;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -78,14 +85,38 @@ public class AdminActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(
+            this,
+            SystemBarStyle.dark(Color.TRANSPARENT),
+            SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
+        );
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin);
+
+        View appBar = findViewById(R.id.appBarAdmin);
+        RecyclerView rv = findViewById(R.id.rvAdminArticles);
+        if (appBar != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(appBar, (v, insets) -> {
+                Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(bars.left, bars.top, bars.right, 0);
+                return insets;
+            });
+        }
+        if (rv != null) {
+            final int baseBottom = rv.getPaddingBottom();
+            final int baseLeft = rv.getPaddingLeft();
+            final int baseRight = rv.getPaddingRight();
+            ViewCompat.setOnApplyWindowInsetsListener(rv, (v, insets) -> {
+                Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
+                v.setPadding(baseLeft + bars.left, v.getPaddingTop(), baseRight + bars.right, baseBottom + bars.bottom);
+                return insets;
+            });
+        }
 
         MaterialToolbar toolbar = findViewById(R.id.toolbarAdmin);
         toolbar.setNavigationOnClickListener(v -> finish());
 
         scanManager = new ScanDialogManager(this, sL, oL, this::fetchArticles);
-        RecyclerView rv = findViewById(R.id.rvAdminArticles);
         int span = getResources().getConfiguration().screenWidthDp >= 600 ? 2 : 1;
         rv.setLayoutManager(new GridLayoutManager(this, span));
         adapter = new AdminArticleAdapter(filteredArticles, this, this::fetchArticles);

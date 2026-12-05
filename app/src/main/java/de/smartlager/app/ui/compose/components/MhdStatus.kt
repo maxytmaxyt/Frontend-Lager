@@ -40,20 +40,23 @@ private fun parseMhdDiffDays(mhdStr: String?): Pair<String, Int>? {
     return null
 }
 
-fun getMhdStatus(mhdStr: String?): Pair<String, Color> {
+fun getMhdStatus(mhdStr: String?, isDark: Boolean = false): Pair<String, Color> {
     if (mhdStr.isNullOrBlank()) return Pair("", Color.Transparent)
+    val errorColor = if (isDark) Color(0xFFF87171) else Color(0xFFDC2626)
+    val warningColor = if (isDark) Color(0xFFFBBF24) else Color(0xFFD97706)
+    val neutralColor = if (isDark) Color(0xFFCBD5E1) else Color(0xFF475569)
     val parsed = parseMhdDiffDays(mhdStr)
     if (parsed != null) {
         val (formatted, diffDays) = parsed
         return when {
-            diffDays < 0 -> Pair("Abgelaufen ($formatted)", Color(0xFFDC2626))
-            diffDays == 0 -> Pair("Läuft heute ab!", Color(0xFFDC2626))
-            diffDays <= 3 -> Pair("Bald ab (${diffDays}T)", Color(0xFFDC2626))
-            diffDays <= 7 -> Pair("MHD: $formatted (${diffDays}T)", Color(0xFFD97706))
-            else -> Pair("MHD: $formatted", Color(0xFF475569))
+            diffDays < 0 -> Pair("Abgelaufen ($formatted)", errorColor)
+            diffDays == 0 -> Pair("Läuft heute ab!", errorColor)
+            diffDays <= 3 -> Pair("Bald ab (${diffDays}T)", errorColor)
+            diffDays <= 7 -> Pair("MHD: $formatted (${diffDays}T)", warningColor)
+            else -> Pair("MHD: $formatted", neutralColor)
         }
     }
-    return Pair("MHD: ${mhdStr.trim()}", Color(0xFF475569))
+    return Pair("MHD: ${mhdStr.trim()}", neutralColor)
 }
 
 fun isMhdUrgent(mhdStr: String?): Boolean {

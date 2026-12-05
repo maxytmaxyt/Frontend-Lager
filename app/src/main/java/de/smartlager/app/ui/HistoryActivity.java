@@ -1,7 +1,10 @@
 package de.smartlager.app.ui;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import androidx.activity.ComponentActivity;
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.snapshots.SnapshotStateList;
 import de.smartlager.app.data.storage.LagerFileStore;
@@ -20,6 +23,11 @@ public class HistoryActivity extends ComponentActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(
+            this,
+            SystemBarStyle.dark(Color.TRANSPARENT),
+            SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
+        );
         super.onCreate(savedInstanceState);
         ScreenBridgeKt.setHistoryContent(this, historyList, () -> {
             finish();

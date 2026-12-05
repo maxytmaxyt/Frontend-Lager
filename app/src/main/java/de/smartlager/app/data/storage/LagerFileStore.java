@@ -1,7 +1,6 @@
 package de.smartlager.app.data.storage;
 
 import android.content.Context;
-import android.util.AtomicFile;
 import android.util.Log;
 import de.smartlager.app.model.Article;
 import de.smartlager.app.model.HistoryEntry;
@@ -9,6 +8,9 @@ import de.smartlager.app.model.LagerData;
 import de.smartlager.app.model.MhdEntry;
 
 import java.io.*;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -82,73 +84,92 @@ public class LagerFileStore {
 
     public static synchronized void saveData(Context context, List<Article> articlesList, List<String[]> lagerorteList, List<String> categoriesList, List<de.smartlager.app.model.HistoryEntry> historyList) {
         File file = getFile(context);
-        AtomicFile atomicFile = new AtomicFile(file);
-        FileOutputStream fos = null;
+        File parent = file.getParentFile();
+        if (parent != null && !parent.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            parent.mkdirs();
+        }
+        File tempFile = new File(parent, FILE_NAME + ".tmp");
 
         try {
-            fos = atomicFile.startWrite();
-            DataOutputStream dos = new DataOutputStream(new BufferedOutputStream(fos));
+            try (FileOutputStream fos = new FileOutputStream(tempFile);
+                 DataOutputStream dos = new DataOutputStream(new BufferedOutputStream(fos))) {
 
-            // Header
-            dos.writeInt(MAGIC_HEADER);
-            dos.writeInt(FORMAT_VERSION);
+                // Header
+                dos.writeInt(MAGIC_HEADER);
+                dos.writeInt(FORMAT_VERSION);
 
-            // 1. Lagerorte
-            List<String[]> lOrte = lagerorteList != null ? lagerorteList : new ArrayList<>();
-            dos.writeInt(lOrte.size());
-            for (String[] l : lOrte) {
-                dos.writeUTF(l != null && l.length > 0 && l[0] != null ? l[0] : "");
-                dos.writeUTF(l != null && l.length > 1 && l[1] != null ? l[1] : "");
-            }
-
-            // 2. Categories
-            List<String> cats = categoriesList != null ? categoriesList : new ArrayList<>();
-            dos.writeInt(cats.size());
-            for (String cat : cats) {
-                dos.writeUTF(cat != null ? cat : "");
-            }
-
-            // 3. Articles & Stock
-            List<Article> arts = articlesList != null ? articlesList : new ArrayList<>();
-            dos.writeInt(arts.size());
-            for (Article a : arts) {
-                dos.writeLong(a.id);
-                dos.writeUTF(a.name != null ? a.name : "");
-                dos.writeUTF(a.category != null ? a.category : "");
-                dos.writeUTF(a.imageUrl != null ? a.imageUrl : "");
-                dos.writeInt(Math.max(0, a.menge));
-                dos.writeUTF(a.barcode != null ? a.barcode : "");
-                dos.writeInt(Math.max(0, a.minStock));
-
-                List<MhdEntry> mhds = a.mhdEntries != null ? a.mhdEntries : new ArrayList<>();
-                dos.writeInt(mhds.size());
-                for (MhdEntry m : mhds) {
-                    dos.writeLong(m.id);
-                    dos.writeUTF(m.variant != null ? m.variant : "");
-                    dos.writeUTF(m.mhd != null ? m.mhd : "");
-                    dos.writeInt(Math.max(0, m.menge));
-                    dos.writeUTF(m.lagerort != null ? m.lagerort : "");
-                    dos.writeUTF(m.barcode != null ? m.barcode : "");
+                // 1. Lagerorte
+                List<String[]> lOrte = lagerorteList != null ? lagerorteList : new ArrayList<>();
+                dos.writeInt(lOrte.size());
+                for (String[] l : lOrte) {
+                    dos.writeUTF(l != null && l.length > 0 && l[0] != null ? l[0] : "");
+                    dos.writeUTF(l != null && l.length > 1 && l[1] != null ? l[1] : "");
                 }
+
+                // 2. Categories
+                List<String> cats = categoriesList != null ? categoriesList : new ArrayList<>();
+                dos.writeInt(cats.size());
+                for (String cat : cats) {
+                    dos.writeUTF(cat != null ? cat : "");
+                }
+
+                // 3. Articles & Stock
+                List<Article> arts = articlesList != null ? articlesList : new ArrayList<>();
+                dos.writeInt(arts.size());
+                for (Article a : arts) {
+                    dos.writeLong(a.id);
+                    dos.writeUTF(a.name != null ? a.name : "");
+                    dos.writeUTF(a.category != null ? a.category : "");
+                    dos.writeUTF(a.imageUrl != null ? a.imageUrl : "");
+                    dos.writeInt(Math.max(0, a.menge));
+                    dos.writeUTF(a.barcode != null ? a.barcode : "");
+                    dos.writeInt(Math.max(0, a.minStock));
+
+                    List<MhdEntry> mhds = a.mhdEntries != null ? a.mhdEntries : new ArrayList<>();
+                    dos.writeInt(mhds.size());
+                    for (MhdEntry m : mhds) {
+                        dos.writeLong(m.id);
+                        dos.writeUTF(m.variant != null ? m.variant : "");
+                        dos.writeUTF(m.mhd != null ? m.mhd : "");
+                        dos.writeInt(Math.max(0, m.menge));
+                        dos.writeUTF(m.lagerort != null ? m.lagerort : "");
+                        dos.writeUTF(m.barcode != null ? m.barcode : "");
+                    }
+                }
+
+                // 4. Audit History
+                List<de.smartlager.app.model.HistoryEntry> hist = historyList != null ? historyList : new ArrayList<>();
+                dos.writeInt(hist.size());
+                for (de.smartlager.app.model.HistoryEntry h : hist) {
+                    dos.writeUTF(h.timestamp != null ? h.timestamp : "");
+                    dos.writeUTF(h.action != null ? h.action : "");
+                    dos.writeUTF(h.details != null ? h.details : "");
+                }
+
+                dos.flush();
+                fos.getFD().sync();
             }
 
-            // 4. Audit History
-            List<de.smartlager.app.model.HistoryEntry> hist = historyList != null ? historyList : new ArrayList<>();
-            dos.writeInt(hist.size());
-            for (de.smartlager.app.model.HistoryEntry h : hist) {
-                dos.writeUTF(h.timestamp != null ? h.timestamp : "");
-                dos.writeUTF(h.action != null ? h.action : "");
-                dos.writeUTF(h.details != null ? h.details : "");
+            try {
+                Files.move(
+                    tempFile.toPath(),
+                    file.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING,
+                    StandardCopyOption.ATOMIC_MOVE
+                );
+            } catch (AtomicMoveNotSupportedException ignored) {
+                Files.move(tempFile.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
             }
 
-            dos.flush();
-            atomicFile.finishWrite(fos);
             LagerBackupManager.backup(context);
+            de.smartlager.app.widget.SmartLagerWidgetUpdater.notifyDataChanged(context);
             Log.d(TAG, "Successfully saved .lager file (Version " + FORMAT_VERSION + ")");
         } catch (Exception e) {
             Log.e(TAG, "Error saving .lager file", e);
-            if (fos != null) {
-                atomicFile.failWrite(fos);
+            if (tempFile.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                tempFile.delete();
             }
         }
     }

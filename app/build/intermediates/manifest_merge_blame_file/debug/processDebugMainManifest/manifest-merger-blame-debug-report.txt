@@ -13,586 +13,723 @@
 10
 11    <!-- Connectivity and Network -->
 12    <uses-permission android:name="android.permission.INTERNET" />
-12-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:6:5-67
-12-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:6:22-64
+12-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:6:5-67
+12-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:6:22-64
 13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-13-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:7:5-79
-13-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:7:22-76
+13-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:7:5-79
+13-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:7:22-76
 14    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-14-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:8:5-76
-14-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:8:22-73
+14-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:8:5-76
+14-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:8:22-73
 15
 16    <!-- Storage and Media -->
 17    <uses-permission
-17-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:11:5-13:38
+17-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:11:5-13:38
 18        android:name="android.permission.READ_EXTERNAL_STORAGE"
-18-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:12:9-64
+18-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:12:9-64
 19        android:maxSdkVersion="32" />
-19-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:13:9-35
+19-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:13:9-35
 20    <uses-permission
-20-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:14:5-16:38
+20-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:14:5-16:38
 21        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-21-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:15:9-65
+21-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:15:9-65
 22        android:maxSdkVersion="32" />
-22-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:16:9-35
+22-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:16:9-35
 23    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-23-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:17:5-76
-23-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:17:22-73
+23-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:17:5-76
+23-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:17:22-73
 24    <!-- Camera and Vision -->
 25    <uses-permission android:name="android.permission.CAMERA" />
-25-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:19:5-65
-25-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:19:22-62
+25-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:19:5-65
+25-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:19:22-62
 26
 27    <!-- Services and System Interaction -->
 28    <uses-permission android:name="android.permission.VIBRATE" />
-28-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:22:5-66
-28-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:22:22-63
+28-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:22:5-66
+28-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:22:22-63
 29    <uses-permission android:name="android.permission.WAKE_LOCK" />
-29-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:23:5-68
-29-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:23:22-65
+29-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:23:5-68
+29-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:23:22-65
 30    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-30-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:24:5-81
-30-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:24:22-78
+30-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:24:5-81
+30-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:24:22-78
 31    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-31-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:25:5-77
-31-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:25:22-74
+31-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:25:5-77
+31-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:25:22-74
 32    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-32-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:26:5-89
-32-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:26:22-86
+32-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:26:5-89
+32-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:26:22-86
 33    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-33-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:27:5-77
-33-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:27:22-74
+33-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:27:5-77
+33-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:27:22-74
 34    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-34-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:28:5-78
-34-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:28:22-75
+34-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:28:5-78
+34-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:28:22-75
 35    <uses-permission android:name="android.permission.REORDER_TASKS" />
-35-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:29:5-72
-35-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:29:22-69
+35-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:29:5-72
+35-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:29:22-69
 36
 37    <uses-feature
-37-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:31:5-33:35
+37-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:31:5-33:35
 38        android:name="android.hardware.camera"
-38-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:32:9-47
+38-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:32:9-47
 39        android:required="true" />
-39-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:33:9-32
+39-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:33:9-32
 40
 41    <permission
-41-->[androidx.core:core:1.15.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\46e87b15dab8a7c9834b24209ff55dbd\transformed\core-1.15.0\AndroidManifest.xml:22:5-24:47
+41-->[androidx.core:core:1.15.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\b1dcded6542b466124015e5780febdf2\transformed\core-1.15.0\AndroidManifest.xml:22:5-24:47
 42        android:name="de.smartlager.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-42-->[androidx.core:core:1.15.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\46e87b15dab8a7c9834b24209ff55dbd\transformed\core-1.15.0\AndroidManifest.xml:23:9-81
+42-->[androidx.core:core:1.15.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\b1dcded6542b466124015e5780febdf2\transformed\core-1.15.0\AndroidManifest.xml:23:9-81
 43        android:protectionLevel="signature" />
-43-->[androidx.core:core:1.15.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\46e87b15dab8a7c9834b24209ff55dbd\transformed\core-1.15.0\AndroidManifest.xml:24:9-44
+43-->[androidx.core:core:1.15.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\b1dcded6542b466124015e5780febdf2\transformed\core-1.15.0\AndroidManifest.xml:24:9-44
 44
 45    <uses-permission android:name="de.smartlager.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-45-->[androidx.core:core:1.15.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\46e87b15dab8a7c9834b24209ff55dbd\transformed\core-1.15.0\AndroidManifest.xml:26:5-97
-45-->[androidx.core:core:1.15.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\46e87b15dab8a7c9834b24209ff55dbd\transformed\core-1.15.0\AndroidManifest.xml:26:22-94
+45-->[androidx.core:core:1.15.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\b1dcded6542b466124015e5780febdf2\transformed\core-1.15.0\AndroidManifest.xml:26:5-97
+45-->[androidx.core:core:1.15.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\b1dcded6542b466124015e5780febdf2\transformed\core-1.15.0\AndroidManifest.xml:26:22-94
 46
 47    <application
-47-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:35:5-112:19
+47-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:35:5-138:19
 48        android:name="de.smartlager.app.LagerApp"
-48-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:36:9-50
+48-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:36:9-50
 49        android:allowBackup="true"
-49-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:37:9-35
+49-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:37:9-35
 50        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-50-->[androidx.core:core:1.15.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\46e87b15dab8a7c9834b24209ff55dbd\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
+50-->[androidx.core:core:1.15.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\b1dcded6542b466124015e5780febdf2\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
 51        android:debuggable="true"
 52        android:extractNativeLibs="false"
 52-->INJECTED
 53        android:icon="@mipmap/ic_launcher"
-53-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:38:9-43
+53-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:38:9-43
 54        android:label="@string/app_name"
-54-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:40:9-41
+54-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:40:9-41
 55        android:requestLegacyExternalStorage="true"
-55-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:44:9-52
+55-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:44:9-52
 56        android:roundIcon="@mipmap/ic_launcher_round"
-56-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:39:9-54
+56-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:39:9-54
 57        android:supportsRtl="true"
-57-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:41:9-35
+57-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:41:9-35
 58        android:theme="@style/Theme.Lagerverwaltung"
-58-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:42:9-53
+58-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:42:9-53
 59        android:usesCleartextTraffic="true" >
-59-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:43:9-44
+59-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:43:9-44
 60        <receiver
-60-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:47:9-58:20
+60-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:47:9-58:20
 61            android:name="de.smartlager.app.receiver.MyDeviceAdminReceiver"
-61-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:48:13-76
+61-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:48:13-76
 62            android:exported="true"
-62-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:51:13-36
+62-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:51:13-36
 63            android:label="SmartLager Admin"
-63-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:49:13-45
+63-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:49:13-45
 64            android:permission="android.permission.BIND_DEVICE_ADMIN" >
-64-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:50:13-70
+64-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:50:13-70
 65            <meta-data
-65-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:52:13-54:61
+65-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:52:13-54:61
 66                android:name="android.app.device_admin"
-66-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:53:17-56
+66-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:53:17-56
 67                android:resource="@xml/device_admin_info" />
-67-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:54:17-58
+67-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:54:17-58
 68
 69            <intent-filter>
-69-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:55:13-57:29
+69-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:55:13-57:29
 70                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-70-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:56:17-82
-70-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:56:25-79
+70-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:56:17-82
+70-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:56:25-79
 71            </intent-filter>
 72        </receiver>
 73
 74        <!-- Foreground background service -->
 75        <service
-75-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:61:9-68:19
+75-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:61:9-68:19
 76            android:name="de.smartlager.app.service.LagerService"
-76-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:62:13-66
+76-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:62:13-66
 77            android:exported="false"
-77-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:63:13-37
+77-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:63:13-37
 78            android:foregroundServiceType="specialUse" >
-78-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:64:13-55
+78-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:64:13-55
 79            <property
-79-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:65:13-67:86
+79-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:65:13-67:86
 80                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-80-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:66:17-76
+80-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:66:17-76
 81                android:value="Native backend for local database and external API" />
-81-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:67:17-83
+81-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:67:17-83
 82        </service>
 83
 84        <!-- Boot receiver to restart the service -->
 85        <receiver
-85-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:71:9-77:20
+85-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:71:9-77:20
 86            android:name="de.smartlager.app.service.BootReceiver"
-86-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:72:13-66
+86-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:72:13-66
 87            android:exported="true" >
-87-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:73:13-36
+87-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:73:13-36
 88            <intent-filter>
-88-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:74:13-76:29
+88-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:74:13-76:29
 89                <action android:name="android.intent.action.BOOT_COMPLETED" />
-89-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:75:17-79
-89-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:75:25-76
+89-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:75:17-79
+89-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:75:25-76
 90            </intent-filter>
 91        </receiver>
 92
 93        <activity
-93-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:79:9-86:20
+93-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:79:9-86:20
 94            android:name="de.smartlager.app.ui.LoadingActivity"
-94-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:80:13-64
+94-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:80:13-64
 95            android:exported="true" >
-95-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:81:13-36
+95-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:81:13-36
 96            <intent-filter>
-96-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:82:13-85:29
+96-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:82:13-85:29
 97                <action android:name="android.intent.action.MAIN" />
-97-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:83:17-69
-97-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:83:25-66
+97-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:83:17-69
+97-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:83:25-66
 98
 99                <category android:name="android.intent.category.LAUNCHER" />
-99-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:84:17-77
-99-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:84:27-74
+99-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:84:17-77
+99-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:84:27-74
 100            </intent-filter>
 101        </activity>
 102        <activity
-102-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:88:9-90:40
+102-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:88:9-90:40
 103            android:name="de.smartlager.app.ui.MainActivity"
-103-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:89:13-61
+103-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:89:13-61
 104            android:exported="false" />
-104-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:90:13-37
+104-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:90:13-37
 105        <activity
-105-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:92:9-94:54
+105-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:92:9-94:54
 106            android:name="de.smartlager.app.ui.ScannerActivity"
-106-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:93:13-64
+106-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:93:13-64
 107            android:screenOrientation="fullSensor" />
-107-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:94:13-51
+107-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:94:13-51
 108        <activity
-108-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:96:9-98:44
+108-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:96:9-99:58
 109            android:name="de.smartlager.app.ui.ArticleListActivity"
-109-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:97:13-68
-110            android:label="Artikelliste" />
-110-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:98:13-41
-111        <activity
-111-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:100:9-102:45
-112            android:name="de.smartlager.app.ui.AdminActivity"
-112-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:101:13-62
-113            android:label="Einstellungen" />
-113-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:102:13-42
-114        <activity
-114-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:104:9-106:45
-115            android:name="de.smartlager.app.ui.ShoppingListActivity"
-115-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:105:13-69
-116            android:label="Einkaufsliste" />
-116-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:106:13-42
-117        <activity
-117-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:108:9-110:56
-118            android:name="de.smartlager.app.ui.HistoryActivity"
-118-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:109:13-64
-119            android:label="Historie &amp; Audit-Log" />
-119-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:110:13-53
-120
-121        <!--
-122        Service for holding metadata. Cannot be instantiated.
-123        Metadata will be merged from other manifests.
-124        -->
-125        <service
-125-->[androidx.camera:camera-core:1.3.4] C:\Users\Danie\.gradle\caches\9.8.0\transforms\16deb533eca2ed7927b5640434a48ad6\transformed\jetified-camera-core-1.3.4\AndroidManifest.xml:29:9-33:78
-126            android:name="androidx.camera.core.impl.MetadataHolderService"
-126-->[androidx.camera:camera-core:1.3.4] C:\Users\Danie\.gradle\caches\9.8.0\transforms\16deb533eca2ed7927b5640434a48ad6\transformed\jetified-camera-core-1.3.4\AndroidManifest.xml:30:13-75
-127            android:enabled="false"
-127-->[androidx.camera:camera-core:1.3.4] C:\Users\Danie\.gradle\caches\9.8.0\transforms\16deb533eca2ed7927b5640434a48ad6\transformed\jetified-camera-core-1.3.4\AndroidManifest.xml:31:13-36
-128            android:exported="false" >
-128-->[androidx.camera:camera-core:1.3.4] C:\Users\Danie\.gradle\caches\9.8.0\transforms\16deb533eca2ed7927b5640434a48ad6\transformed\jetified-camera-core-1.3.4\AndroidManifest.xml:32:13-37
-129            <meta-data
-129-->[androidx.camera:camera-camera2:1.3.4] C:\Users\Danie\.gradle\caches\9.8.0\transforms\5be7b51f8e3de3f5575a02944e6fac07\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:30:13-32:89
-130                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
-130-->[androidx.camera:camera-camera2:1.3.4] C:\Users\Danie\.gradle\caches\9.8.0\transforms\5be7b51f8e3de3f5575a02944e6fac07\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:31:17-103
-131                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
-131-->[androidx.camera:camera-camera2:1.3.4] C:\Users\Danie\.gradle\caches\9.8.0\transforms\5be7b51f8e3de3f5575a02944e6fac07\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:32:17-86
-132        </service>
-133        <service
-133-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\703f07f0f9d84c2f7da5cfad5cfd9990\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:9:9-15:19
-134            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
-134-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\703f07f0f9d84c2f7da5cfad5cfd9990\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:10:13-91
-135            android:directBootAware="true"
-135-->[com.google.mlkit:common:18.11.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\52bec2c8bd61d6d077478723273d0750\transformed\jetified-common-18.11.0\AndroidManifest.xml:17:13-43
-136            android:exported="false" >
-136-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\703f07f0f9d84c2f7da5cfad5cfd9990\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:11:13-37
-137            <meta-data
-137-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\703f07f0f9d84c2f7da5cfad5cfd9990\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:12:13-14:85
-138                android:name="com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar"
-138-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\703f07f0f9d84c2f7da5cfad5cfd9990\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:13:17-120
-139                android:value="com.google.firebase.components.ComponentRegistrar" />
-139-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\703f07f0f9d84c2f7da5cfad5cfd9990\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:14:17-82
-140            <meta-data
-140-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\18fcc8f451ce33fb1b97756a4670b2bb\transformed\jetified-play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:12:13-14:85
-141                android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
-141-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\18fcc8f451ce33fb1b97756a4670b2bb\transformed\jetified-play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:13:17-114
-142                android:value="com.google.firebase.components.ComponentRegistrar" />
-142-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\18fcc8f451ce33fb1b97756a4670b2bb\transformed\jetified-play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:14:17-82
+109-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:97:13-68
+110            android:label="Artikelliste"
+110-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:98:13-41
+111            android:windowSoftInputMode="adjustResize" />
+111-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:99:13-55
+112        <activity
+112-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:101:9-104:58
+113            android:name="de.smartlager.app.ui.AdminActivity"
+113-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:102:13-62
+114            android:label="Einstellungen"
+114-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:103:13-42
+115            android:windowSoftInputMode="adjustResize" />
+115-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:104:13-55
+116        <activity
+116-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:106:9-108:45
+117            android:name="de.smartlager.app.ui.ShoppingListActivity"
+117-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:107:13-69
+118            android:label="Einkaufsliste" />
+118-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:108:13-42
+119        <activity
+119-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:110:9-112:56
+120            android:name="de.smartlager.app.ui.HistoryActivity"
+120-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:111:13-64
+121            android:label="Historie &amp; Audit-Log" />
+121-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:112:13-53
+122
+123        <receiver
+123-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:114:9-124:20
+124            android:name="de.smartlager.app.widget.ShoppingListWidgetReceiver"
+124-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:115:13-79
+125            android:exported="true"
+125-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:116:13-36
+126            android:label="@string/widget_shopping_list_name" >
+126-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:117:13-62
+127            <intent-filter>
+127-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:118:13-120:29
+128                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+128-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:119:17-84
+128-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:119:25-81
+129            </intent-filter>
+130
+131            <meta-data
+131-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:121:13-123:80
+132                android:name="android.appwidget.provider"
+132-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:122:17-58
+133                android:resource="@xml/smartlager_shopping_list_widget_info" />
+133-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:123:17-77
+134        </receiver>
+135        <receiver
+135-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:126:9-136:20
+136            android:name="de.smartlager.app.widget.QuickActionsWidgetReceiver"
+136-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:127:13-79
+137            android:exported="true"
+137-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:128:13-36
+138            android:label="@string/widget_toolbar_name" >
+138-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:129:13-56
+139            <intent-filter>
+139-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:118:13-120:29
+140                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+140-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:119:17-84
+140-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:119:25-81
+141            </intent-filter>
+142
 143            <meta-data
-143-->[com.google.mlkit:vision-common:17.3.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\d15c96f5a6fb728e9625c0edeca118c5\transformed\jetified-vision-common-17.3.0\AndroidManifest.xml:12:13-14:85
-144                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
-144-->[com.google.mlkit:vision-common:17.3.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\d15c96f5a6fb728e9625c0edeca118c5\transformed\jetified-vision-common-17.3.0\AndroidManifest.xml:13:17-124
-145                android:value="com.google.firebase.components.ComponentRegistrar" />
-145-->[com.google.mlkit:vision-common:17.3.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\d15c96f5a6fb728e9625c0edeca118c5\transformed\jetified-vision-common-17.3.0\AndroidManifest.xml:14:17-82
-146            <meta-data
-146-->[com.google.mlkit:common:18.11.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\52bec2c8bd61d6d077478723273d0750\transformed\jetified-common-18.11.0\AndroidManifest.xml:20:13-22:85
-147                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
-147-->[com.google.mlkit:common:18.11.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\52bec2c8bd61d6d077478723273d0750\transformed\jetified-common-18.11.0\AndroidManifest.xml:21:17-120
-148                android:value="com.google.firebase.components.ComponentRegistrar" />
-148-->[com.google.mlkit:common:18.11.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\52bec2c8bd61d6d077478723273d0750\transformed\jetified-common-18.11.0\AndroidManifest.xml:22:17-82
-149        </service>
-150
-151        <provider
-151-->[com.google.mlkit:common:18.11.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\52bec2c8bd61d6d077478723273d0750\transformed\jetified-common-18.11.0\AndroidManifest.xml:9:9-13:38
-152            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
-152-->[com.google.mlkit:common:18.11.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\52bec2c8bd61d6d077478723273d0750\transformed\jetified-common-18.11.0\AndroidManifest.xml:10:13-78
-153            android:authorities="de.smartlager.app.mlkitinitprovider"
-153-->[com.google.mlkit:common:18.11.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\52bec2c8bd61d6d077478723273d0750\transformed\jetified-common-18.11.0\AndroidManifest.xml:11:13-69
-154            android:exported="false"
-154-->[com.google.mlkit:common:18.11.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\52bec2c8bd61d6d077478723273d0750\transformed\jetified-common-18.11.0\AndroidManifest.xml:12:13-37
-155            android:initOrder="99" />
-155-->[com.google.mlkit:common:18.11.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\52bec2c8bd61d6d077478723273d0750\transformed\jetified-common-18.11.0\AndroidManifest.xml:13:13-35
-156
-157        <activity
-157-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\e79201987b4ef1cc26ba7ae1bd14fdde\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:9-173
-158            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-158-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\e79201987b4ef1cc26ba7ae1bd14fdde\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:19-85
-159            android:exported="false"
-159-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\e79201987b4ef1cc26ba7ae1bd14fdde\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:146-170
-160            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-160-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\e79201987b4ef1cc26ba7ae1bd14fdde\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:86-145
-161
-162        <meta-data
-162-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\cd8ff4af5e84c90a591e3849988f6619\transformed\jetified-play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
-163            android:name="com.google.android.gms.version"
-163-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\cd8ff4af5e84c90a591e3849988f6619\transformed\jetified-play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
-164            android:value="@integer/google_play_services_version" />
-164-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\cd8ff4af5e84c90a591e3849988f6619\transformed\jetified-play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
-165
-166        <provider
-166-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:29:9-37:20
-167            android:name="androidx.startup.InitializationProvider"
-167-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:30:13-67
-168            android:authorities="de.smartlager.app.androidx-startup"
-168-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:31:13-68
-169            android:exported="false" >
-169-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:32:13-37
+143-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:121:13-123:80
+144                android:name="android.appwidget.provider"
+144-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:122:17-58
+145                android:resource="@xml/smartlager_toolbar_widget_info" />
+145-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:123:17-77
+146        </receiver>
+147
+148        <!--
+149        Service for holding metadata. Cannot be instantiated.
+150        Metadata will be merged from other manifests.
+151        -->
+152        <service
+152-->[androidx.camera:camera-core:1.3.4] C:\Users\thiel\.gradle\caches\9.8.0\transforms\2a61118360d6333d367367b50e38eaf5\transformed\jetified-camera-core-1.3.4\AndroidManifest.xml:29:9-33:78
+153            android:name="androidx.camera.core.impl.MetadataHolderService"
+153-->[androidx.camera:camera-core:1.3.4] C:\Users\thiel\.gradle\caches\9.8.0\transforms\2a61118360d6333d367367b50e38eaf5\transformed\jetified-camera-core-1.3.4\AndroidManifest.xml:30:13-75
+154            android:enabled="false"
+154-->[androidx.camera:camera-core:1.3.4] C:\Users\thiel\.gradle\caches\9.8.0\transforms\2a61118360d6333d367367b50e38eaf5\transformed\jetified-camera-core-1.3.4\AndroidManifest.xml:31:13-36
+155            android:exported="false" >
+155-->[androidx.camera:camera-core:1.3.4] C:\Users\thiel\.gradle\caches\9.8.0\transforms\2a61118360d6333d367367b50e38eaf5\transformed\jetified-camera-core-1.3.4\AndroidManifest.xml:32:13-37
+156            <meta-data
+156-->[androidx.camera:camera-camera2:1.3.4] C:\Users\thiel\.gradle\caches\9.8.0\transforms\9dad50efad3ed14161ea79b6198c8c12\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:30:13-32:89
+157                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+157-->[androidx.camera:camera-camera2:1.3.4] C:\Users\thiel\.gradle\caches\9.8.0\transforms\9dad50efad3ed14161ea79b6198c8c12\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:31:17-103
+158                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+158-->[androidx.camera:camera-camera2:1.3.4] C:\Users\thiel\.gradle\caches\9.8.0\transforms\9dad50efad3ed14161ea79b6198c8c12\transformed\jetified-camera-camera2-1.3.4\AndroidManifest.xml:32:17-86
+159        </service>
+160        <service
+160-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\8ef86817625dae46eb9cf4b4ea54baac\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:9:9-15:19
+161            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+161-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\8ef86817625dae46eb9cf4b4ea54baac\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:10:13-91
+162            android:directBootAware="true"
+162-->[com.google.mlkit:common:18.11.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f1654c4a4500d4ba83271b2c23d3e13f\transformed\jetified-common-18.11.0\AndroidManifest.xml:17:13-43
+163            android:exported="false" >
+163-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\8ef86817625dae46eb9cf4b4ea54baac\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:11:13-37
+164            <meta-data
+164-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\8ef86817625dae46eb9cf4b4ea54baac\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:12:13-14:85
+165                android:name="com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar"
+165-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\8ef86817625dae46eb9cf4b4ea54baac\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:13:17-120
+166                android:value="com.google.firebase.components.ComponentRegistrar" />
+166-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\8ef86817625dae46eb9cf4b4ea54baac\transformed\jetified-play-services-mlkit-barcode-scanning-18.3.1\AndroidManifest.xml:14:17-82
+167            <meta-data
+167-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\e284c6336ecddb72949a7dbe93a56df4\transformed\jetified-play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:12:13-14:85
+168                android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
+168-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\e284c6336ecddb72949a7dbe93a56df4\transformed\jetified-play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:13:17-114
+169                android:value="com.google.firebase.components.ComponentRegistrar" />
+169-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\e284c6336ecddb72949a7dbe93a56df4\transformed\jetified-play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:14:17-82
 170            <meta-data
-170-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:34:13-36:52
-171                android:name="androidx.work.WorkManagerInitializer"
-171-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:35:17-68
-172                android:value="androidx.startup" />
-172-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:36:17-49
+170-->[com.google.mlkit:vision-common:17.3.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\5fafa90cc8818091e38ab64ff3219c7f\transformed\jetified-vision-common-17.3.0\AndroidManifest.xml:12:13-14:85
+171                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+171-->[com.google.mlkit:vision-common:17.3.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\5fafa90cc8818091e38ab64ff3219c7f\transformed\jetified-vision-common-17.3.0\AndroidManifest.xml:13:17-124
+172                android:value="com.google.firebase.components.ComponentRegistrar" />
+172-->[com.google.mlkit:vision-common:17.3.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\5fafa90cc8818091e38ab64ff3219c7f\transformed\jetified-vision-common-17.3.0\AndroidManifest.xml:14:17-82
 173            <meta-data
-173-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Danie\.gradle\caches\9.8.0\transforms\a424ad9f8884ff240beae0d6d23f0c1e\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
-174                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-174-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Danie\.gradle\caches\9.8.0\transforms\a424ad9f8884ff240beae0d6d23f0c1e\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
-175                android:value="androidx.startup" />
-175-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Danie\.gradle\caches\9.8.0\transforms\a424ad9f8884ff240beae0d6d23f0c1e\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
-176            <meta-data
-176-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\c055a66d09a5793ab990834191adb9aa\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-177                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-177-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\c055a66d09a5793ab990834191adb9aa\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:30:17-75
-178                android:value="androidx.startup" />
-178-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\c055a66d09a5793ab990834191adb9aa\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:31:17-49
-179            <meta-data
-179-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
-180                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-180-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
-181                android:value="androidx.startup" />
-181-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
-182        </provider>
-183
-184        <service
-184-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:39:9-45:35
-185            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
-185-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:40:13-88
-186            android:directBootAware="false"
-186-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:41:13-44
-187            android:enabled="@bool/enable_system_alarm_service_default"
-187-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:42:13-72
-188            android:exported="false" />
-188-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:43:13-37
-189        <service
-189-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:46:9-52:35
-190            android:name="androidx.work.impl.background.systemjob.SystemJobService"
-190-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:47:13-84
-191            android:directBootAware="false"
-191-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:48:13-44
-192            android:enabled="@bool/enable_system_job_service_default"
-192-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:49:13-70
-193            android:exported="true"
-193-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:50:13-36
-194            android:permission="android.permission.BIND_JOB_SERVICE" />
-194-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:51:13-69
-195        <service
-195-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:53:9-59:35
-196            android:name="androidx.work.impl.foreground.SystemForegroundService"
-196-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:54:13-81
-197            android:directBootAware="false"
-197-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:55:13-44
-198            android:enabled="@bool/enable_system_foreground_service_default"
-198-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:56:13-77
-199            android:exported="false" />
-199-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:57:13-37
-200
-201        <receiver
-201-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:61:9-66:35
-202            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
-202-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:62:13-88
-203            android:directBootAware="false"
-203-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:63:13-44
-204            android:enabled="true"
-204-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:64:13-35
-205            android:exported="false" />
-205-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:65:13-37
-206        <receiver
-206-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:67:9-77:20
-207            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
-207-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:68:13-106
-208            android:directBootAware="false"
-208-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:69:13-44
-209            android:enabled="false"
-209-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:70:13-36
-210            android:exported="false" >
-210-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:71:13-37
-211            <intent-filter>
-211-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:73:13-76:29
-212                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
-212-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:74:17-87
-212-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:74:25-84
-213                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
-213-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:75:17-90
-213-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:75:25-87
-214            </intent-filter>
-215        </receiver>
-216        <receiver
-216-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:78:9-88:20
-217            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
-217-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:79:13-104
-218            android:directBootAware="false"
-218-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:80:13-44
-219            android:enabled="false"
-219-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:81:13-36
-220            android:exported="false" >
-220-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:82:13-37
-221            <intent-filter>
-221-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:84:13-87:29
-222                <action android:name="android.intent.action.BATTERY_OKAY" />
-222-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:85:17-77
-222-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:85:25-74
-223                <action android:name="android.intent.action.BATTERY_LOW" />
-223-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:86:17-76
-223-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:86:25-73
-224            </intent-filter>
-225        </receiver>
-226        <receiver
-226-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:89:9-99:20
-227            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
-227-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:90:13-104
-228            android:directBootAware="false"
-228-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:91:13-44
-229            android:enabled="false"
-229-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:92:13-36
-230            android:exported="false" >
-230-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:93:13-37
-231            <intent-filter>
-231-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:95:13-98:29
-232                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
-232-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:96:17-83
-232-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:96:25-80
-233                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
-233-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:97:17-82
-233-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:97:25-79
-234            </intent-filter>
-235        </receiver>
-236        <receiver
-236-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:100:9-109:20
-237            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
-237-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:101:13-103
-238            android:directBootAware="false"
-238-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:102:13-44
-239            android:enabled="false"
-239-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:103:13-36
-240            android:exported="false" >
-240-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:104:13-37
-241            <intent-filter>
-241-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:106:13-108:29
-242                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
-242-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:107:17-79
-242-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:107:25-76
-243            </intent-filter>
-244        </receiver>
-245        <receiver
-245-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:110:9-121:20
-246            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
-246-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:111:13-88
-247            android:directBootAware="false"
-247-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:112:13-44
-248            android:enabled="false"
-248-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:113:13-36
-249            android:exported="false" >
-249-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:114:13-37
-250            <intent-filter>
-250-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:116:13-120:29
-251                <action android:name="android.intent.action.BOOT_COMPLETED" />
-251-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:75:17-79
-251-->C:\Users\Danie\AndroidStudioProjects\Frontend-Lager\app\src\main\AndroidManifest.xml:75:25-76
-252                <action android:name="android.intent.action.TIME_SET" />
-252-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:118:17-73
-252-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:118:25-70
-253                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-253-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:119:17-81
-253-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:119:25-78
-254            </intent-filter>
-255        </receiver>
-256        <receiver
-256-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:122:9-131:20
-257            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
-257-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:123:13-99
-258            android:directBootAware="false"
-258-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:124:13-44
-259            android:enabled="@bool/enable_system_alarm_service_default"
-259-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:125:13-72
-260            android:exported="false" >
-260-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:126:13-37
-261            <intent-filter>
-261-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:128:13-130:29
-262                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
-262-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:129:17-98
-262-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:129:25-95
-263            </intent-filter>
-264        </receiver>
-265        <receiver
-265-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:132:9-142:20
-266            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
-266-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:133:13-78
-267            android:directBootAware="false"
-267-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:134:13-44
-268            android:enabled="true"
-268-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:135:13-35
-269            android:exported="true"
-269-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:136:13-36
-270            android:permission="android.permission.DUMP" >
-270-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:137:13-57
-271            <intent-filter>
-271-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:139:13-141:29
-272                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
-272-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:140:17-88
-272-->[androidx.work:work-runtime:2.10.0] C:\Users\Danie\.gradle\caches\9.8.0\transforms\0bb1c9e6ac9b1cafb6ebc82990852530\transformed\work-runtime-2.10.0\AndroidManifest.xml:140:25-85
-273            </intent-filter>
-274        </receiver>
-275
-276        <service
-276-->[androidx.room:room-runtime:2.6.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\841c69e9186a691c8892c48abbf35233\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
-277            android:name="androidx.room.MultiInstanceInvalidationService"
-277-->[androidx.room:room-runtime:2.6.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\841c69e9186a691c8892c48abbf35233\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
-278            android:directBootAware="true"
-278-->[androidx.room:room-runtime:2.6.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\841c69e9186a691c8892c48abbf35233\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
-279            android:exported="false" />
-279-->[androidx.room:room-runtime:2.6.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\841c69e9186a691c8892c48abbf35233\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
-280
-281        <receiver
-281-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
-282            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-282-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
-283            android:directBootAware="false"
-283-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
-284            android:enabled="true"
-284-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
-285            android:exported="true"
-285-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
-286            android:permission="android.permission.DUMP" >
-286-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
-287            <intent-filter>
-287-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
-288                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-288-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
-288-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
-289            </intent-filter>
-290            <intent-filter>
-290-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
-291                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-291-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
-291-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
-292            </intent-filter>
-293            <intent-filter>
-293-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
-294                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-294-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
-294-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
-295            </intent-filter>
-296            <intent-filter>
-296-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
-297                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-297-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
-297-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Danie\.gradle\caches\9.8.0\transforms\eb94510438744ea15cf3c95d251ba106\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
-298            </intent-filter>
-299        </receiver>
-300
-301        <service
-301-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Danie\.gradle\caches\9.8.0\transforms\2e05afb3a371437ecfede50c99f4e552\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:29:9-35:19
-302            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
-302-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Danie\.gradle\caches\9.8.0\transforms\2e05afb3a371437ecfede50c99f4e552\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:30:13-103
+173-->[com.google.mlkit:common:18.11.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f1654c4a4500d4ba83271b2c23d3e13f\transformed\jetified-common-18.11.0\AndroidManifest.xml:20:13-22:85
+174                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+174-->[com.google.mlkit:common:18.11.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f1654c4a4500d4ba83271b2c23d3e13f\transformed\jetified-common-18.11.0\AndroidManifest.xml:21:17-120
+175                android:value="com.google.firebase.components.ComponentRegistrar" />
+175-->[com.google.mlkit:common:18.11.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f1654c4a4500d4ba83271b2c23d3e13f\transformed\jetified-common-18.11.0\AndroidManifest.xml:22:17-82
+176        </service>
+177
+178        <provider
+178-->[com.google.mlkit:common:18.11.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f1654c4a4500d4ba83271b2c23d3e13f\transformed\jetified-common-18.11.0\AndroidManifest.xml:9:9-13:38
+179            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+179-->[com.google.mlkit:common:18.11.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f1654c4a4500d4ba83271b2c23d3e13f\transformed\jetified-common-18.11.0\AndroidManifest.xml:10:13-78
+180            android:authorities="de.smartlager.app.mlkitinitprovider"
+180-->[com.google.mlkit:common:18.11.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f1654c4a4500d4ba83271b2c23d3e13f\transformed\jetified-common-18.11.0\AndroidManifest.xml:11:13-69
+181            android:exported="false"
+181-->[com.google.mlkit:common:18.11.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f1654c4a4500d4ba83271b2c23d3e13f\transformed\jetified-common-18.11.0\AndroidManifest.xml:12:13-37
+182            android:initOrder="99" />
+182-->[com.google.mlkit:common:18.11.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f1654c4a4500d4ba83271b2c23d3e13f\transformed\jetified-common-18.11.0\AndroidManifest.xml:13:13-35
+183        <!--
+184          Any addition to or deletion of the components below should also have a corresponding
+185          change to the GlanceComponents class, so that alternate subclasses of these components may
+186          be specified by Glance users. Please also add a release note so that users of the
+187          multiprocess library will know if they need to add another manifest entry.
+188        -->
+189        <activity
+189-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:31:9-36:62
+190            android:name="androidx.glance.appwidget.action.ActionTrampolineActivity"
+190-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:32:13-85
+191            android:enabled="true"
+191-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:33:13-35
+192            android:excludeFromRecents="true"
+192-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:34:13-46
+193            android:exported="false"
+193-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:35:13-37
+194            android:theme="@android:style/Theme.NoDisplay" />
+194-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:36:13-59
+195        <activity
+195-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:37:9-44:81
+196            android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity"
+196-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:38:13-94
+197            android:enabled="true"
+197-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:39:13-35
+198            android:exported="false"
+198-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:40:13-37
+199            android:launchMode="singleInstance"
+199-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:41:13-48
+200            android:noHistory="true"
+200-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:42:13-37
+201            android:taskAffinity="androidx.glance.appwidget.ListAdapterCallbackTrampoline"
+201-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:43:13-91
+202            android:theme="@style/Widget.Glance.AppWidget.CallbackTrampoline" />
+202-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:44:13-78
+203
+204        <receiver
+204-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:46:9-49:40
+205            android:name="androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver"
+205-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:47:13-92
+206            android:enabled="true"
+206-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:48:13-35
+207            android:exported="false" />
+207-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:49:13-37
+208        <receiver
+208-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:50:9-53:40
+209            android:name="androidx.glance.appwidget.UnmanagedSessionReceiver"
+209-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:51:13-78
+210            android:enabled="true"
+210-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:52:13-35
+211            android:exported="false" />
+211-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:53:13-37
+212        <receiver
+212-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:54:9-61:20
+213            android:name="androidx.glance.appwidget.MyPackageReplacedReceiver"
+213-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:55:13-79
+214            android:enabled="true"
+214-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:56:13-35
+215            android:exported="false" >
+215-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:57:13-37
+216            <intent-filter>
+216-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:58:13-60:29
+217                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+217-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:59:17-84
+217-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:59:25-81
+218            </intent-filter>
+219        </receiver>
+220
+221        <service
+221-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:63:9-66:72
+222            android:name="androidx.glance.appwidget.GlanceRemoteViewsService"
+222-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:64:13-78
+223            android:exported="true"
+223-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:65:13-36
+224            android:permission="android.permission.BIND_REMOTEVIEWS" />
+224-->[androidx.glance:glance-appwidget:1.2.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\462f994cfd0ebc0add0ae1e7a2833c80\transformed\jetified-glance-appwidget-1.2.0\AndroidManifest.xml:66:13-69
+225
+226        <activity
+226-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\ce71fd9cee7a5905a1fa347b60e075c1\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+227            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+227-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\ce71fd9cee7a5905a1fa347b60e075c1\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+228            android:exported="false"
+228-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\ce71fd9cee7a5905a1fa347b60e075c1\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+229            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+229-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\ce71fd9cee7a5905a1fa347b60e075c1\transformed\jetified-play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+230
+231        <meta-data
+231-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\fcf4fdee89fc6b98f5fe786238ac3bbe\transformed\jetified-play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+232            android:name="com.google.android.gms.version"
+232-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\fcf4fdee89fc6b98f5fe786238ac3bbe\transformed\jetified-play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+233            android:value="@integer/google_play_services_version" />
+233-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\fcf4fdee89fc6b98f5fe786238ac3bbe\transformed\jetified-play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+234
+235        <activity
+235-->[androidx.compose.ui:ui-test-manifest:1.7.5] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f27734d3c8eb657fa625b1a88b1c7d27\transformed\jetified-ui-test-manifest-1.7.5\AndroidManifest.xml:23:9-25:39
+236            android:name="androidx.activity.ComponentActivity"
+236-->[androidx.compose.ui:ui-test-manifest:1.7.5] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f27734d3c8eb657fa625b1a88b1c7d27\transformed\jetified-ui-test-manifest-1.7.5\AndroidManifest.xml:24:13-63
+237            android:exported="true" />
+237-->[androidx.compose.ui:ui-test-manifest:1.7.5] C:\Users\thiel\.gradle\caches\9.8.0\transforms\f27734d3c8eb657fa625b1a88b1c7d27\transformed\jetified-ui-test-manifest-1.7.5\AndroidManifest.xml:25:13-36
+238
+239        <provider
+239-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:29:9-37:20
+240            android:name="androidx.startup.InitializationProvider"
+240-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:30:13-67
+241            android:authorities="de.smartlager.app.androidx-startup"
+241-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:31:13-68
+242            android:exported="false" >
+242-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:32:13-37
+243            <meta-data
+243-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:34:13-36:52
+244                android:name="androidx.work.WorkManagerInitializer"
+244-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:35:17-68
+245                android:value="androidx.startup" />
+245-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:36:17-49
+246            <meta-data
+246-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\thiel\.gradle\caches\9.8.0\transforms\4519f8b2d8ce9d2a876aca07e5a6d0f9\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+247                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+247-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\thiel\.gradle\caches\9.8.0\transforms\4519f8b2d8ce9d2a876aca07e5a6d0f9\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+248                android:value="androidx.startup" />
+248-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\thiel\.gradle\caches\9.8.0\transforms\4519f8b2d8ce9d2a876aca07e5a6d0f9\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+249            <meta-data
+249-->[androidx.emoji2:emoji2:1.3.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\ed60ed4bfda6032bce985fec5a600c67\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+250                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+250-->[androidx.emoji2:emoji2:1.3.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\ed60ed4bfda6032bce985fec5a600c67\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:30:17-75
+251                android:value="androidx.startup" />
+251-->[androidx.emoji2:emoji2:1.3.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\ed60ed4bfda6032bce985fec5a600c67\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:31:17-49
+252            <meta-data
+252-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+253                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+253-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+254                android:value="androidx.startup" />
+254-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+255        </provider>
+256
+257        <service
+257-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:39:9-45:35
+258            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+258-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:40:13-88
+259            android:directBootAware="false"
+259-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:41:13-44
+260            android:enabled="@bool/enable_system_alarm_service_default"
+260-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:42:13-72
+261            android:exported="false" />
+261-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:43:13-37
+262        <service
+262-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:46:9-52:35
+263            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+263-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:47:13-84
+264            android:directBootAware="false"
+264-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:48:13-44
+265            android:enabled="@bool/enable_system_job_service_default"
+265-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:49:13-70
+266            android:exported="true"
+266-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:50:13-36
+267            android:permission="android.permission.BIND_JOB_SERVICE" />
+267-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:51:13-69
+268        <service
+268-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:53:9-59:35
+269            android:name="androidx.work.impl.foreground.SystemForegroundService"
+269-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:54:13-81
+270            android:directBootAware="false"
+270-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:55:13-44
+271            android:enabled="@bool/enable_system_foreground_service_default"
+271-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:56:13-77
+272            android:exported="false" />
+272-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:57:13-37
+273
+274        <receiver
+274-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:61:9-66:35
+275            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+275-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:62:13-88
+276            android:directBootAware="false"
+276-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:63:13-44
+277            android:enabled="true"
+277-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:64:13-35
+278            android:exported="false" />
+278-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:65:13-37
+279        <receiver
+279-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:67:9-77:20
+280            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+280-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:68:13-106
+281            android:directBootAware="false"
+281-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:69:13-44
+282            android:enabled="false"
+282-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:70:13-36
+283            android:exported="false" >
+283-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:71:13-37
+284            <intent-filter>
+284-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:73:13-76:29
+285                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+285-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:74:17-87
+285-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:74:25-84
+286                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+286-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:75:17-90
+286-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:75:25-87
+287            </intent-filter>
+288        </receiver>
+289        <receiver
+289-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:78:9-88:20
+290            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+290-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:79:13-104
+291            android:directBootAware="false"
+291-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:80:13-44
+292            android:enabled="false"
+292-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:81:13-36
+293            android:exported="false" >
+293-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:82:13-37
+294            <intent-filter>
+294-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:84:13-87:29
+295                <action android:name="android.intent.action.BATTERY_OKAY" />
+295-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:85:17-77
+295-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:85:25-74
+296                <action android:name="android.intent.action.BATTERY_LOW" />
+296-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:86:17-76
+296-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:86:25-73
+297            </intent-filter>
+298        </receiver>
+299        <receiver
+299-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:89:9-99:20
+300            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+300-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:90:13-104
+301            android:directBootAware="false"
+301-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:91:13-44
+302            android:enabled="false"
+302-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:92:13-36
 303            android:exported="false" >
-303-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Danie\.gradle\caches\9.8.0\transforms\2e05afb3a371437ecfede50c99f4e552\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:31:13-37
-304            <meta-data
-304-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Danie\.gradle\caches\9.8.0\transforms\2e05afb3a371437ecfede50c99f4e552\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:32:13-34:39
-305                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
-305-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Danie\.gradle\caches\9.8.0\transforms\2e05afb3a371437ecfede50c99f4e552\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:33:17-94
-306                android:value="cct" />
-306-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Danie\.gradle\caches\9.8.0\transforms\2e05afb3a371437ecfede50c99f4e552\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:34:17-36
-307        </service>
-308        <service
-308-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Danie\.gradle\caches\9.8.0\transforms\76c995a00b92374f97399ba5790ee85b\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:26:9-30:19
-309            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
-309-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Danie\.gradle\caches\9.8.0\transforms\76c995a00b92374f97399ba5790ee85b\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:27:13-117
-310            android:exported="false"
-310-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Danie\.gradle\caches\9.8.0\transforms\76c995a00b92374f97399ba5790ee85b\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:28:13-37
-311            android:permission="android.permission.BIND_JOB_SERVICE" >
-311-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Danie\.gradle\caches\9.8.0\transforms\76c995a00b92374f97399ba5790ee85b\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:29:13-69
-312        </service>
-313
-314        <receiver
-314-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Danie\.gradle\caches\9.8.0\transforms\76c995a00b92374f97399ba5790ee85b\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:32:9-34:40
-315            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
-315-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Danie\.gradle\caches\9.8.0\transforms\76c995a00b92374f97399ba5790ee85b\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:33:13-132
-316            android:exported="false" />
-316-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Danie\.gradle\caches\9.8.0\transforms\76c995a00b92374f97399ba5790ee85b\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:34:13-37
-317    </application>
-318
-319</manifest>
+303-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:93:13-37
+304            <intent-filter>
+304-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:95:13-98:29
+305                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+305-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:96:17-83
+305-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:96:25-80
+306                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+306-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:97:17-82
+306-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:97:25-79
+307            </intent-filter>
+308        </receiver>
+309        <receiver
+309-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:100:9-109:20
+310            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+310-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:101:13-103
+311            android:directBootAware="false"
+311-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:102:13-44
+312            android:enabled="false"
+312-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:103:13-36
+313            android:exported="false" >
+313-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:104:13-37
+314            <intent-filter>
+314-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:106:13-108:29
+315                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+315-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:107:17-79
+315-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:107:25-76
+316            </intent-filter>
+317        </receiver>
+318        <receiver
+318-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:110:9-121:20
+319            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+319-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:111:13-88
+320            android:directBootAware="false"
+320-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:112:13-44
+321            android:enabled="false"
+321-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:113:13-36
+322            android:exported="false" >
+322-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:114:13-37
+323            <intent-filter>
+323-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:116:13-120:29
+324                <action android:name="android.intent.action.BOOT_COMPLETED" />
+324-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:75:17-79
+324-->C:\Users\thiel\Documents\Frontend-Lager\app\src\main\AndroidManifest.xml:75:25-76
+325                <action android:name="android.intent.action.TIME_SET" />
+325-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:118:17-73
+325-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:118:25-70
+326                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+326-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:119:17-81
+326-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:119:25-78
+327            </intent-filter>
+328        </receiver>
+329        <receiver
+329-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:122:9-131:20
+330            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+330-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:123:13-99
+331            android:directBootAware="false"
+331-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:124:13-44
+332            android:enabled="@bool/enable_system_alarm_service_default"
+332-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:125:13-72
+333            android:exported="false" >
+333-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:126:13-37
+334            <intent-filter>
+334-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:128:13-130:29
+335                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+335-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:129:17-98
+335-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:129:25-95
+336            </intent-filter>
+337        </receiver>
+338        <receiver
+338-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:132:9-142:20
+339            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+339-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:133:13-78
+340            android:directBootAware="false"
+340-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:134:13-44
+341            android:enabled="true"
+341-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:135:13-35
+342            android:exported="true"
+342-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:136:13-36
+343            android:permission="android.permission.DUMP" >
+343-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:137:13-57
+344            <intent-filter>
+344-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:139:13-141:29
+345                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+345-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:140:17-88
+345-->[androidx.work:work-runtime:2.10.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\c8c13bc7db5ccd6b16a80fd8d16b48e8\transformed\work-runtime-2.10.0\AndroidManifest.xml:140:25-85
+346            </intent-filter>
+347        </receiver>
+348
+349        <service
+349-->[androidx.core:core-remoteviews:1.1.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\d8ee1086d68c1d115de1c9a1883e492e\transformed\jetified-core-remoteviews-1.1.0\AndroidManifest.xml:24:9-27:63
+350            android:name="androidx.core.widget.RemoteViewsCompatService"
+350-->[androidx.core:core-remoteviews:1.1.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\d8ee1086d68c1d115de1c9a1883e492e\transformed\jetified-core-remoteviews-1.1.0\AndroidManifest.xml:25:13-73
+351            android:permission="android.permission.BIND_REMOTEVIEWS" />
+351-->[androidx.core:core-remoteviews:1.1.0] C:\Users\thiel\.gradle\caches\9.8.0\transforms\d8ee1086d68c1d115de1c9a1883e492e\transformed\jetified-core-remoteviews-1.1.0\AndroidManifest.xml:26:13-69
+352        <service
+352-->[androidx.room:room-runtime-android:2.8.5] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a48f17beb168130e223667cf19cecd82\transformed\jetified-room-runtime\AndroidManifest.xml:24:9-28:63
+353            android:name="androidx.room.MultiInstanceInvalidationService"
+353-->[androidx.room:room-runtime-android:2.8.5] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a48f17beb168130e223667cf19cecd82\transformed\jetified-room-runtime\AndroidManifest.xml:25:13-74
+354            android:directBootAware="true"
+354-->[androidx.room:room-runtime-android:2.8.5] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a48f17beb168130e223667cf19cecd82\transformed\jetified-room-runtime\AndroidManifest.xml:26:13-43
+355            android:exported="false" />
+355-->[androidx.room:room-runtime-android:2.8.5] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a48f17beb168130e223667cf19cecd82\transformed\jetified-room-runtime\AndroidManifest.xml:27:13-37
+356
+357        <receiver
+357-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+358            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+358-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+359            android:directBootAware="false"
+359-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+360            android:enabled="true"
+360-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+361            android:exported="true"
+361-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+362            android:permission="android.permission.DUMP" >
+362-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+363            <intent-filter>
+363-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+364                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+364-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+364-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+365            </intent-filter>
+366            <intent-filter>
+366-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+367                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+367-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+367-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+368            </intent-filter>
+369            <intent-filter>
+369-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+370                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+370-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+370-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+371            </intent-filter>
+372            <intent-filter>
+372-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+373                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+373-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+373-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\thiel\.gradle\caches\9.8.0\transforms\a8d1a86b7c26d65d2e136385f03ebb2d\transformed\jetified-profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+374            </intent-filter>
+375        </receiver>
+376
+377        <service
+377-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\thiel\.gradle\caches\9.8.0\transforms\d199b39c0341ee685d114daf3a162102\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:29:9-35:19
+378            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+378-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\thiel\.gradle\caches\9.8.0\transforms\d199b39c0341ee685d114daf3a162102\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:30:13-103
+379            android:exported="false" >
+379-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\thiel\.gradle\caches\9.8.0\transforms\d199b39c0341ee685d114daf3a162102\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:31:13-37
+380            <meta-data
+380-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\thiel\.gradle\caches\9.8.0\transforms\d199b39c0341ee685d114daf3a162102\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:32:13-34:39
+381                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+381-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\thiel\.gradle\caches\9.8.0\transforms\d199b39c0341ee685d114daf3a162102\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:33:17-94
+382                android:value="cct" />
+382-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\thiel\.gradle\caches\9.8.0\transforms\d199b39c0341ee685d114daf3a162102\transformed\jetified-transport-backend-cct-2.3.3\AndroidManifest.xml:34:17-36
+383        </service>
+384        <service
+384-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\thiel\.gradle\caches\9.8.0\transforms\95772c4d9553ee20cce4cb8e38226275\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:26:9-30:19
+385            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+385-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\thiel\.gradle\caches\9.8.0\transforms\95772c4d9553ee20cce4cb8e38226275\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:27:13-117
+386            android:exported="false"
+386-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\thiel\.gradle\caches\9.8.0\transforms\95772c4d9553ee20cce4cb8e38226275\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:28:13-37
+387            android:permission="android.permission.BIND_JOB_SERVICE" >
+387-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\thiel\.gradle\caches\9.8.0\transforms\95772c4d9553ee20cce4cb8e38226275\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:29:13-69
+388        </service>
+389
+390        <receiver
+390-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\thiel\.gradle\caches\9.8.0\transforms\95772c4d9553ee20cce4cb8e38226275\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:32:9-34:40
+391            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+391-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\thiel\.gradle\caches\9.8.0\transforms\95772c4d9553ee20cce4cb8e38226275\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:33:13-132
+392            android:exported="false" />
+392-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\thiel\.gradle\caches\9.8.0\transforms\95772c4d9553ee20cce4cb8e38226275\transformed\jetified-transport-runtime-2.2.6\AndroidManifest.xml:34:13-37
+393    </application>
+394
+395</manifest>

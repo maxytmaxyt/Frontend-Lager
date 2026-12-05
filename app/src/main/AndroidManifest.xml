@@ -95,11 +95,13 @@
 
         <activity
             android:name="de.smartlager.app.ui.ArticleListActivity"
-            android:label="Artikelliste" />
+            android:label="Artikelliste"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name="de.smartlager.app.ui.AdminActivity"
-            android:label="Einstellungen" />
+            android:label="Einstellungen"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name="de.smartlager.app.ui.ShoppingListActivity"
@@ -108,6 +110,30 @@
         <activity
             android:name="de.smartlager.app.ui.HistoryActivity"
             android:label="Historie &amp; Audit-Log" />
+
+        <receiver
+            android:name="de.smartlager.app.widget.ShoppingListWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_shopping_list_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/smartlager_shopping_list_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name="de.smartlager.app.widget.QuickActionsWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_toolbar_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/smartlager_toolbar_widget_info" />
+        </receiver>
 
     </application>
 

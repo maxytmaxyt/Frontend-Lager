@@ -1,15 +1,21 @@
 package de.smartlager.app.ui;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.TextView;
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import de.smartlager.app.R;
 import de.smartlager.app.core.ActionMode;
 import de.smartlager.app.data.storage.LagerFileStore;
@@ -26,6 +32,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
+
+    public static final String EXTRA_WIDGET_ACTION = "de.smartlager.app.EXTRA_WIDGET_ACTION";
 
     private ScanDialogManager scanDialogManager;
     private final ExecutorService statsExecutor = Executors.newSingleThreadExecutor();
@@ -46,10 +54,16 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(
+            this,
+            SystemBarStyle.dark(Color.TRANSPARENT),
+            SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
+        );
         super.onCreate(savedInstanceState);
 
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setContentView(R.layout.activity_main);
+        applyEdgeToEdgeInsets();
 
         new Thread(() -> {
             KioskManager.setupKioskMode(MainActivity.this);
@@ -103,6 +117,46 @@ public class MainActivity extends AppCompatActivity {
         }
 
         updateStats();
+        handleWidgetIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleWidgetIntent(intent);
+    }
+
+    private void applyEdgeToEdgeInsets() {
+        View appBar = findViewById(R.id.appBarLayout);
+        View scrollView = findViewById(R.id.nestedScrollView);
+        if (appBar != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(appBar, (v, insets) -> {
+                Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(bars.left, bars.top, bars.right, 0);
+                return insets;
+            });
+        }
+        if (scrollView != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(scrollView, (v, insets) -> {
+                Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(bars.left, 0, bars.right, bars.bottom);
+                return insets;
+            });
+        }
+    }
+
+    private void handleWidgetIntent(Intent intent) {
+        if (intent == null || scanDialogManager == null) return;
+        String action = intent.getStringExtra(EXTRA_WIDGET_ACTION);
+        if (action == null) return;
+        intent.removeExtra(EXTRA_WIDGET_ACTION);
+        try {
+            ActionMode mode = ActionMode.valueOf(action);
+            findViewById(android.R.id.content).post(() -> scanDialogManager.startMode(mode));
+        } catch (IllegalArgumentException ignored) {
+            // Unknown widget action
+        }
     }
 
     @Override

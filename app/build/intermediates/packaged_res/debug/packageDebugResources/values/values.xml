@@ -1,34 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="accent">#F5A623</color>
-    <color name="background">#F0F4F8</color>
-    <color name="badge_blue_bg">#E3EDF9</color>
-    <color name="badge_green">#1A7A3C</color>
-    <color name="badge_green_bg">#D4EDDA</color>
-    <color name="badge_red_bg">#FCE8E6</color>
-    <color name="badge_yellow_bg">#FEF3CD</color>
-    <color name="divider">#CBD5E0</color>
-    <color name="error">#C0392B</color>
-    <color name="info">#1B4F8A</color>
+    <color name="accent">#0284C7</color>
+    <color name="background">#F4F7FA</color>
+    <color name="badge_blue_bg">#E0F2FE</color>
+    <color name="badge_green">#15803D</color>
+    <color name="badge_green_bg">#DCFCE7</color>
+    <color name="badge_red_bg">#FEE2E2</color>
+    <color name="badge_teal_bg">#CCFBF1</color>
+    <color name="badge_yellow_bg">#FEF3C7</color>
+    <color name="divider">#E2E8F0</color>
+    <color name="error">#DC2626</color>
+    <color name="info">#0284C7</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="on_secondary">#1A1A1A</color>
-    <color name="primary">#1B4F8A</color>
-    <color name="primary_dark">#103660</color>
-    <color name="primary_variant">#103660</color>
-    <color name="secondary">#F5A623</color>
-    <color name="status_add">#1A7A3C</color>
-    <color name="status_create">#1B4F8A</color>
-    <color name="status_list">#E67E22</color>
-    <color name="status_mass">#6C757D</color>
-    <color name="status_remove">#C0392B</color>
-    <color name="success">#1A7A3C</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="primary">#0F766E</color>
+    <color name="primary_container">#CCFBF1</color>
+    <color name="primary_dark">#115E59</color>
+    <color name="primary_variant">#115E59</color>
+    <color name="secondary">#0284C7</color>
+    <color name="status_add">#0F766E</color>
+    <color name="status_create">#0284C7</color>
+    <color name="status_list">#D97706</color>
+    <color name="status_mass">#475569</color>
+    <color name="status_remove">#DC2626</color>
+    <color name="success">#15803D</color>
     <color name="surface">#FFFFFF</color>
-    <color name="surface_variant">#E8EDF2</color>
-    <color name="text_hint">#9AA5B4</color>
-    <color name="text_main">#0D1B2A</color>
-    <color name="text_secondary">#4A5568</color>
+    <color name="surface_variant">#F1F5F9</color>
+    <color name="text_hint">#94A3B8</color>
+    <color name="text_main">#0F172A</color>
+    <color name="text_secondary">#475569</color>
     <color name="text_white">#FFFFFF</color>
-    <color name="warning">#F5A623</color>
+    <color name="warning">#D97706</color>
     <dimen name="article_image_size">52dp</dimen>
     <dimen name="article_item_padding">14dp</dimen>
     <dimen name="article_name_size">15sp</dimen>
@@ -37,9 +39,25 @@
     <dimen name="category_padding">12dp</dimen>
     <dimen name="category_text_size">14sp</dimen>
     <dimen name="page_padding">16dp</dimen>
+    <dimen name="sample_check_list_widget_max_resize_height">422dp</dimen>
+    <dimen name="sample_check_list_widget_max_resize_width">624dp</dimen>
+    <dimen name="sample_check_list_widget_min_height">115dp</dimen>
+    <dimen name="sample_check_list_widget_min_resize_height">115dp</dimen>
+    <dimen name="sample_check_list_widget_min_resize_width">120dp</dimen>
+    <dimen name="sample_check_list_widget_min_width">120dp</dimen>
+    <dimen name="sample_toolbar_widget_max_resize_height">422dp</dimen>
+    <dimen name="sample_toolbar_widget_max_resize_width">624dp</dimen>
+    <dimen name="sample_toolbar_widget_min_height">48dp</dimen>
+    <dimen name="sample_toolbar_widget_min_resize_height">48dp</dimen>
+    <dimen name="sample_toolbar_widget_min_resize_width">48dp</dimen>
+    <dimen name="sample_toolbar_widget_min_width">256dp</dimen>
     <dimen name="search_bar_height">46dp</dimen>
     <dimen name="search_text_size">14sp</dimen>
     <dimen name="section_spacing">20dp</dimen>
+    <integer name="sample_check_list_target_cell_height">2</integer>
+    <integer name="sample_check_list_target_cell_width">2</integer>
+    <integer name="sample_toolbar_target_cell_height">1</integer>
+    <integer name="sample_toolbar_target_cell_width">4</integer>
     <string name="admin_edit_stock">Bestand bearbeiten</string>
     <string name="admin_exit">Beenden</string>
     <string name="admin_exit_kiosk">Kiosk-Modus beenden</string>
@@ -80,6 +98,14 @@
     <string name="toast_error">Fehler: </string>
     <string name="toast_scan_cancelled">Scanvorgang abgebrochen</string>
     <string name="toast_success">Erfolgreich verbucht!</string>
+    <string name="widget_shopping_list_check_cd">Artikel +1 nachfüllen</string>
+    <string name="widget_shopping_list_description">Zeigt knappe Artikel unter Mindestbestand und ermöglicht +1 Nachfüllen direkt vom Startbildschirm.</string>
+    <string name="widget_shopping_list_empty">Alles vorrätig!</string>
+    <string name="widget_shopping_list_name">SmartLager Einkaufsliste</string>
+    <string name="widget_shopping_list_open_action">Bestand öffnen</string>
+    <string name="widget_shopping_list_open_cd">Einkaufsliste öffnen</string>
+    <string name="widget_toolbar_description">Kompakte Werkzeugleiste für Wareneingang, Warenausgang, Bestandsliste und Einkaufsliste.</string>
+    <string name="widget_toolbar_name">SmartLager Schnellzugriff</string>
     <style name="DashboardCard">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
@@ -87,8 +113,8 @@
         <item name="android:layout_margin">5dp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
-        <item name="cardCornerRadius">14dp</item>
-        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">1dp</item>
         <item name="strokeWidth">1dp</item>
         <item name="strokeColor">@color/divider</item>
         <item name="cardBackgroundColor">@color/surface</item>
@@ -117,7 +143,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">52dp</item>
         <item name="android:textSize">14sp</item>
-        <item name="cornerRadius">12dp</item>
+        <item name="cornerRadius">14dp</item>
         <item name="strokeColor">@color/divider</item>
     </style>
     <style name="PrimaryActionButton" parent="Widget.MaterialComponents.Button">
@@ -125,19 +151,24 @@
         <item name="android:layout_height">56dp</item>
         <item name="android:textSize">15sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="cornerRadius">12dp</item>
+        <item name="cornerRadius">14dp</item>
     </style>
     <style name="SectionTitle">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:layout_marginBottom">8dp</item>
-        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:layout_marginStart">2dp</item>
     </style>
-    <style name="Theme.Lagerverwaltung" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="ShapeAppearance.SmartLager.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+    <style name="Theme.Lagerverwaltung" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryVariant">@color/primary_variant</item>
         <item name="colorOnPrimary">@color/on_primary</item>
@@ -145,8 +176,14 @@
         <item name="colorSecondaryVariant">@color/secondary</item>
         <item name="colorOnSecondary">@color/on_secondary</item>
         <item name="android:windowBackground">@color/background</item>
-        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SmartLager.Dialog</item>
+    </style>
+    <style name="ThemeOverlay.SmartLager.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.SmartLager.Dialog</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorSurface">@color/surface</item>
     </style>
 </resources>

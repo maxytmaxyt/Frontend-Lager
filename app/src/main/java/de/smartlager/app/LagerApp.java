@@ -15,7 +15,10 @@ public class LagerApp extends Application {
     public void onCreate() {
         super.onCreate();
         instance = getApplicationContext();
+        onInitializeBackgroundServices();
+    }
 
+    protected void onInitializeBackgroundServices() {
         // Daten nach Neuinstallation aus externem Backup wiederherstellen
         LagerBackupManager.tryRestore(instance);
 

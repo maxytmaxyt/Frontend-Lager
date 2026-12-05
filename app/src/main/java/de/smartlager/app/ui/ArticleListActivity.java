@@ -1,8 +1,12 @@
 package de.smartlager.app.ui;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.Toast;
 import androidx.activity.ComponentActivity;
+import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
+import androidx.annotation.NonNull;
 import androidx.compose.runtime.MutableState;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.snapshots.SnapshotStateList;
@@ -17,6 +21,7 @@ import kotlin.Unit;
 import java.util.List;
 
 public class ArticleListActivity extends ComponentActivity {
+    private static final String KEY_SEARCH_QUERY = "search_query";
     private final SnapshotStateList<Article> allArticles = SnapshotStateKt.mutableStateListOf();
     private final MutableState<Boolean> isLoading =
         SnapshotStateKt.mutableStateOf(false, SnapshotStateKt.structuralEqualityPolicy());
@@ -25,7 +30,15 @@ public class ArticleListActivity extends ComponentActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(
+            this,
+            SystemBarStyle.dark(Color.TRANSPARENT),
+            SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
+        );
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) {
+            searchQuery.setValue(savedInstanceState.getString(KEY_SEARCH_QUERY, ""));
+        }
 
         ScreenBridgeKt.setArticleListContent(
             this,
@@ -43,6 +56,12 @@ public class ArticleListActivity extends ComponentActivity {
         );
 
         fetchArticles();
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(KEY_SEARCH_QUERY, searchQuery.getValue());
     }
 
     @Override

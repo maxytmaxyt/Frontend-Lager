@@ -107,16 +107,43 @@
             android:screenOrientation="fullSensor" />
         <activity
             android:name="de.smartlager.app.ui.ArticleListActivity"
-            android:label="Artikelliste" />
+            android:label="Artikelliste"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="de.smartlager.app.ui.AdminActivity"
-            android:label="Einstellungen" />
+            android:label="Einstellungen"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="de.smartlager.app.ui.ShoppingListActivity"
             android:label="Einkaufsliste" />
         <activity
             android:name="de.smartlager.app.ui.HistoryActivity"
             android:label="Historie &amp; Audit-Log" />
+
+        <receiver
+            android:name="de.smartlager.app.widget.ShoppingListWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_shopping_list_name" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/smartlager_shopping_list_widget_info" />
+        </receiver>
+        <receiver
+            android:name="de.smartlager.app.widget.QuickActionsWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_toolbar_name" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/smartlager_toolbar_widget_info" />
+        </receiver>
 
         <!--
         Service for holding metadata. Cannot be instantiated.
@@ -153,6 +180,48 @@
             android:authorities="de.smartlager.app.mlkitinitprovider"
             android:exported="false"
             android:initOrder="99" />
+        <!--
+          Any addition to or deletion of the components below should also have a corresponding
+          change to the GlanceComponents class, so that alternate subclasses of these components may
+          be specified by Glance users. Please also add a release note so that users of the
+          multiprocess library will know if they need to add another manifest entry.
+        -->
+        <activity
+            android:name="androidx.glance.appwidget.action.ActionTrampolineActivity"
+            android:enabled="true"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@android:style/Theme.NoDisplay" />
+        <activity
+            android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity"
+            android:enabled="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:taskAffinity="androidx.glance.appwidget.ListAdapterCallbackTrampoline"
+            android:theme="@style/Widget.Glance.AppWidget.CallbackTrampoline" />
+
+        <receiver
+            android:name="androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver"
+            android:enabled="true"
+            android:exported="false" />
+        <receiver
+            android:name="androidx.glance.appwidget.UnmanagedSessionReceiver"
+            android:enabled="true"
+            android:exported="false" />
+        <receiver
+            android:name="androidx.glance.appwidget.MyPackageReplacedReceiver"
+            android:enabled="true"
+            android:exported="false" >
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="androidx.glance.appwidget.GlanceRemoteViewsService"
+            android:exported="true"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
 
         <activity
             android:name="com.google.android.gms.common.api.GoogleApiActivity"
@@ -162,6 +231,10 @@
         <meta-data
             android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
+
+        <activity
+            android:name="androidx.activity.ComponentActivity"
+            android:exported="true" />
 
         <provider
             android:name="androidx.startup.InitializationProvider"
@@ -273,6 +346,9 @@
             </intent-filter>
         </receiver>
 
+        <service
+            android:name="androidx.core.widget.RemoteViewsCompatService"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
         <service
             android:name="androidx.room.MultiInstanceInvalidationService"
             android:directBootAware="true"
