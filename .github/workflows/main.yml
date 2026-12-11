@@ -1,4 +1,4 @@
-name: Android Persistent Sign Build
+name: Android APK Build
 
 on:
   workflow_dispatch:
@@ -8,66 +8,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5.5.0
+        uses: actions/setup-java@v6
         with:
           java-version: '21'
           distribution: 'temurin'
           cache: gradle
 
-      # Prüft ob alle nötigen Secrets gesetzt sind, bevor Zeit verschwendet wird
-      - name: Validate Secrets
-        run: |
-          if [ -z "${{ secrets.KEYSTORE_BASE64 }}" ]; then
-            echo "::error::Secret KEYSTORE_BASE64 ist nicht gesetzt!"
-            exit 1
-          fi
-          if [ -z "${{ secrets.STORE_PASSWORD }}" ]; then
-            echo "::error::Secret STORE_PASSWORD ist nicht gesetzt!"
-            exit 1
-          fi
-          if [ -z "${{ secrets.KEY_ALIAS }}" ]; then
-            echo "::error::Secret KEY_ALIAS ist nicht gesetzt!"
-            exit 1
-          fi
-          if [ -z "${{ secrets.KEY_PASSWORD }}" ]; then
-            echo "::error::Secret KEY_PASSWORD ist nicht gesetzt!"
-            exit 1
-          fi
-
-      - name: Decode Keystore
-        run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > my-release-key.jks
-          # Sicherstellen dass die Datei tatsächlich erzeugt wurde
-          if [ ! -f my-release-key.jks ]; then
-            echo "::error::Keystore konnte nicht dekodiert werden!"
-            exit 1
-          fi
-
       # Ausführungsrecht für gradlew sicherstellen (fehlt oft nach checkout)
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build and Sign APK
-        run: |
-          ./gradlew assembleRelease \
-            -Porg.gradle.java.installations.auto-download=false \
-            -Pandroid.injected.signing.store.file=$(pwd)/my-release-key.jks \
-            -Pandroid.injected.signing.store.password=${{ secrets.STORE_PASSWORD }} \
-            -Pandroid.injected.signing.key.alias=${{ secrets.KEY_ALIAS }} \
-            -Pandroid.injected.signing.key.password=${{ secrets.KEY_PASSWORD }}
+      - name: Build APK
+        run: ./gradlew assembleDebug -Porg.gradle.java.installations.auto-download=false
 
-      # Keystore direkt nach dem Build aus dem Workspace entfernen
-      - name: Clean up Keystore
-        if: always()
-        run: rm -f my-release-key.jks
-
-      - name: Upload Signed APK
-        uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
         with:
-          name: persistent-signed-app
-          path: app/build/outputs/apk/release/*.apk
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
           retention-days: 7
           if-no-files-found: error
